@@ -1,0 +1,351 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programming Languages | Language Learner</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="2.css">
+
+    <!-- Devicon Real Programming Logos -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+
+        .languages-header {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .languages-header h1 {
+            color: #38bdf8;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .languages-header p {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 11px 24px;
+            background: #38bdf8;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background: #7dd3fc;
+            transform: translateY(-3px);
+        }
+
+        /* LANGUAGE GRID */
+
+        .languages-container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 30px auto 60px;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        /* LANGUAGE CARDS */
+
+        .language-card {
+            background: #1e293b;
+            padding: 25px 15px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+
+            text-align: center;
+            text-decoration: none;
+            color: white;
+
+            transition: 0.3s;
+        }
+
+        .language-card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.15);
+        }
+
+        /* REAL LOGOS */
+
+        .language-card i {
+            display: block;
+            font-size: 58px;
+            margin-bottom: 17px;
+        }
+
+        .language-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .language-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #111c32;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .languages-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+            .languages-container {
+                grid-template-columns: 1fr;
+                width: 88%;
+            }
+
+            .languages-header h1 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="languages-header">
+
+        <h1>Explore Programming Languages</h1>
+
+        <p>
+            Choose your favourite programming language
+            and start your coding journey!
+        </p>
+
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+    </header>
+    
+    <!-- LANGUAGE CARDS -->
+
+    <main class="languages-container">
+
+        <!-- PYTHON -->
+
+        <a href="python.html" class="language-card">
+            <i class="devicon-python-plain colored"></i>
+            <h3>Python</h3>
+            <p>Simple and powerful programming language.</p>
+        </a>
+
+        <!-- JAVA -->
+
+        <a href="java.html" class="language-card">
+            <i class="devicon-java-plain colored"></i>
+            <h3>Java</h3>
+            <p>Object-oriented programming language.</p>
+        </a>
+
+        <!-- C -->
+
+        <a href="c.html" class="language-card">
+            <i class="devicon-c-plain colored"></i>
+            <h3>C</h3>
+            <p>Foundation of modern programming.</p>
+        </a>
+
+        <!-- C++ -->
+
+        <a href="cpp.html" class="language-card">
+            <i class="devicon-cplusplus-plain colored"></i>
+            <h3>C++</h3>
+            <p>High-performance programming language.</p>
+        </a>
+
+        <!-- HTML -->
+
+        <a href="html.html" class="language-card">
+            <i class="devicon-html5-plain colored"></i>
+            <h3>HTML</h3>
+            <p>Structure of web pages.</p>
+        </a>
+
+        <!-- CSS -->
+
+        <a href="css.html" class="language-card">
+            <i class="devicon-css3-plain colored"></i>
+            <h3>CSS</h3>
+            <p>Design and style websites.</p>
+        </a>
+
+        <!-- JAVASCRIPT -->
+
+        <a href="javascript.html" class="language-card">
+            <i class="devicon-javascript-plain colored"></i>
+            <h3>JavaScript</h3>
+            <p>Make websites interactive.</p>
+        </a>
+
+        <!-- RUBY -->
+
+        <a href="ruby.html" class="language-card">
+            <i class="devicon-ruby-plain colored"></i>
+            <h3>Ruby</h3>
+            <p>Simple and elegant programming.</p>
+        </a>
+
+        <!-- PHP -->
+
+        <a href="php.html" class="language-card">
+            <i class="devicon-php-plain colored"></i>
+            <h3>PHP</h3>
+            <p>Server-side web development.</p>
+        </a>
+
+        <!-- SQL -->
+
+        <a href="sql.html" class="language-card">
+            <i class="devicon-azuresqldatabase-plain colored"></i>
+            <h3>SQL</h3>
+            <p>Database query language.</p>
+        </a>
+
+        <!-- MYSQL -->
+
+        <a href="mysql.html" class="language-card">
+            <i class="devicon-mysql-plain colored"></i>
+            <h3>MySQL</h3>
+            <p>Relational database management.</p>
+        </a>
+
+        <!-- CSHARP -->
+
+        <a href="csharp.html" class="language-card">
+            <i class="devicon-csharp-plain colored"></i>
+            <h3>C#</h3>
+            <p>Modern object-oriented language.</p>
+        </a>
+
+        <!-- GO -->
+
+        <a href="go.html" class="language-card">
+            <i class="devicon-go-plain colored"></i>
+            <h3>Go</h3>
+            <p>Fast and efficient programming.</p>
+        </a>
+
+        <!-- KOTLIN -->
+
+        <a href="kotlin.html" class="language-card">
+            <i class="devicon-kotlin-plain colored"></i>
+            <h3>Kotlin</h3>
+            <p>Modern Android development.</p>
+        </a>
+
+        <!-- SWIFT -->
+
+        <a href="swift.html" class="language-card">
+            <i class="devicon-swift-plain colored"></i>
+            <h3>Swift</h3>
+            <p>Apple application development.</p>
+        </a>
+
+        <!-- TYPESCRIPT -->
+
+        <a href="typescript.html" class="language-card">
+            <i class="devicon-typescript-plain colored"></i>
+            <h3>TypeScript</h3>
+            <p>JavaScript with static typing.</p>
+        </a>
+
+        <!-- RUST -->
+
+        <a href="rust.html" class="language-card">
+            <i class="devicon-rust-plain colored"></i>
+            <h3>Rust</h3>
+            <p>Safe and fast programming.</p>
+        </a>
+
+        <!-- POSTGRESQL -->
+
+        <a href="postgresql.html" class="language-card">
+            <i class="devicon-postgresql-plain colored"></i>
+            <h3>PostgreSQL</h3>
+            <p>Advanced database system.</p>
+        </a>
+
+        <!-- MONGODB -->
+
+        <a href="mongodb.html" class="language-card">
+            <i class="devicon-mongodb-plain colored"></i>
+            <h3>MongoDB</h3>
+            <p>NoSQL database system.</p>
+        </a>
+
+        <!-- R -->
+
+        <a href="r.html" class="language-card">
+            <i class="devicon-r-plain colored"></i>
+            <h3>R</h3>
+            <p>Statistical computing and data analysis.</p>
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Language Learner | Learn. Practice. Grow.</p>
+    </footer>
+
+
+    <!-- COMMON JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
