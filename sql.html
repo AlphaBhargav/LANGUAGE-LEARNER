@@ -1,0 +1,457 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Complete Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+<h1>SQL COMPLETE TUTORIAL</h1>
+<p>Learn SQL from beginner to advanced level with explanations, examples and practical exercises.</p>
+
+<section class="tutorial-section">
+<h2>1. Introduction to SQL</h2>
+<p>SQL stands for Structured Query Language. It is used to store, manage, retrieve and manipulate data in relational databases.</p>
+<ul>
+<li>SQL is used to communicate with databases.</li>
+<li>It can retrieve and filter records.</li>
+<li>It can insert, update and delete data.</li>
+<li>It supports relationships between tables.</li>
+<li>It is used in websites and business applications.</li>
+</ul>
+<p><b>Popular SQL database systems:</b></p>
+<ul>
+<li>MySQL</li>
+<li>PostgreSQL</li>
+<li>Microsoft SQL Server</li>
+<li>Oracle Database</li>
+<li>SQLite</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>2. SQL Commands</h2>
+<p>SQL commands are commonly grouped into five categories.</p>
+<ul>
+<li><b>DDL:</b> Data Definition Language — CREATE, ALTER, DROP, TRUNCATE.</li>
+<li><b>DML:</b> Data Manipulation Language — INSERT, UPDATE, DELETE.</li>
+<li><b>DQL:</b> Data Query Language — SELECT.</li>
+<li><b>DCL:</b> Data Control Language — GRANT, REVOKE.</li>
+<li><b>TCL:</b> Transaction Control Language — COMMIT, ROLLBACK, SAVEPOINT.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>3. Creating a Database</h2>
+<p>CREATE DATABASE creates a new database.</p>
+<pre><code>CREATE DATABASE school;</code></pre>
+<p>Select a database in systems that support USE:</p>
+<pre><code>USE school;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>4. Creating a Table</h2>
+<p>A table stores data in rows and columns.</p>
+<pre><code>CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    marks DECIMAL(5,2)
+);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>5. SQL Data Types</h2>
+<ul>
+<li><b>INT:</b> Whole numbers.</li>
+<li><b>DECIMAL:</b> Exact decimal values.</li>
+<li><b>VARCHAR:</b> Variable-length text.</li>
+<li><b>CHAR:</b> Fixed-length text.</li>
+<li><b>DATE:</b> Calendar date.</li>
+<li><b>TIME:</b> Time value.</li>
+<li><b>DATETIME:</b> Date and time.</li>
+<li><b>BOOLEAN:</b> True or false where supported.</li>
+<li><b>TEXT:</b> Longer text values.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>6. INSERT Statement</h2>
+<p>INSERT adds new records to a table.</p>
+<pre><code>INSERT INTO students
+(id, name, age, marks)
+VALUES
+(1, 'Rahul', 16, 90.50);
+
+INSERT INTO students
+(id, name, age, marks)
+VALUES
+(2, 'Anita', 17, 85.00);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>7. SELECT Statement</h2>
+<p>SELECT retrieves information from a table.</p>
+<pre><code>SELECT * FROM students;
+
+SELECT name, marks
+FROM students;
+
+SELECT DISTINCT age
+FROM students;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>8. WHERE Clause</h2>
+<p>WHERE filters records based on a condition.</p>
+<pre><code>SELECT * FROM students
+WHERE marks > 80;
+
+SELECT * FROM students
+WHERE age = 16;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>9. SQL Operators</h2>
+<ul>
+<li>Arithmetic: +, -, *, /, %</li>
+<li>Comparison: =, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=</li>
+<li>Logical: AND, OR, NOT</li>
+<li>Special: IN, BETWEEN, LIKE, IS NULL</li>
+</ul>
+<pre><code>SELECT * FROM students
+WHERE marks >= 80 AND age >= 16;
+
+SELECT * FROM students
+WHERE name LIKE 'R%';
+
+SELECT * FROM students
+WHERE age BETWEEN 15 AND 18;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>10. ORDER BY</h2>
+<p>ORDER BY sorts query results.</p>
+<pre><code>SELECT * FROM students
+ORDER BY marks ASC;
+
+SELECT * FROM students
+ORDER BY marks DESC;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>11. LIMIT</h2>
+<p>LIMIT restricts the number of returned rows in databases that support it.</p>
+<pre><code>SELECT * FROM students
+LIMIT 5;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>12. UPDATE Statement</h2>
+<p>UPDATE changes existing records. Always check the WHERE condition carefully.</p>
+<pre><code>UPDATE students
+SET marks = 95
+WHERE id = 1;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>13. DELETE Statement</h2>
+<p>DELETE removes records that match a condition.</p>
+<pre><code>DELETE FROM students
+WHERE id = 2;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>14. ALTER TABLE</h2>
+<p>ALTER TABLE changes the structure of a table.</p>
+<pre><code>ALTER TABLE students
+ADD email VARCHAR(150);
+
+ALTER TABLE students
+DROP COLUMN email;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>15. Constraints</h2>
+<p>Constraints enforce rules on table data.</p>
+<ul>
+<li>PRIMARY KEY — uniquely identifies each row.</li>
+<li>FOREIGN KEY — links related tables.</li>
+<li>NOT NULL — prevents missing values.</li>
+<li>UNIQUE — prevents duplicate values.</li>
+<li>CHECK — validates a condition.</li>
+<li>DEFAULT — supplies a default value.</li>
+</ul>
+<pre><code>CREATE TABLE courses (
+    id INT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    code VARCHAR(20) UNIQUE,
+    seats INT DEFAULT 30,
+    CHECK (seats >= 0)
+);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>16. Aggregate Functions</h2>
+<p>Aggregate functions calculate results from multiple rows.</p>
+<pre><code>SELECT COUNT(*) FROM students;
+
+SELECT SUM(marks) FROM students;
+
+SELECT AVG(marks) FROM students;
+
+SELECT MAX(marks) FROM students;
+
+SELECT MIN(marks) FROM students;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>17. GROUP BY</h2>
+<p>GROUP BY groups rows that share a value.</p>
+<pre><code>SELECT age, COUNT(*)
+FROM students
+GROUP BY age;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>18. HAVING Clause</h2>
+<p>HAVING filters grouped results.</p>
+<pre><code>SELECT age, COUNT(*)
+FROM students
+GROUP BY age
+HAVING COUNT(*) > 1;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>19. SQL Joins</h2>
+<p>Joins combine related records from multiple tables.</p>
+<ul>
+<li>INNER JOIN — matching records from both tables.</li>
+<li>LEFT JOIN — all left table records and matching right records.</li>
+<li>RIGHT JOIN — all right table records and matching left records.</li>
+<li>FULL OUTER JOIN — all records from both sides, where supported.</li>
+<li>CROSS JOIN — combinations of rows from both tables.</li>
+</ul>
+<pre><code>SELECT students.name, courses.title
+FROM students
+INNER JOIN enrollments
+ON students.id = enrollments.student_id
+INNER JOIN courses
+ON enrollments.course_id = courses.id;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>20. Subqueries</h2>
+<p>A subquery is a query placed inside another SQL query.</p>
+<pre><code>SELECT name, marks
+FROM students
+WHERE marks > (
+    SELECT AVG(marks)
+    FROM students
+);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>21. SQL Views</h2>
+<p>A view is a saved query that can be used like a virtual table.</p>
+<pre><code>CREATE VIEW high_marks AS
+SELECT name, marks
+FROM students
+WHERE marks >= 80;
+
+SELECT * FROM high_marks;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>22. SQL Indexes</h2>
+<p>Indexes can improve the speed of searches and queries.</p>
+<pre><code>CREATE INDEX idx_student_name
+ON students(name);
+
+DROP INDEX idx_student_name;</code></pre>
+<p>Index syntax for dropping an index differs between database systems.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>23. SQL Transactions</h2>
+<p>Transactions group database operations into a single unit of work.</p>
+<pre><code>START TRANSACTION;
+
+UPDATE students
+SET marks = 95
+WHERE id = 1;
+
+COMMIT;
+
+-- Use ROLLBACK instead of COMMIT
+-- when you need to undo uncommitted changes.</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>24. SQL Keys</h2>
+<ul>
+<li>Primary Key — uniquely identifies a row.</li>
+<li>Foreign Key — references a key in another table.</li>
+<li>Candidate Key — a possible unique identifier.</li>
+<li>Composite Key — a key made from multiple columns.</li>
+<li>Alternate Key — a candidate key not selected as primary.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>25. SQL Normalization</h2>
+<p>Normalization organizes database tables to reduce unnecessary duplication.</p>
+<ul>
+<li>1NF — each field contains an atomic value.</li>
+<li>2NF — meets 1NF and removes partial dependencies.</li>
+<li>3NF — meets 2NF and removes transitive dependencies.</li>
+<li>BCNF — a stronger form of 3NF.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>26. SQL CASE Statement</h2>
+<p>CASE returns a value based on conditions.</p>
+<pre><code>SELECT name, marks,
+CASE
+    WHEN marks >= 90 THEN 'A'
+    WHEN marks >= 75 THEN 'B'
+    WHEN marks >= 40 THEN 'C'
+    ELSE 'Fail'
+END AS grade
+FROM students;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>27. SQL NULL Values</h2>
+<p>NULL represents missing or unknown information. Use IS NULL to check it.</p>
+<pre><code>SELECT * FROM students
+WHERE marks IS NULL;
+
+SELECT * FROM students
+WHERE marks IS NOT NULL;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>28. SQL Stored Procedures and Functions</h2>
+<p>Stored procedures and functions allow reusable database logic. Their syntax depends on the database system.</p>
+<p>Example procedure syntax for MySQL:</p>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE GetStudents()
+BEGIN
+    SELECT * FROM students;
+END //
+
+DELIMITER ;
+
+CALL GetStudents();</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>29. SQL Triggers</h2>
+<p>Triggers run automatically when specified database events occur.</p>
+<p>Example syntax for MySQL:</p>
+<pre><code>CREATE TRIGGER before_student_insert
+BEFORE INSERT ON students
+FOR EACH ROW
+SET NEW.name = TRIM(NEW.name);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>30. SQL Security</h2>
+<ul>
+<li>Use appropriate database permissions.</li>
+<li>Use prepared statements in application code.</li>
+<li>Avoid sharing database passwords.</li>
+<li>Back up important information.</li>
+<li>Use transactions for related changes.</li>
+<li>Grant users only the access they need.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>31. SQL Practical Projects</h2>
+<ol>
+<li>Student management database.</li>
+<li>Library management database.</li>
+<li>Employee records system.</li>
+<li>School database.</li>
+<li>Hospital management database.</li>
+<li>Online shopping database.</li>
+<li>Bank account database.</li>
+<li>Hotel booking database.</li>
+</ol>
+</section>
+
+<section class="tutorial-section">
+<h2>32. SQL Practice Questions</h2>
+<ol>
+<li>What is SQL?</li>
+<li>What is a database?</li>
+<li>What is a table?</li>
+<li>Explain DDL and DML.</li>
+<li>What is a primary key?</li>
+<li>What is a foreign key?</li>
+<li>What is the difference between WHERE and HAVING?</li>
+<li>Explain SQL joins.</li>
+<li>What is normalization?</li>
+<li>What is an index?</li>
+<li>What is a view?</li>
+<li>What is a transaction?</li>
+<li>What is a subquery?</li>
+<li>What is a stored procedure?</li>
+<li>What is a trigger?</li>
+</ol>
+</section>
+
+<section class="tutorial-section">
+<h2>33. SQL Final Example</h2>
+<p>A small student database example:</p>
+<pre><code>CREATE DATABASE school;
+
+USE school;
+
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    marks INT
+);
+
+INSERT INTO students VALUES
+(1, 'Rahul', 90),
+(2, 'Anita', 85),
+(3, 'Arun', 75);
+
+SELECT * FROM students;
+
+SELECT name, marks
+FROM students
+WHERE marks >= 80
+ORDER BY marks DESC;</code></pre>
+</section>
+
+<div style="text-align:center; margin:40px 0;">
+    <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+    <a href="index.html" class="back-home">HOME</a>
+</div>
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
