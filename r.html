@@ -1,0 +1,785 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Programming Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+    <h1>R PROGRAMMING TUTORIAL</h1>
+    <p>
+        Welcome to the R programming tutorial! Learn R from beginner
+        to advanced level with simple explanations, examples,
+        statistics, and data analysis concepts.
+    </p>
+
+    <div class="tutorial-section">
+        <h2>1. Introduction to R</h2>
+        <p>
+            R is a programming language and software environment
+            mainly used for statistical computing, data analysis,
+            and data visualization.
+        </p>
+        <p>
+            It is popular among statisticians, researchers,
+            data analysts, and scientists.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>2. Features of R</h2>
+        <ul>
+            <li>Open-source programming language.</li>
+            <li>Designed for statistical computing.</li>
+            <li>Supports data visualization.</li>
+            <li>Provides many statistical functions.</li>
+            <li>Supports packages and libraries.</li>
+            <li>Works with different data formats.</li>
+            <li>Has a large user community.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>3. Applications of R</h2>
+        <ul>
+            <li>Data analysis.</li>
+            <li>Statistical research.</li>
+            <li>Machine learning.</li>
+            <li>Data visualization.</li>
+            <li>Financial analysis.</li>
+            <li>Scientific research.</li>
+            <li>Business intelligence.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>4. Installing R</h2>
+        <p>
+            Download R from the official website:
+        </p>
+        <p>https://www.r-project.org/</p>
+        <p>
+            You can also install RStudio Desktop as an integrated
+            development environment for writing and running R code.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>5. First R Program</h2>
+        <p>Write your first R program:</p>
+        <pre><code>print("Hello, World!")</code></pre>
+        <p>Output:</p>
+        <pre><code>[1] "Hello, World!"</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>6. Variables in R</h2>
+        <p>Variables store data values.</p>
+        <pre><code>name <- "Student"
+age <- 16
+marks <- 90
+
+print(name)
+print(age)
+print(marks)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>7. Variable Assignment</h2>
+        <p>
+            R commonly uses the assignment operator
+            <code>&lt;-</code>. You can also use <code>=</code>.
+        </p>
+        <pre><code>x <- 10
+y = 20
+
+print(x)
+print(y)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>8. Data Types in R</h2>
+        <ul>
+            <li><code>Numeric</code> - Decimal numbers.</li>
+            <li><code>Integer</code> - Whole numbers.</li>
+            <li><code>Character</code> - Text values.</li>
+            <li><code>Logical</code> - TRUE or FALSE.</li>
+            <li><code>Complex</code> - Complex numbers.</li>
+        </ul>
+        <pre><code>age <- 16L
+price <- 99.5
+name <- "Alex"
+active <- TRUE
+number <- 2 + 3i
+
+print(age)
+print(price)
+print(name)
+print(active)
+print(number)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>9. Checking Data Types</h2>
+        <p>Use class() and typeof() to inspect values.</p>
+        <pre><code>x <- 100
+
+print(class(x))
+print(typeof(x))</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>10. Printing Output</h2>
+        <p>Use print() and cat() to display output.</p>
+        <pre><code>name <- "R Programming"
+
+print(name)
+
+cat("Welcome to", name)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>11. Comments in R</h2>
+        <p>Use the # symbol to write comments.</p>
+        <pre><code># This is a single-line comment
+
+name <- "Student"
+
+# Display the name
+print(name)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>12. Operators in R</h2>
+        <ul>
+            <li>Arithmetic: +, -, *, /, ^, %%</li>
+            <li>Comparison: ==, !=, &lt;, &gt;, &lt;=, &gt;=</li>
+            <li>Logical: &amp;, |, !</li>
+            <li>Assignment: &lt;-, =</li>
+        </ul>
+        <pre><code>a <- 10
+b <- 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a > b)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>13. If Statement</h2>
+        <pre><code>age <- 16
+
+if (age >= 18) {
+    print("Adult")
+} else {
+    print("Student")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>14. Else If Statement</h2>
+        <pre><code>marks <- 85
+
+if (marks >= 90) {
+    print("Grade A")
+} else if (marks >= 75) {
+    print("Grade B")
+} else {
+    print("Keep practicing")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>15. For Loop</h2>
+        <pre><code>for (i in 1:5) {
+    print(i)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>16. While Loop</h2>
+        <pre><code>i <- 1
+
+while (i <= 5) {
+    print(i)
+    i <- i + 1
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>17. Repeat Loop</h2>
+        <p>repeat creates a loop that continues until stopped.</p>
+        <pre><code>i <- 1
+
+repeat {
+    print(i)
+
+    if (i == 5) {
+        break
+    }
+
+    i <- i + 1
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>18. Break and Next</h2>
+        <p>
+            break stops a loop. next skips the current iteration
+            and moves to the next one.
+        </p>
+        <pre><code>for (i in 1:5) {
+    if (i == 3) {
+        next
+    }
+
+    if (i == 5) {
+        break
+    }
+
+    print(i)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>19. Functions in R</h2>
+        <p>Functions are reusable blocks of code.</p>
+        <pre><code>greet <- function() {
+    print("Welcome to R!")
+}
+
+greet()</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>20. Function Parameters</h2>
+        <pre><code>greet <- function(name) {
+    print(paste("Hello", name))
+}
+
+greet("Student")</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>21. Return Values</h2>
+        <pre><code>add <- function(a, b) {
+    result <- a + b
+    return(result)
+}
+
+answer <- add(10, 20)
+
+print(answer)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>22. Vectors in R</h2>
+        <p>
+            A vector stores multiple values of the same basic type.
+        </p>
+        <pre><code>numbers <- c(10, 20, 30, 40, 50)
+
+print(numbers)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>23. Accessing Vector Elements</h2>
+        <p>R uses one-based indexing for vectors.</p>
+        <pre><code>numbers <- c(10, 20, 30, 40)
+
+print(numbers[1])
+print(numbers[3])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>24. Vector Operations</h2>
+        <pre><code>a <- c(10, 20, 30)
+b <- c(1, 2, 3)
+
+print(a + b)
+print(a * b)
+print(a / b)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>25. Sequences in R</h2>
+        <p>Use seq() to generate sequences of numbers.</p>
+        <pre><code>numbers <- seq(1, 10, by = 2)
+
+print(numbers)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>26. Repeating Values</h2>
+        <p>Use rep() to repeat values.</p>
+        <pre><code>numbers <- rep(5, times = 4)
+
+print(numbers)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>27. Matrices in R</h2>
+        <p>
+            A matrix is a two-dimensional collection of values
+            of the same basic type.
+        </p>
+        <pre><code>numbers <- matrix(
+    c(1, 2, 3, 4, 5, 6),
+    nrow = 2,
+    ncol = 3
+)
+
+print(numbers)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>28. Accessing Matrix Elements</h2>
+        <pre><code>numbers <- matrix(
+    1:9,
+    nrow = 3
+)
+
+print(numbers[1, 2])
+print(numbers[2, 3])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>29. Arrays in R</h2>
+        <p>Arrays can store data across multiple dimensions.</p>
+        <pre><code>numbers <- array(
+    1:12,
+    dim = c(2, 3, 2)
+)
+
+print(numbers)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>30. Lists in R</h2>
+        <p>
+            Lists can contain different types of data, including
+            vectors, strings, numbers, and other lists.
+        </p>
+        <pre><code>student <- list(
+    name = "Alex",
+    age = 16,
+    marks = 90
+)
+
+print(student)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>31. Accessing List Elements</h2>
+        <pre><code>student <- list(
+    name = "Alex",
+    age = 16
+)
+
+print(student$name)
+print(student[[2]])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>32. Factors in R</h2>
+        <p>
+            Factors represent categorical data, such as grades
+            or categories.
+        </p>
+        <pre><code>grade <- factor(
+    c("A", "B", "A", "C", "B")
+)
+
+print(grade)
+print(levels(grade))</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>33. Data Frames in R</h2>
+        <p>
+            A data frame stores data in rows and columns.
+            Different columns can have different data types.
+        </p>
+        <pre><code>students <- data.frame(
+    name = c("Alex", "Sam", "Taylor"),
+    age = c(16, 17, 16),
+    marks = c(90, 85, 92)
+)
+
+print(students)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>34. Viewing Data Frames</h2>
+        <pre><code>print(students)
+
+head(students)
+
+tail(students)
+
+str(students)
+
+summary(students)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>35. Selecting Data Frame Columns</h2>
+        <pre><code>students <- data.frame(
+    name = c("Alex", "Sam"),
+    marks = c(90, 85)
+)
+
+print(students$name)
+print(students[["marks"]])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>36. Adding Columns</h2>
+        <pre><code>students$age <- c(16, 17)
+
+print(students)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>37. Adding Rows</h2>
+        <pre><code>students <- data.frame(
+    name = c("Alex", "Sam"),
+    marks = c(90, 85)
+)
+
+new_student <- data.frame(
+    name = "Taylor",
+    marks = 92
+)
+
+students <- rbind(students, new_student)
+
+print(students)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>38. Filtering Data</h2>
+        <p>Use conditions to select matching rows.</p>
+        <pre><code>students <- data.frame(
+    name = c("Alex", "Sam", "Taylor"),
+    marks = c(90, 70, 95)
+)
+
+high_scores <- students[
+    students$marks > 80,
+]
+
+print(high_scores)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>39. Sorting Data</h2>
+        <p>Use order() to sort data.</p>
+        <pre><code>students <- data.frame(
+    name = c("Alex", "Sam", "Taylor"),
+    marks = c(90, 70, 95)
+)
+
+sorted_students <- students[
+    order(students$marks),
+]
+
+print(sorted_students)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>40. Missing Values</h2>
+        <p>R represents missing values using NA.</p>
+        <pre><code>numbers <- c(10, 20, NA, 40)
+
+print(is.na(numbers))
+
+print(mean(numbers, na.rm = TRUE))</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>41. Mathematical Functions</h2>
+        <ul>
+            <li><code>sum()</code> - Adds values.</li>
+            <li><code>mean()</code> - Calculates average.</li>
+            <li><code>median()</code> - Finds the middle value.</li>
+            <li><code>min()</code> - Finds the smallest value.</li>
+            <li><code>max()</code> - Finds the largest value.</li>
+            <li><code>sqrt()</code> - Calculates square root.</li>
+            <li><code>abs()</code> - Returns absolute value.</li>
+            <li><code>round()</code> - Rounds numbers.</li>
+        </ul>
+        <pre><code>numbers <- c(10, 20, 30, 40, 50)
+
+print(sum(numbers))
+print(mean(numbers))
+print(median(numbers))
+print(max(numbers))</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>42. Statistical Functions</h2>
+        <pre><code>marks <- c(70, 80, 90, 85, 95)
+
+print(mean(marks))
+print(median(marks))
+print(sd(marks))
+print(var(marks))
+print(range(marks))</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>43. Reading CSV Files</h2>
+        <p>Use read.csv() to read CSV data.</p>
+        <pre><code>data <- read.csv("students.csv")
+
+print(data)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>44. Writing CSV Files</h2>
+        <p>Use write.csv() to save data to a CSV file.</p>
+        <pre><code>students <- data.frame(
+    name = c("Alex", "Sam"),
+    marks = c(90, 85)
+)
+
+write.csv(
+    students,
+    "students_output.csv",
+    row.names = FALSE
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>45. Basic Plotting</h2>
+        <p>R provides built-in functions for creating charts.</p>
+        <pre><code>marks <- c(70, 80, 90, 85, 95)
+
+plot(marks)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>46. Bar Charts</h2>
+        <pre><code>marks <- c(70, 80, 90)
+
+names(marks) <- c(
+    "Alex",
+    "Sam",
+    "Taylor"
+)
+
+barplot(
+    marks,
+    main = "Student Marks",
+    xlab = "Students",
+    ylab = "Marks"
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>47. Histograms</h2>
+        <p>Histograms show the distribution of numerical data.</p>
+        <pre><code>marks <- c(
+    60, 65, 70, 75, 80,
+    85, 90, 95, 100
+)
+
+hist(
+    marks,
+    main = "Marks Distribution",
+    xlab = "Marks"
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>48. Pie Charts</h2>
+        <pre><code>values <- c(40, 30, 20, 10)
+
+labels <- c(
+    "Math",
+    "Science",
+    "English",
+    "Computer"
+)
+
+pie(
+    values,
+    labels = labels,
+    main = "Subject Distribution"
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>49. Packages in R</h2>
+        <p>
+            Packages extend R with additional functions and tools.
+        </p>
+        <p>Install a package:</p>
+        <pre><code>install.packages("ggplot2")</code></pre>
+        <p>Load a package:</p>
+        <pre><code>library(ggplot2)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>50. Introduction to ggplot2</h2>
+        <p>
+            ggplot2 is a popular package for creating data
+            visualizations.
+        </p>
+        <pre><code>library(ggplot2)
+
+data <- data.frame(
+    name = c("Alex", "Sam", "Taylor"),
+    marks = c(90, 85, 95)
+)
+
+ggplot(data, aes(x = name, y = marks)) +
+    geom_col() +
+    labs(
+        title = "Student Marks",
+        x = "Student",
+        y = "Marks"
+    )</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>51. Correlation</h2>
+        <p>
+            Correlation measures the strength and direction
+            of a relationship between two numerical variables.
+        </p>
+        <pre><code>x <- c(10, 20, 30, 40, 50)
+y <- c(15, 25, 35, 45, 55)
+
+correlation <- cor(x, y)
+
+print(correlation)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>52. Linear Regression</h2>
+        <p>
+            Linear regression models the relationship between
+            a response variable and one or more explanatory variables.
+        </p>
+        <pre><code>data <- data.frame(
+    hours = c(1, 2, 3, 4, 5),
+    marks = c(50, 55, 65, 70, 80)
+)
+
+model <- lm(
+    marks ~ hours,
+    data = data
+)
+
+print(summary(model))</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>53. Apply Functions</h2>
+        <p>
+            apply() performs a function over the rows or columns
+            of a matrix or array.
+        </p>
+        <pre><code>numbers <- matrix(
+    1:9,
+    nrow = 3
+)
+
+print(apply(numbers, 1, sum))
+print(apply(numbers, 2, sum))</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>54. Working with Dates</h2>
+        <p>R supports date values using as.Date().</p>
+        <pre><code>today <- as.Date("2026-12-05")
+
+print(today)
+
+print(today + 7)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>55. Practice Exercises</h2>
+        <ol>
+            <li>Print your name using R.</li>
+            <li>Create variables for your name and age.</li>
+            <li>Add two numbers using a function.</li>
+            <li>Create a vector of ten numbers.</li>
+            <li>Find the average of a vector.</li>
+            <li>Create a matrix with three rows.</li>
+            <li>Create a list containing student information.</li>
+            <li>Create a data frame of five students.</li>
+            <li>Filter students with marks above 80.</li>
+            <li>Read a CSV file.</li>
+            <li>Create a bar chart.</li>
+            <li>Calculate the correlation between two vectors.</li>
+            <li>Build a simple linear regression model.</li>
+        </ol>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>56. Advantages of R</h2>
+        <ul>
+            <li>Free and open-source.</li>
+            <li>Excellent statistical capabilities.</li>
+            <li>Powerful data visualization tools.</li>
+            <li>Large collection of packages.</li>
+            <li>Useful for research and data science.</li>
+            <li>Works with many data formats.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>57. Disadvantages of R</h2>
+        <ul>
+            <li>Can use significant memory for large datasets.</li>
+            <li>May be slower than some compiled languages for certain tasks.</li>
+            <li>Some programming concepts take time to learn.</li>
+            <li>Package compatibility can require attention.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>58. Conclusion</h2>
+        <p>
+            R is a powerful programming language for statistics,
+            data analysis, and visualization. Learning variables,
+            vectors, matrices, lists, data frames, functions,
+            statistical methods, and charts will help you build
+            a strong foundation.
+        </p>
+        <p>
+            Keep practicing and start creating your own data
+            analysis projects using R!
+        </p>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+        <a href="index.html" class="back-home">HOME</a>
+    </div>
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
