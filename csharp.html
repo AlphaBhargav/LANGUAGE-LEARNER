@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Complete Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+<h1>C# COMPLETE TUTORIAL</h1>
+<p>Learn C# from beginner to advanced level with simple explanations, examples and practical exercises.</p>
+
+<section class="tutorial-section">
+<h2>1. Introduction to C#</h2>
+<p>C# (C-Sharp) is a modern, object-oriented programming language developed by Microsoft. It is commonly used with the .NET platform.</p>
+<p><b>Features of C#:</b></p>
+<ul>
+<li>Object-oriented programming support.</li>
+<li>Strongly typed language.</li>
+<li>Automatic memory management.</li>
+<li>Exception handling.</li>
+<li>Supports asynchronous programming.</li>
+<li>Works across multiple platforms with modern .NET.</li>
+</ul>
+<p><b>Uses of C#:</b></p>
+<ul>
+<li>Desktop applications.</li>
+<li>Web applications and APIs.</li>
+<li>Game development using Unity.</li>
+<li>Cloud applications.</li>
+<li>Mobile applications.</li>
+<li>Enterprise software.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>2. Installing C# Tools</h2>
+<p>To start programming in C#, install the .NET SDK and a code editor such as Visual Studio or Visual Studio Code.</p>
+<pre><code>dotnet --version
+
+dotnet new console -n MyFirstApp
+
+cd MyFirstApp
+
+dotnet run</code></pre>
+<p>These commands check the SDK, create a console application and run it.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>3. First C# Program</h2>
+<p>A simple C# program prints a message to the screen.</p>
+<pre><code>using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello World!");
+    }
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>4. C# Comments</h2>
+<p>Comments explain code and are ignored by the compiler.</p>
+<pre><code>// Single-line comment
+
+/*
+   Multi-line comment
+*/
+
+/// &lt;summary&gt;
+/// This is an XML documentation comment.
+/// &lt;/summary&gt;
+
+Console.WriteLine("Learning C#");</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>5. C# Variables</h2>
+<p>Variables store data that can be used in a program.</p>
+<pre><code>using System;
+
+class Program
+{
+    static void Main()
+    {
+        string name = "Student";
+        int age = 16;
+        double marks = 90.5;
+        bool isStudent = true;
+
+        Console.WriteLine(name);
+        Console.WriteLine(age);
+        Console.WriteLine(marks);
+        Console.WriteLine(isStudent);
+    }
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>6. C# Data Types</h2>
+<ul>
+<li><b>int:</b> Whole numbers.</li>
+<li><b>long:</b> Large whole numbers.</li>
+<li><b>float:</b> Single-precision decimal numbers.</li>
+<li><b>double:</b> Double-precision decimal numbers.</li>
+<li><b>decimal:</b> High-precision decimal values.</li>
+<li><b>char:</b> A single character.</li>
+<li><b>string:</b> Text.</li>
+<li><b>bool:</b> True or false.</li>
+</ul>
+<pre><code>int age = 16;
+long population = 8000000L;
+float price = 25.5f;
+double percentage = 89.75;
+decimal amount = 100.50m;
+char grade = 'A';
+string name = "Rahul";
+bool passed = true;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>7. C# Constants</h2>
+<p>A constant stores a value that cannot be changed after declaration.</p>
+<pre><code>const double PI = 3.14159;
+const int MAX_MARKS = 100;
+
+Console.WriteLine(PI);
+Console.WriteLine(MAX_MARKS);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>8. C# Type Casting</h2>
+<p>Type casting converts a value from one data type to another.</p>
+<pre><code>int number = 10;
+
+double result = number;
+
+double price = 25.75;
+
+int roundedDown = (int)price;
+
+string text = "100";
+
+int value = Convert.ToInt32(text);
+
+Console.WriteLine(result);
+Console.WriteLine(roundedDown);
+Console.WriteLine(value);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>9. C# Operators</h2>
+<ul>
+<li><b>Arithmetic:</b> +, -, *, /, %</li>
+<li><b>Assignment:</b> =, +=, -=, *=, /=</li>
+<li><b>Comparison:</b> ==, !=, &gt;, &lt;, &gt;=, &lt;=</li>
+<li><b>Logical:</b> &amp;&amp;, ||, !</li>
+<li><b>Increment:</b> ++</li>
+<li><b>Decrement:</b> --</li>
+<li><b>Null operators:</b> ??, ?.</li>
+</ul>
+<pre><code>int a = 10;
+int b = 5;
+
+Console.WriteLine(a + b);
+Console.WriteLine(a - b);
+Console.WriteLine(a * b);
+Console.WriteLine(a / b);
+Console.WriteLine(a % b);
+
+Console.WriteLine(a > b);
+Console.WriteLine(a == b);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>10. C# Input and Output</h2>
+<p>Console.WriteLine() displays information. Console.ReadLine() reads text from the user.</p>
+<pre><code>Console.Write("Enter your name: ");
+
+string name = Console.ReadLine() ?? "";
+
+Console.WriteLine("Hello " + name);</code></pre>
+<p>Reading a number:</p>
+<pre><code>Console.Write("Enter your age: ");
+
+string input = Console.ReadLine() ?? "";
+
+if (int.TryParse(input, out int age))
+{
+    Console.WriteLine("Age: " + age);
+}
+else
+{
+    Console.WriteLine("Please enter a valid number.");
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>11. C# Conditional Statements</h2>
+<p>Conditional statements execute code based on conditions.</p>
+
+<h3>if Statement</h3>
+<pre><code>int age = 18;
+
+if (age >= 18)
+{
+    Console.WriteLine("Adult");
+}</code></pre>
+
+<h3>if...else Statement</h3>
+<pre><code>int marks = 75;
+
+if (marks >= 40)
+{
+    Console.WriteLine("Pass");
+}
+else
+{
+    Console.WriteLine("Fail");
+}</code></pre>
+
+<h3>if...else if...else</h3>
+<pre><code>int marks = 85;
+
+if (marks >= 90)
+{
+    Console.WriteLine("Grade A");
+}
+else if (marks >= 75)
+{
+    Console.WriteLine("Grade B");
+}
+else if (marks >= 40)
+{
+    Console.WriteLine("Grade C");
+}
+else
+{
+    Console.WriteLine("Fail");
+}</code></pre>
+
+<h3>switch Statement</h3>
+<pre><code>int day = 2;
+
+switch (day)
+{
+    case 1:
+        Console.WriteLine("Monday");
+        break;
+
+    case 2:
+        Console.WriteLine("Tuesday");
+        break;
+
+    default:
+        Console.WriteLine("Invalid day");
+        break;
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>12. C# Loops</h2>
+<p>Loops repeat a block of code.</p>
+
+<h3>for Loop</h3>
+<pre><code>for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine(i);
+}</code></pre>
+
+<h3>while Loop</h3>
+<pre><code>int i = 1;
+
+while (i <= 5)
+{
+    Console.WriteLine(i);
+    i++;
+}</code></pre>
+
+<h3>do...while Loop</h3>
+<pre><code>int i = 1;
+
+do
+{
+    Console.WriteLine(i);
+    i++;
+}
+while (i <= 5);</code></pre>
+
+<h3>foreach Loop</h3>
+<pre><code>string[] colors = { "Red", "Green", "Blue" };
+
+foreach (string color in colors)
+{
+    Console.WriteLine(color);
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>13. break and continue</h2>
+<p>break stops a loop. continue skips the current iteration.</p>
+<pre><code>for (int i = 1; i <= 10; i++)
+{
+    if (i == 5)
+    {
+        break;
+    }
+
+    Console.WriteLine(i);
+}
+
+for (int i = 1; i <= 5; i++)
+{
+    if (i == 3)
+    {
+        continue;
+    }
+
+    Console.WriteLine(i);
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>14. C# Arrays</h2>
+<p>An array stores multiple values of the same type.</p>
+<pre><code>int[] numbers = { 10, 20, 30, 40 };
+
+Console.WriteLine(numbers[0]);
+
+foreach (int number in numbers)
+{
+    Console.WriteLine(number);
+}</code></pre>
+
+<h3>Multidimensional Array</h3>
+<pre><code>int[,] matrix =
+{
+    { 1, 2 },
+    { 3, 4 }
+};
+
+Console.WriteLine(matrix[0, 1]);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>15. C# Strings</h2>
+<p>Strings store text and provide many useful methods.</p>
+<pre><code>string text = "Hello CSharp";
+
+Console.WriteLine(text.Length);
+Console.WriteLine(text.ToUpper());
+Console.WriteLine(text.ToLower());
+Console.WriteLine(text.Contains("CSharp"));
+Console.WriteLine(text.Replace("CSharp", "World"));
+Console.WriteLine(text.Substring(0, 5));</code></pre>
+
+<h3>String Interpolation</h3>
+<pre><code>string name = "Student";
+int age = 16;
+
+Console.WriteLine($"My name is {name} and I am {age} years old.");</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>16. C# Methods</h2>
+<p>A method is a reusable block of code that performs a task.</p>
+<pre><code>using System;
+
+class Program
+{
+    static void Greet()
+    {
+        Console.WriteLine("Welcome to C#");
+    }
+
+    static void Main()
+    {
+        Greet();
+    }
+}</code></pre>
+
+<h3>Method with Parameters</h3>
+<pre><code>static int Add(int a, int b)
+{
+    return a + b;
+}
+
+int result = Add(10, 20);
+
+Console.WriteLine(result);</code></pre>
+
+<h3>Method Overloading</h3>
+<pre><code>static int Add(int a, int b)
+{
+    return a + b;
+}
+
+static double Add(double a, double b)
+{
+    return a + b;
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>17. C# Classes and Objects</h2>
+<p>A class is a blueprint. An object is an instance of a class.</p>
+<pre><code>using System;
+
+class Student
+{
+    public string Name = "Rahul";
+    public int Age = 16;
+
+    public void Display()
+    {
+        Console.WriteLine(Name);
+        Console.WriteLine(Age);
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student student = new Student();
+
+        student.Display();
+    }
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>18. C# Constructors</h2>
+<p>A constructor initializes an object when it is created.</p>
+<pre><code>class Student
+{
+    public string Name;
+
+    public Student(string name)
+    {
+        Name = name;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine(Name);
+    }
+}
+
+Student student = new Student("Anita");
+
+student.Display();</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>19. C# Access Modifiers</h2>
+<p>Access modifiers control where class members can be accessed.</p>
+<ul>
+<li><b>public:</b> Accessible from anywhere allowed by the program.</li>
+<li><b>private:</b> Accessible only within the containing type.</li>
+<li><b>protected:</b> Accessible within the type and derived types.</li>
+<li><b>internal:</b> Accessible within the same assembly.</li>
+<li><b>protected internal:</b> Accessible within the assembly or derived types.</li>
+<li><b>private protected:</b> Accessible within the assembly and derived types.</li>
+</ul>
+<pre><code>class Student
+{
+    public string Name = "Rahul";
+
+    private int marks = 90;
+
+    public int GetMarks()
+    {
+        return marks;
+    }
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>20. C# Encapsulation</h2>
+<p>Encapsulation protects data by controlling access to fields and properties.</p>
+<pre><code>class BankAccount
+{
+    private decimal balance;
+
+    public decimal Balance
+    {
+        get { return balance; }
+    }
+
+    public void Deposit(decimal amount)
+    {
+        if (amount > 0)
+        {
+            balance += amount;
+        }
+    }
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>21. C# Inheritance</h2>
+<p>Inheritance allows one class to reuse members from another class.</p>
+<pre><code>class Animal
+{
+    public void Eat()
+    {
+        Console.WriteLine("Animal is eating");
+    }
+}
+
+class Dog : Animal
+{
+    public void Bark()
+    {
+        Console.WriteLine("Dog is barking");
+    }
+}
+
+Dog dog = new Dog();
+
+dog.Eat();
+dog.Bark();</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>22. C# Polymorphism</h2>
+<p>Polymorphism allows the same method name or interface to have different behaviors.</p>
+
+<h3>Method Overriding</h3>
+<pre><code>class Animal
+{
+    public virtual void Sound()
+    {
+        Console.WriteLine("Animal sound");
+    }
+}
+
+class Dog : Animal
+{
+    public override void Sound()
+    {
+        Console.WriteLine("Dog barks");
+    }
+}
+
+Animal animal = new Dog();
+
+animal.Sound();</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>23. C# Abstraction</h2>
+<p>Abstraction exposes important operations while hiding implementation details.</p>
+<pre><code>abstract class Shape
+{
+    public abstract double Area();
+}
+
+class Circle : Shape
+{
+    public double Radius;
+
+    public Circle(double radius)
+    {
+        Radius = radius;
+    }
+
+    public override double Area()
+    {
+        return Math.PI * Radius * Radius;
+    }
+}
+
+Circle circle = new Circle(5);
+
+Console.WriteLine(circle.Area());</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>24. C# Interfaces</h2>
+<p>An interface defines a contract that implementing classes must follow.</p>
+<pre><code>interface IVehicle
+{
+    void Start();
+}
+
+class Car : IVehicle
+{
+    public void Start()
+    {
+        Console.WriteLine("Car started");
+    }
+}
+
+Car car = new Car();
+
+car.Start();</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>25. C# Structs and Enums</h2>
+<h3>Struct</h3>
+<p>A struct is a value type that can contain data and methods.</p>
+<pre><code>struct Point
+{
+    public int X;
+    public int Y;
+
+    public Point(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+}
+
+Point p = new Point(10, 20);
+
+Console.WriteLine(p.X);</code></pre>
+
+<h3>Enum</h3>
+<p>An enum defines a named set of constant values.</p>
+<pre><code>enum Days
+{
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday
+}
+
+Days today = Days.Monday;
+
+Console.WriteLine(today);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>26. C# Collections</h2>
+<p>Collections store and manage groups of values.</p>
+
+<h3>List</h3>
+<pre><code>using System.Collections.Generic;
+
+List&lt;string&gt; names = new List&lt;string&gt;();
+
+names.Add("Rahul");
+names.Add("Anita");
+
+foreach (string name in names)
+{
+    Console.WriteLine(name);
+}</code></pre>
+
+<h3>Dictionary</h3>
+<pre><code>Dictionary&lt;string, int&gt; marks =
+    new Dictionary&lt;string, int&gt;();
+
+marks["Rahul"] = 90;
+marks["Anita"] = 85;
+
+Console.WriteLine(marks["Rahul"]);</code></pre>
+
+<h3>Queue and Stack</h3>
+<pre><code>Queue&lt;int&gt; queue = new Queue&lt;int&gt;();
+
+queue.Enqueue(10);
+queue.Enqueue(20);
+
+Console.WriteLine(queue.Dequeue());
+
+Stack&lt;int&gt; stack = new Stack&lt;int&gt;();
+
+stack.Push(10);
+stack.Push(20);
+
+Console.WriteLine(stack.Pop());</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>27. C# Exception Handling</h2>
+<p>Exception handling manages errors that occur while a program runs.</p>
+<pre><code>try
+{
+    int a = 10;
+    int b = 0;
+
+    int result = a / b;
+
+    Console.WriteLine(result);
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Cannot divide by zero.");
+}
+finally
+{
+    Console.WriteLine("Program finished.");
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>28. C# File Handling</h2>
+<p>C# can create, read and write files using classes from System.IO.</p>
+<pre><code>using System.IO;
+
+// Write to a file
+File.WriteAllText(
+    "notes.txt",
+    "Welcome to C#"
+);
+
+// Read from a file
+string content = File.ReadAllText("notes.txt");
+
+Console.WriteLine(content);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>29. C# LINQ</h2>
+<p>LINQ stands for Language Integrated Query. It helps query collections and other data sources.</p>
+<pre><code>int[] numbers = { 1, 2, 3, 4, 5, 6 };
+
+var evenNumbers = numbers.Where(n => n % 2 == 0);
+
+foreach (int number in evenNumbers)
+{
+    Console.WriteLine(number);
+}</code></pre>
+<p>Add <code>using System.Linq;</code> when needed.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>30. C# Generics</h2>
+<p>Generics allow classes and methods to work with different data types while maintaining type safety.</p>
+<pre><code>class Box&lt;T&gt;
+{
+    public T Value;
+
+    public Box(T value)
+    {
+        Value = value;
+    }
+}
+
+Box&lt;int&gt; numberBox = new Box&lt;int&gt;(100);
+
+Box&lt;string&gt; textBox = new Box&lt;string&gt;("Hello");
+
+Console.WriteLine(numberBox.Value);
+Console.WriteLine(textBox.Value);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>31. C# Async and Await</h2>
+<p>Async and await help write asynchronous code without blocking the current thread while waiting for many operations.</p>
+<pre><code>using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        await Task.Delay(1000);
+
+        Console.WriteLine("Task completed!");
+    }
+}</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>32. C# Practical Projects</h2>
+<p>Practice your C# skills by building these projects:</p>
+<ol>
+<li>Simple calculator.</li>
+<li>Student marks management system.</li>
+<li>Number guessing game.</li>
+<li>Bank account application.</li>
+<li>Library management system.</li>
+<li>Employee management system.</li>
+<li>To-do list application.</li>
+<li>Quiz application.</li>
+<li>Inventory management system.</li>
+<li>Simple desktop application.</li>
+</ol>
+</section>
+
+<section class="tutorial-section">
+<h2>33. C# Practice Questions</h2>
+<ol>
+<li>What is C#?</li>
+<li>What is the .NET platform?</li>
+<li>What are variables?</li>
+<li>Explain C# data types.</li>
+<li>What is type casting?</li>
+<li>Explain conditional statements.</li>
+<li>What are loops?</li>
+<li>What is an array?</li>
+<li>What is a method?</li>
+<li>What is method overloading?</li>
+<li>What are classes and objects?</li>
+<li>What is a constructor?</li>
+<li>Explain inheritance.</li>
+<li>What is polymorphism?</li>
+<li>What is encapsulation?</li>
+<li>What is abstraction?</li>
+<li>What is an interface?</li>
+<li>What are collections?</li>
+<li>What is exception handling?</li>
+<li>What are LINQ and generics?</li>
+</ol>
+</section>
+
+<section class="tutorial-section">
+<h2>34. C# Final Example</h2>
+<p>A small student report program using variables, conditions, loops and methods.</p>
+<pre><code>using System;
+
+class Program
+{
+    static string GetGrade(int marks)
+    {
+        if (marks >= 90)
+            return "A";
+
+        if (marks >= 75)
+            return "B";
+
+        if (marks >= 40)
+            return "C";
+
+        return "Fail";
+    }
+
+    static void Main()
+    {
+        string name = "Student";
+        int[] marks = { 90, 85, 75 };
+
+        int total = 0;
+
+        foreach (int mark in marks)
+        {
+            total += mark;
+        }
+
+        double average = (double)total / marks.Length;
+
+        Console.WriteLine("STUDENT REPORT");
+        Console.WriteLine("Name: " + name);
+        Console.WriteLine("Total: " + total);
+        Console.WriteLine("Average: " + average);
+        Console.WriteLine("Grade: " + GetGrade((int)average));
+    }
+}</code></pre>
+</section>
+
+<div style="text-align:center; margin:40px 0;">
+    <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+    <a href="index.html" class="back-home">HOME</a>
+</div>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
+
