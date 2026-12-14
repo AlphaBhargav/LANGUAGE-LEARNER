@@ -1,0 +1,821 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Complete Tutorial</title>
+    <link rel="stylesheet" href="2.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            line-height: 1.7;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: #1e293b;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #38bdf8;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #facc15;
+        }
+
+        section {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        pre {
+            background: #020617;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #a7f3d0;
+        }
+
+        code {
+            color: #facc15;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 18px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>HTML COMPLETE TUTORIAL</h1>
+    <p>Learn HTML from Beginner to Advanced Level</p>
+    <p>Examples | Explanations | Practice | Projects</p>
+</header>
+
+<a class="back" href="index.html">← Back to Home</a>
+
+<section>
+    <h2>1. What is HTML?</h2>
+
+    <p>
+        HTML stands for HyperText Markup Language.
+        It is the standard markup language used to create
+        the structure of web pages.
+    </p>
+
+    <p>
+        HTML tells the browser what content to display,
+        such as headings, paragraphs, images, links,
+        tables, forms and videos.
+    </p>
+
+    <h3>Important points:</h3>
+    <ul>
+        <li>HTML is a markup language, not a programming language.</li>
+        <li>HTML is used to structure web pages.</li>
+        <li>HTML works with CSS and JavaScript.</li>
+        <li>HTML files usually end with .html.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>2. Basic HTML Document Structure</h2>
+
+    <p>Every basic HTML page follows a standard structure.</p>
+
+    <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;Welcome to HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </pre>
+
+    <h3>Explanation:</h3>
+    <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code> declares an HTML5 document.</li>
+        <li><code>&lt;html&gt;</code> is the root element.</li>
+        <li><code>&lt;head&gt;</code> contains page information.</li>
+        <li><code>&lt;title&gt;</code> sets the browser tab title.</li>
+        <li><code>&lt;body&gt;</code> contains visible page content.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>3. HTML Elements and Tags</h2>
+
+    <p>
+        HTML uses tags to define elements.
+        Most elements have an opening tag, content and closing tag.
+    </p>
+
+    <pre>
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;h1&gt;This is a heading.&lt;/h1&gt;
+
+&lt;button&gt;Click Me&lt;/button&gt;
+    </pre>
+
+    <p>
+        Some elements are called void elements because
+        they do not have closing tags.
+    </p>
+
+    <pre>
+&lt;br&gt;
+&lt;hr&gt;
+&lt;img src="photo.jpg" alt="A photo"&gt;
+&lt;input type="text"&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>4. HTML Headings</h2>
+
+    <p>HTML provides six heading levels.</p>
+
+    <pre>
+&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;h3&gt;Heading 3&lt;/h3&gt;
+&lt;h4&gt;Heading 4&lt;/h4&gt;
+&lt;h5&gt;Heading 5&lt;/h5&gt;
+&lt;h6&gt;Heading 6&lt;/h6&gt;
+    </pre>
+
+    <p>
+        <code>&lt;h1&gt;</code> is the highest-level heading,
+        while <code>&lt;h6&gt;</code> is the lowest-level heading.
+    </p>
+</section>
+
+<section>
+    <h2>5. HTML Paragraphs and Text Formatting</h2>
+
+    <pre>
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;b&gt;Bold text&lt;/b&gt;
+
+&lt;strong&gt;Important text&lt;/strong&gt;
+
+&lt;i&gt;Italic text&lt;/i&gt;
+
+&lt;em&gt;Emphasized text&lt;/em&gt;
+
+&lt;u&gt;Underlined text&lt;/u&gt;
+
+&lt;mark&gt;Highlighted text&lt;/mark&gt;
+
+&lt;small&gt;Small text&lt;/small&gt;
+
+&lt;del&gt;Deleted text&lt;/del&gt;
+
+&lt;ins&gt;Inserted text&lt;/ins&gt;
+
+H&lt;sub&gt;2&lt;/sub&gt;O
+
+X&lt;sup&gt;2&lt;/sup&gt;
+    </pre>
+
+    <p>
+        Use <code>&lt;strong&gt;</code> and
+        <code>&lt;em&gt;</code> when the meaning of the text
+        is important, rather than using bold or italic only for appearance.
+    </p>
+</section>
+
+<section>
+    <h2>6. HTML Links</h2>
+
+    <p>
+        The anchor tag creates hyperlinks.
+    </p>
+
+    <pre>
+&lt;a href="https://www.example.com"&gt;
+    Visit Example
+&lt;/a&gt;
+    </pre>
+
+    <h3>Open a link in a new tab:</h3>
+
+    <pre>
+&lt;a href="https://www.example.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+   Open Website
+&lt;/a&gt;
+    </pre>
+
+    <h3>Link to another page in your project:</h3>
+
+    <pre>
+&lt;a href="about.html"&gt;About Us&lt;/a&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>7. HTML Images</h2>
+
+    <p>
+        The image tag displays pictures on a web page.
+    </p>
+
+    <pre>
+&lt;img src="flower.jpg"
+     alt="A beautiful flower"
+     width="300"&gt;
+    </pre>
+
+    <h3>Important attributes:</h3>
+    <ul>
+        <li><code>src</code> specifies the image location.</li>
+        <li><code>alt</code> provides alternative text.</li>
+        <li><code>width</code> sets the image width.</li>
+        <li><code>height</code> sets the image height.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>8. HTML Lists</h2>
+
+    <h3>Unordered List</h3>
+
+    <pre>
+&lt;ul&gt;
+    &lt;li&gt;Apple&lt;/li&gt;
+    &lt;li&gt;Banana&lt;/li&gt;
+    &lt;li&gt;Orange&lt;/li&gt;
+&lt;/ul&gt;
+    </pre>
+
+    <h3>Ordered List</h3>
+
+    <pre>
+&lt;ol&gt;
+    &lt;li&gt;Wake up&lt;/li&gt;
+    &lt;li&gt;Study HTML&lt;/li&gt;
+    &lt;li&gt;Practice coding&lt;/li&gt;
+&lt;/ol&gt;
+    </pre>
+
+    <h3>Description List</h3>
+
+    <pre>
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;A markup language for web pages.&lt;/dd&gt;
+
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;A language used to style web pages.&lt;/dd&gt;
+&lt;/dl&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>9. HTML Tables</h2>
+
+    <p>Tables organize information into rows and columns.</p>
+
+    <pre>
+&lt;table border="1"&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Age&lt;/th&gt;
+    &lt;/tr&gt;
+
+    &lt;tr&gt;
+        &lt;td&gt;Rahul&lt;/td&gt;
+        &lt;td&gt;18&lt;/td&gt;
+    &lt;/tr&gt;
+
+    &lt;tr&gt;
+        &lt;td&gt;Priya&lt;/td&gt;
+        &lt;td&gt;19&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+    </pre>
+
+    <h3>Important table tags:</h3>
+    <ul>
+        <li><code>&lt;table&gt;</code> creates a table.</li>
+        <li><code>&lt;tr&gt;</code> creates a row.</li>
+        <li><code>&lt;th&gt;</code> creates a header cell.</li>
+        <li><code>&lt;td&gt;</code> creates a data cell.</li>
+        <li><code>&lt;caption&gt;</code> adds a table caption.</li>
+        <li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> and <code>&lt;tfoot&gt;</code> organize table sections.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>10. HTML Forms</h2>
+
+    <p>
+        Forms collect information from users.
+        They are commonly used for registration, login and contact pages.
+    </p>
+
+    <pre>
+&lt;form action="/submit" method="post"&gt;
+
+    &lt;label for="name"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"
+           required&gt;
+
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"
+           required&gt;
+
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for="password"&gt;Password:&lt;/label&gt;
+    &lt;input type="password" id="password"
+           name="password"&gt;
+
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+
+&lt;/form&gt;
+    </pre>
+
+    <h3>Common input types:</h3>
+
+    <pre>
+&lt;input type="text"&gt;
+&lt;input type="password"&gt;
+&lt;input type="email"&gt;
+&lt;input type="number"&gt;
+&lt;input type="date"&gt;
+&lt;input type="time"&gt;
+&lt;input type="radio"&gt;
+&lt;input type="checkbox"&gt;
+&lt;input type="file"&gt;
+&lt;input type="submit"&gt;
+&lt;input type="reset"&gt;
+    </pre>
+
+    <h3>Other form elements:</h3>
+
+    <pre>
+&lt;textarea rows="4" cols="30"&gt;&lt;/textarea&gt;
+
+&lt;select&gt;
+    &lt;option&gt;HTML&lt;/option&gt;
+    &lt;option&gt;CSS&lt;/option&gt;
+    &lt;option&gt;JavaScript&lt;/option&gt;
+&lt;/select&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>11. HTML Buttons</h2>
+
+    <pre>
+&lt;button type="button"&gt;Click Me&lt;/button&gt;
+
+&lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+
+&lt;button type="reset"&gt;Reset Form&lt;/button&gt;
+    </pre>
+
+    <p>
+        A button can perform an action with JavaScript,
+        or submit or reset a form depending on its type.
+    </p>
+</section>
+
+<section>
+    <h2>12. HTML Div and Span</h2>
+
+    <h3>Div Element</h3>
+
+    <p>
+        The div element is a block-level container used
+        to group other elements.
+    </p>
+
+    <pre>
+&lt;div&gt;
+    &lt;h2&gt;My Website&lt;/h2&gt;
+    &lt;p&gt;Welcome to my website.&lt;/p&gt;
+&lt;/div&gt;
+    </pre>
+
+    <h3>Span Element</h3>
+
+    <p>
+        The span element is an inline container used
+        to group small parts of text.
+    </p>
+
+    <pre>
+&lt;p&gt;
+    Learn
+    &lt;span style="color:blue;"&gt;HTML&lt;/span&gt;
+    today.
+&lt;/p&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>13. HTML Semantic Elements</h2>
+
+    <p>
+        Semantic elements describe the meaning of their content.
+        They help organize a page and make its structure clearer.
+    </p>
+
+    <pre>
+&lt;header&gt;
+    Website Header
+&lt;/header&gt;
+
+&lt;nav&gt;
+    Navigation Links
+&lt;/nav&gt;
+
+&lt;main&gt;
+    Main Content
+
+    &lt;section&gt;
+        A Section
+    &lt;/section&gt;
+
+    &lt;article&gt;
+        An Article
+    &lt;/article&gt;
+
+    &lt;aside&gt;
+        Related Content
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    Website Footer
+&lt;/footer&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>14. HTML Audio and Video</h2>
+
+    <h3>Audio</h3>
+
+    <pre>
+&lt;audio controls&gt;
+    &lt;source src="music.mp3" type="audio/mpeg"&gt;
+    Your browser does not support audio.
+&lt;/audio&gt;
+    </pre>
+
+    <h3>Video</h3>
+
+    <pre>
+&lt;video width="400" controls&gt;
+    &lt;source src="movie.mp4" type="video/mp4"&gt;
+    Your browser does not support video.
+&lt;/video&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>15. HTML Iframes</h2>
+
+    <p>
+        An iframe embeds another web page or supported content
+        inside the current page.
+    </p>
+
+    <pre>
+&lt;iframe
+    src="https://example.com"
+    width="400"
+    height="250"
+    title="Example website"&gt;
+&lt;/iframe&gt;
+    </pre>
+
+    <p>
+        Some websites do not allow themselves to be embedded
+        in an iframe.
+    </p>
+</section>
+
+<section>
+    <h2>16. HTML Attributes</h2>
+
+    <p>
+        Attributes provide additional information about HTML elements.
+    </p>
+
+    <pre>
+&lt;p id="intro"&gt;Introduction&lt;/p&gt;
+
+&lt;p class="description"&gt;Some text&lt;/p&gt;
+
+&lt;img src="photo.jpg" alt="Photo"&gt;
+
+&lt;input type="text" placeholder="Enter your name"&gt;
+
+&lt;button disabled&gt;Unavailable&lt;/button&gt;
+    </pre>
+
+    <h3>Common attributes:</h3>
+    <ul>
+        <li><code>id</code> gives an element a unique identifier.</li>
+        <li><code>class</code> groups elements for styling.</li>
+        <li><code>style</code> adds inline CSS.</li>
+        <li><code>title</code> provides extra information.</li>
+        <li><code>href</code> specifies a link destination.</li>
+        <li><code>src</code> specifies a resource location.</li>
+        <li><code>alt</code> describes an image.</li>
+        <li><code>disabled</code> disables supported controls.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>17. HTML Comments</h2>
+
+    <p>Comments are not displayed as page content.</p>
+
+    <pre>
+&lt;!-- This is an HTML comment --&gt;
+
+&lt;p&gt;This paragraph is visible.&lt;/p&gt;
+    </pre>
+
+    <p>Comments help developers explain their code.</p>
+</section>
+
+<section>
+    <h2>18. HTML Entities</h2>
+
+    <p>
+        HTML entities display reserved characters and special symbols.
+    </p>
+
+    <pre>
+&amp;lt;       displays &lt;
+&amp;gt;       displays &gt;
+&amp;amp;      displays &amp;
+&amp;nbsp;     creates a non-breaking space
+&amp;copy;     displays ©
+&amp;reg;      displays ®
+&amp;euro;     displays €
+    </pre>
+</section>
+
+<section>
+    <h2>19. HTML5 Features</h2>
+
+    <p>
+        HTML5 introduced modern elements and features for web development.
+    </p>
+
+    <ul>
+        <li>Semantic elements such as header, nav and footer.</li>
+        <li>Audio and video elements.</li>
+        <li>Improved form input types.</li>
+        <li>Canvas for drawing with JavaScript.</li>
+        <li>SVG support for vector graphics.</li>
+        <li>Better support for mobile-friendly web pages.</li>
+    </ul>
+
+    <h3>Canvas Example</h3>
+
+    <pre>
+&lt;canvas id="myCanvas"
+        width="300"
+        height="150"&gt;
+&lt;/canvas&gt;
+    </pre>
+
+    <p>
+        Canvas drawing is controlled using JavaScript.
+    </p>
+</section>
+
+<section>
+    <h2>20. HTML Meta Tags</h2>
+
+    <p>
+        Meta tags provide information about the web page.
+        They are placed inside the head element.
+    </p>
+
+    <pre>
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+
+    &lt;meta name="viewport"
+          content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;meta name="description"
+          content="Learn HTML step by step"&gt;
+
+    &lt;title&gt;HTML Tutorial&lt;/title&gt;
+&lt;/head&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>21. HTML File Paths</h2>
+
+    <p>HTML can use relative paths to locate files.</p>
+
+    <pre>
+&lt;!-- File in the same folder --&gt;
+&lt;img src="photo.jpg" alt="Photo"&gt;
+
+&lt;!-- File inside an images folder --&gt;
+&lt;img src="images/photo.jpg" alt="Photo"&gt;
+
+&lt;!-- File in the parent folder --&gt;
+&lt;img src="../photo.jpg" alt="Photo"&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>22. HTML Accessibility Basics</h2>
+
+    <p>
+        Accessible HTML helps more people use websites,
+        including people who use assistive technology.
+    </p>
+
+    <ul>
+        <li>Use meaningful headings in a logical order.</li>
+        <li>Add descriptive alt text to useful images.</li>
+        <li>Use labels for form controls.</li>
+        <li>Use buttons for actions and links for navigation.</li>
+        <li>Give iframes descriptive title attributes.</li>
+        <li>Make sure text has sufficient color contrast.</li>
+    </ul>
+
+    <pre>
+&lt;label for="email"&gt;Email address&lt;/label&gt;
+
+&lt;input type="email"
+       id="email"
+       name="email"&gt;
+
+&lt;img src="logo.png" alt="Company logo"&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>23. HTML Best Practices</h2>
+
+    <ul>
+        <li>Always include the HTML5 doctype.</li>
+        <li>Use lowercase tag names.</li>
+        <li>Close elements that require closing tags.</li>
+        <li>Indent code properly.</li>
+        <li>Use meaningful element names and attributes.</li>
+        <li>Add alt text to images.</li>
+        <li>Use semantic HTML where appropriate.</li>
+        <li>Keep CSS in separate stylesheet files when practical.</li>
+        <li>Test your pages in a browser.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>24. HTML Interview Questions</h2>
+
+    <h3>Q1. What is HTML?</h3>
+    <p>HTML stands for HyperText Markup Language. It structures web pages.</p>
+
+    <h3>Q2. What is the difference between HTML and CSS?</h3>
+    <p>HTML defines page structure, while CSS controls presentation and layout.</p>
+
+    <h3>Q3. What is an HTML element?</h3>
+    <p>An element is a part of an HTML document, usually made from tags and content.</p>
+
+    <h3>Q4. What is the purpose of the alt attribute?</h3>
+    <p>It provides alternative text for an image.</p>
+
+    <h3>Q5. What is the difference between id and class?</h3>
+    <p>An id identifies a unique element, while a class can be shared by many elements.</p>
+
+    <h3>Q6. What is semantic HTML?</h3>
+    <p>It uses elements that describe the meaning and role of their content.</p>
+
+    <h3>Q7. What is the purpose of the form tag?</h3>
+    <p>It groups controls used to collect and submit user information.</p>
+
+    <h3>Q8. What is an iframe?</h3>
+    <p>It embeds another browsing context inside a web page.</p>
+</section>
+
+<section>
+    <h2>25. HTML Practice Questions</h2>
+
+    <ol>
+        <li>Create a page with a heading and paragraph.</li>
+        <li>Create an ordered list of five programming languages.</li>
+        <li>Create an unordered list of your hobbies.</li>
+        <li>Add an image to your web page.</li>
+        <li>Create a link to another HTML page.</li>
+        <li>Create a table showing student names and marks.</li>
+        <li>Create a form with name and email fields.</li>
+        <li>Create a page using header, main and footer.</li>
+        <li>Add an audio player to a page.</li>
+        <li>Create a registration form using different input types.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>26. HTML Mini Projects</h2>
+
+    <h3>Project 1: Personal Profile Page</h3>
+    <p>Create a page with your name, introduction, hobbies and photo.</p>
+
+    <h3>Project 2: Student Registration Form</h3>
+    <p>Create a form with name, email, course and gender fields.</p>
+
+    <h3>Project 3: College Timetable</h3>
+    <p>Create a timetable using HTML tables.</p>
+
+    <h3>Project 4: Portfolio Website</h3>
+    <p>Create a website with About, Skills, Projects and Contact sections.</p>
+
+    <h3>Project 5: Online Learning Page</h3>
+    <p>Create a page containing course descriptions and links to tutorials.</p>
+</section>
+
+<section>
+    <h2>27. HTML Learning Roadmap</h2>
+
+    <ol>
+        <li>Learn basic HTML structure.</li>
+        <li>Practice headings, paragraphs and formatting.</li>
+        <li>Learn links, images and lists.</li>
+        <li>Practice tables and forms.</li>
+        <li>Learn semantic HTML.</li>
+        <li>Understand accessibility and best practices.</li>
+        <li>Build small HTML projects.</li>
+        <li>Learn CSS to style your pages.</li>
+        <li>Learn JavaScript to add interactivity.</li>
+    </ol>
+</section>
+
+<footer>
+    <p>HTML Complete Tutorial</p>
+    <p>Keep Learning | Keep Practicing | Keep Building</p>
+    <a href="index.html">Back to Home</a>
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>
+
