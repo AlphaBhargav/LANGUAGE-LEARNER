@@ -1,0 +1,692 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript Programming Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+    <h1>TYPESCRIPT PROGRAMMING TUTORIAL</h1>
+    <p>
+        Welcome to the TypeScript programming tutorial! Learn TypeScript
+        from beginner to advanced level with simple explanations and
+        practical examples.
+    </p>
+
+    <div class="tutorial-section">
+        <h2>1. Introduction to TypeScript</h2>
+        <p>
+            TypeScript is an open-source programming language developed
+            by Microsoft. It is built on JavaScript and adds static
+            typing and other development features.
+        </p>
+        <p>
+            TypeScript code is commonly compiled into JavaScript so it
+            can run in browsers and JavaScript environments.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>2. Features of TypeScript</h2>
+        <ul>
+            <li>Static type checking.</li>
+            <li>Supports JavaScript features.</li>
+            <li>Classes and interfaces.</li>
+            <li>Type inference.</li>
+            <li>Generics.</li>
+            <li>Better editor support and code navigation.</li>
+            <li>Useful for large applications.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>3. Applications of TypeScript</h2>
+        <ul>
+            <li>Frontend web development.</li>
+            <li>Backend development using Node.js.</li>
+            <li>Large web applications.</li>
+            <li>Mobile application development.</li>
+            <li>Desktop applications.</li>
+            <li>Enterprise software development.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>4. Installing TypeScript</h2>
+        <p>
+            First, install Node.js from its official website.
+            Then open your terminal and install TypeScript.
+        </p>
+        <p>Node.js website: https://nodejs.org/</p>
+        <pre><code>npm install -g typescript</code></pre>
+        <p>Check the installed TypeScript version:</p>
+        <pre><code>tsc --version</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>5. First TypeScript Program</h2>
+        <p>Create a file named <code>hello.ts</code>.</p>
+        <pre><code>let message: string = "Hello, World!";
+
+console.log(message);</code></pre>
+        <p>Compile it using:</p>
+        <pre><code>tsc hello.ts</code></pre>
+        <p>Run the generated JavaScript file:</p>
+        <pre><code>node hello.js</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>6. Variables in TypeScript</h2>
+        <p>Variables store values in a program.</p>
+        <pre><code>let name: string = "Student";
+let age: number = 16;
+let active: boolean = true;
+
+console.log(name);
+console.log(age);
+console.log(active);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>7. Let, Const and Var</h2>
+        <p>
+            TypeScript supports let, const, and var for declaring variables.
+        </p>
+        <pre><code>let age = 16;
+age = 17;
+
+const country = "India";
+
+var score = 100;
+
+console.log(age);
+console.log(country);
+console.log(score);</code></pre>
+        <p>
+            Prefer let when a value needs reassignment and const when
+            the variable should not be reassigned.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>8. Data Types in TypeScript</h2>
+        <ul>
+            <li><code>string</code> - Text values.</li>
+            <li><code>number</code> - Numeric values.</li>
+            <li><code>boolean</code> - True or false.</li>
+            <li><code>bigint</code> - Large integer values.</li>
+            <li><code>symbol</code> - Unique identifiers.</li>
+            <li><code>undefined</code> - An undefined value.</li>
+            <li><code>null</code> - An intentional absence of a value.</li>
+        </ul>
+        <pre><code>let name: string = "TypeScript";
+let age: number = 16;
+let isStudent: boolean = true;
+
+console.log(name, age, isStudent);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>9. Type Annotations</h2>
+        <p>Type annotations explicitly specify the type of a variable.</p>
+        <pre><code>let username: string = "Alex";
+let marks: number = 90;
+let passed: boolean = true;
+
+console.log(username);
+console.log(marks);
+console.log(passed);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>10. Type Inference</h2>
+        <p>
+            TypeScript can automatically determine a variable's type
+            from its initial value.
+        </p>
+        <pre><code>let name = "Student";
+let age = 16;
+
+console.log(name);
+console.log(age);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>11. Any Type</h2>
+        <p>
+            The any type disables most type checking for a value.
+            Use it carefully because it reduces TypeScript's safety benefits.
+        </p>
+        <pre><code>let data: any = "Hello";
+
+data = 100;
+data = true;
+
+console.log(data);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>12. Unknown Type</h2>
+        <p>
+            The unknown type can hold any value, but it must be checked
+            before being used as a more specific type.
+        </p>
+        <pre><code>let value: unknown = "Hello TypeScript";
+
+if (typeof value === "string") {
+    console.log(value.toUpperCase());
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>13. Operators in TypeScript</h2>
+        <ul>
+            <li>Arithmetic: +, -, *, /, %</li>
+            <li>Comparison: ==, ===, !=, !==, &lt;, &gt;</li>
+            <li>Logical: &amp;&amp;, ||, !</li>
+            <li>Assignment: =, +=, -=, *=, /=</li>
+        </ul>
+        <pre><code>let a: number = 10;
+let b: number = 5;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a > b);
+console.log(a === b);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>14. If Statement</h2>
+        <pre><code>let age: number = 16;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Student");
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>15. Else If Statement</h2>
+        <pre><code>let marks: number = 85;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 75) {
+    console.log("Grade B");
+} else {
+    console.log("Keep practicing");
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>16. Switch Statement</h2>
+        <pre><code>let day: number = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    case 3:
+        console.log("Wednesday");
+        break;
+
+    default:
+        console.log("Other day");
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>17. For Loop</h2>
+        <pre><code>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>18. While Loop</h2>
+        <pre><code>let i: number = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>19. Do While Loop</h2>
+        <pre><code>let i: number = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>20. Break and Continue</h2>
+        <pre><code>for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        continue;
+    }
+
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>21. Functions in TypeScript</h2>
+        <p>Functions are reusable blocks of code.</p>
+        <pre><code>function greet(): void {
+    console.log("Welcome to TypeScript!");
+}
+
+greet();</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>22. Function Parameters</h2>
+        <pre><code>function greet(name: string): void {
+    console.log("Hello " + name);
+}
+
+greet("Student");</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>23. Return Types</h2>
+        <pre><code>function add(a: number, b: number): number {
+    return a + b;
+}
+
+let result: number = add(10, 20);
+
+console.log(result);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>24. Optional Parameters</h2>
+        <p>Optional parameters use a question mark.</p>
+        <pre><code>function greet(name?: string): void {
+    console.log("Hello " + (name ?? "Guest"));
+}
+
+greet();
+greet("Alex");</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>25. Default Parameters</h2>
+        <pre><code>function welcome(name: string = "Student"): void {
+    console.log("Welcome " + name);
+}
+
+welcome();
+welcome("Alex");</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>26. Arrow Functions</h2>
+        <p>Arrow functions provide a shorter way to write functions.</p>
+        <pre><code>const add = (a: number, b: number): number => {
+    return a + b;
+};
+
+console.log(add(10, 20));</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>27. Arrays in TypeScript</h2>
+        <p>Arrays store multiple values of the same type.</p>
+        <pre><code>let numbers: number[] = [10, 20, 30, 40];
+
+console.log(numbers[0]);
+
+numbers.push(50);
+
+console.log(numbers);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>28. Readonly Arrays</h2>
+        <p>Readonly arrays cannot be changed through that reference.</p>
+        <pre><code>const numbers: readonly number[] = [10, 20, 30];
+
+console.log(numbers);
+
+// numbers.push(40); // Error</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>29. Tuples in TypeScript</h2>
+        <p>Tuples store a fixed sequence of values with specified types.</p>
+        <pre><code>let student: [string, number] = ["Alex", 16];
+
+console.log(student[0]);
+console.log(student[1]);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>30. Objects in TypeScript</h2>
+        <p>Objects store related information using properties.</p>
+        <pre><code>let student: {
+    name: string;
+    age: number;
+} = {
+    name: "Alex",
+    age: 16
+};
+
+console.log(student.name);
+console.log(student.age);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>31. Type Aliases</h2>
+        <p>Type aliases create reusable names for types.</p>
+        <pre><code>type Student = {
+    name: string;
+    age: number;
+};
+
+let student: Student = {
+    name: "Alex",
+    age: 16
+};
+
+console.log(student);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>32. Interfaces</h2>
+        <p>Interfaces describe the structure of objects.</p>
+        <pre><code>interface Student {
+    name: string;
+    age: number;
+}
+
+const student: Student = {
+    name: "Alex",
+    age: 16
+};
+
+console.log(student.name);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>33. Union Types</h2>
+        <p>Union types allow a value to have one of several types.</p>
+        <pre><code>let id: string | number;
+
+id = 101;
+console.log(id);
+
+id = "ST101";
+console.log(id);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>34. Literal Types</h2>
+        <p>Literal types restrict a variable to specific values.</p>
+        <pre><code>let direction: "left" | "right" | "up" | "down";
+
+direction = "left";
+
+console.log(direction);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>35. Type Narrowing</h2>
+        <p>Type narrowing helps TypeScript determine a more specific type.</p>
+        <pre><code>function display(value: string | number): void {
+    if (typeof value === "string") {
+        console.log(value.toUpperCase());
+    } else {
+        console.log(value.toFixed(2));
+    }
+}
+
+display("hello");
+display(25);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>36. Classes in TypeScript</h2>
+        <p>Classes define properties and methods for objects.</p>
+        <pre><code>class Student {
+    name: string;
+    age: number;
+
+    constructor(name: string, age: number) {
+        this.name = name;
+        this.age = age;
+    }
+
+    display(): void {
+        console.log(this.name);
+        console.log(this.age);
+    }
+}
+
+const student = new Student("Alex", 16);
+student.display();</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>37. Access Modifiers</h2>
+        <p>Access modifiers control where class members can be accessed.</p>
+        <pre><code>class Student {
+    public name: string;
+    private marks: number;
+    protected school: string;
+
+    constructor() {
+        this.name = "Alex";
+        this.marks = 90;
+        this.school = "ABC School";
+    }
+
+    displayMarks(): void {
+        console.log(this.marks);
+    }
+}
+
+const s = new Student();
+
+console.log(s.name);
+s.displayMarks();</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>38. Inheritance</h2>
+        <p>Inheritance allows a class to reuse another class's functionality.</p>
+        <pre><code>class Animal {
+    eat(): void {
+        console.log("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+    bark(): void {
+        console.log("Dog is barking");
+    }
+}
+
+const dog = new Dog();
+
+dog.eat();
+dog.bark();</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>39. Generics</h2>
+        <p>Generics allow reusable code to work with different types.</p>
+        <pre><code>function display<T>(value: T): T {
+    return value;
+}
+
+console.log(display<number>(100));
+console.log(display<string>("Hello"));
+console.log(display<boolean>(true));</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>40. Enums</h2>
+        <p>Enums define a collection of named constants.</p>
+        <pre><code>enum Direction {
+    North,
+    South,
+    East,
+    West
+}
+
+let direction: Direction = Direction.North;
+
+console.log(direction);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>41. Modules and Exports</h2>
+        <p>Modules help organize code into separate files.</p>
+        <p><b>math.ts</b></p>
+        <pre><code>export function add(a: number, b: number): number {
+    return a + b;
+}</code></pre>
+        <p><b>main.ts</b></p>
+        <pre><code>import { add } from "./math";
+
+console.log(add(10, 20));</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>42. Promises and Async/Await</h2>
+        <p>Promises represent results that may become available later.</p>
+        <pre><code>function getMessage(): Promise<string> {
+    return Promise.resolve("Hello TypeScript");
+}
+
+async function main(): Promise<void> {
+    const message = await getMessage();
+    console.log(message);
+}
+
+main();</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>43. DOM Manipulation</h2>
+        <p>TypeScript can interact with HTML elements in a browser.</p>
+        <p><b>HTML:</b></p>
+        <pre><code>&lt;h1 id="heading"&gt;Hello&lt;/h1&gt;</code></pre>
+        <p><b>TypeScript:</b></p>
+        <pre><code>const heading = document.getElementById("heading");
+
+if (heading) {
+    heading.textContent = "Welcome to TypeScript!";
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>44. TypeScript Configuration</h2>
+        <p>
+            The tsconfig.json file controls how TypeScript compiles
+            a project.
+        </p>
+        <p>Create a configuration file using:</p>
+        <pre><code>tsc --init</code></pre>
+        <p>Example configuration:</p>
+        <pre><code>{
+    "compilerOptions": {
+        "target": "ES2020",
+        "module": "commonjs",
+        "strict": true,
+        "outDir": "./dist"
+    },
+    "include": ["src"]
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>45. Practice Exercises</h2>
+        <ol>
+            <li>Print your name using TypeScript.</li>
+            <li>Create variables for your name and age.</li>
+            <li>Add two numbers using a function.</li>
+            <li>Check whether a number is even or odd.</li>
+            <li>Print numbers from 1 to 20.</li>
+            <li>Create an array of five programming languages.</li>
+            <li>Create a Student interface.</li>
+            <li>Write a function using union types.</li>
+            <li>Create a class for employee details.</li>
+            <li>Write a generic function.</li>
+            <li>Build a simple calculator.</li>
+        </ol>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>46. Advantages of TypeScript</h2>
+        <ul>
+            <li>Helps catch many errors during development.</li>
+            <li>Improves code organization.</li>
+            <li>Supports modern JavaScript features.</li>
+            <li>Provides excellent editor support.</li>
+            <li>Useful for large applications.</li>
+            <li>Supports reusable types and interfaces.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>47. Disadvantages of TypeScript</h2>
+        <ul>
+            <li>Requires a compilation or build step in many projects.</li>
+            <li>Type definitions can take time to learn.</li>
+            <li>Some JavaScript libraries need separate type definitions.</li>
+            <li>Additional configuration may be required.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>48. Conclusion</h2>
+        <p>
+            TypeScript is a powerful language that improves JavaScript
+            development with static typing and modern programming features.
+            Learning variables, functions, arrays, objects, interfaces,
+            classes, generics, and modules will help you build a strong
+            foundation.
+        </p>
+        <p>Keep practicing and start building your own TypeScript projects!</p>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+        <a href="index.html" class="back-home">HOME</a>
+    </div>
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
