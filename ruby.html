@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby Programming Tutorial</title>
+    <link rel="stylesheet" href="2.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            line-height: 1.7;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: #7f1d1d;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #fca5a5;
+        }
+
+        h2 {
+            color: #f87171;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 5px;
+        }
+
+        section {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        pre {
+            background: #020617;
+            color: #86efac;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        code {
+            color: #86efac;
+        }
+
+        a {
+            color: #fca5a5;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #b91c1c;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>RUBY PROGRAMMING</h1>
+    <p>Complete Beginner to Advanced Ruby Tutorial</p>
+</header>
+
+<section>
+    <h2>1. Introduction to Ruby</h2>
+    <p>
+        Ruby is a high-level, general-purpose programming language.
+        It is designed to be simple, readable, and enjoyable to write.
+    </p>
+    <p>
+        Ruby was created by Yukihiro Matsumoto and first released in 1995.
+        It is widely known for its use in web development through Ruby on Rails.
+    </p>
+
+    <h3>Features of Ruby</h3>
+    <ul>
+        <li>Easy-to-read syntax</li>
+        <li>Object-oriented programming</li>
+        <li>Dynamic typing</li>
+        <li>Automatic memory management</li>
+        <li>Large collection of libraries and gems</li>
+        <li>Cross-platform support</li>
+    </ul>
+</section>
+
+<section>
+    <h2>2. Installing Ruby</h2>
+    <p>
+        To write and run Ruby programs, install Ruby on your computer
+        from the official Ruby website.
+    </p>
+    <p>Check whether Ruby is installed by running:</p>
+    <pre>ruby --version</pre>
+
+    <p>Run a Ruby file using:</p>
+    <pre>ruby program.rb</pre>
+</section>
+
+<section>
+    <h2>3. First Ruby Program</h2>
+    <p>Let's write our first Ruby program.</p>
+
+    <pre>
+puts "Hello, World!"
+    </pre>
+
+    <p><b>Output:</b></p>
+    <pre>Hello, World!</pre>
+
+    <p>
+        <code>puts</code> displays text and automatically moves
+        to a new line.
+    </p>
+</section>
+
+<section>
+    <h2>4. Comments in Ruby</h2>
+    <p>Comments explain code and are ignored when the program runs.</p>
+
+    <h3>Single-line comment</h3>
+    <pre>
+# This is a comment
+puts "Welcome to Ruby"
+    </pre>
+
+    <h3>Multi-line comment</h3>
+    <pre>
+=begin
+This is a multi-line comment.
+It can contain several lines.
+=end
+
+puts "Ruby is fun"
+    </pre>
+</section>
+
+<section>
+    <h2>5. Variables</h2>
+    <p>
+        Variables are names used to store information.
+        Ruby does not require you to declare a variable's data type.
+    </p>
+
+    <pre>
+name = "Alex"
+age = 18
+price = 99.5
+
+puts name
+puts age
+puts price
+    </pre>
+
+    <h3>Variable naming</h3>
+    <ul>
+        <li>Local variables usually use lowercase letters.</li>
+        <li>Use underscores to separate words.</li>
+        <li>Variable names cannot begin with a number.</li>
+    </ul>
+
+    <pre>
+student_name = "Sam"
+total_marks = 450
+    </pre>
+</section>
+
+<section>
+    <h2>6. Data Types</h2>
+    <p>Ruby has several built-in data types.</p>
+
+    <ul>
+        <li>Integer – whole numbers</li>
+        <li>Float – decimal numbers</li>
+        <li>String – text</li>
+        <li>Boolean – true or false</li>
+        <li>Array – ordered collection</li>
+        <li>Hash – key-value collection</li>
+        <li>Symbol – immutable identifier</li>
+        <li>Nil – represents no value</li>
+    </ul>
+
+    <pre>
+number = 25
+decimal = 10.5
+name = "Ruby"
+is_active = true
+items = [1, 2, 3]
+person = { name: "Alex", age: 20 }
+status = :active
+result = nil
+    </pre>
+</section>
+
+<section>
+    <h2>7. Checking Data Types</h2>
+    <p>Use the <code>class</code> method to check an object's class.</p>
+
+    <pre>
+name = "Ruby"
+age = 20
+price = 45.5
+
+puts name.class
+puts age.class
+puts price.class
+    </pre>
+
+    <p><b>Output:</b></p>
+    <pre>
+String
+Integer
+Float
+    </pre>
+</section>
+
+<section>
+    <h2>8. Constants</h2>
+    <p>
+        Constants are names intended for values that should not change.
+        Ruby constants begin with a capital letter.
+    </p>
+
+    <pre>
+PI = 3.14159
+SITE_NAME = "My Website"
+
+puts PI
+puts SITE_NAME
+    </pre>
+</section>
+
+<section>
+    <h2>9. Input and Output</h2>
+    <p>Use <code>puts</code> to display output.</p>
+    <p>Use <code>gets</code> to receive input from the user.</p>
+
+    <pre>
+puts "Enter your name:"
+name = gets.chomp
+
+puts "Hello, #{name}!"
+    </pre>
+
+    <p>
+        <code>gets</code> reads input, while <code>chomp</code>
+        removes the newline at the end.
+    </p>
+
+    <h3>Reading a number</h3>
+    <pre>
+puts "Enter your age:"
+age = gets.to_i
+
+puts "Your age is #{age}"
+    </pre>
+</section>
+
+<section>
+    <h2>10. String Operations</h2>
+    <p>Strings store text.</p>
+
+    <pre>
+first = "Hello"
+second = "Ruby"
+
+puts first + " " + second
+puts first.length
+puts second.upcase
+puts second.downcase
+puts second.reverse
+    </pre>
+
+    <h3>String interpolation</h3>
+    <pre>
+name = "Alex"
+age = 20
+
+puts "My name is #{name} and I am #{age} years old."
+    </pre>
+</section>
+
+<section>
+    <h2>11. Operators</h2>
+
+    <h3>Arithmetic operators</h3>
+    <pre>
+a = 10
+b = 3
+
+puts a + b
+puts a - b
+puts a * b
+puts a / b
+puts a % b
+puts a ** b
+    </pre>
+
+    <h3>Comparison operators</h3>
+    <pre>
+puts 10 == 10
+puts 10 != 5
+puts 10 > 5
+puts 10 < 5
+puts 10 >= 10
+puts 5 <= 10
+    </pre>
+
+    <h3>Logical operators</h3>
+    <pre>
+puts true && false
+puts true || false
+puts !true
+    </pre>
+</section>
+
+<section>
+    <h2>12. Conditional Statements</h2>
+    <p>Conditional statements allow programs to make decisions.</p>
+
+    <h3>if statement</h3>
+    <pre>
+age = 20
+
+if age >= 18
+  puts "You are an adult"
+end
+    </pre>
+
+    <h3>if-else statement</h3>
+    <pre>
+number = 7
+
+if number % 2 == 0
+  puts "Even number"
+else
+  puts "Odd number"
+end
+    </pre>
+
+    <h3>if-elsif-else statement</h3>
+    <pre>
+marks = 85
+
+if marks >= 90
+  puts "Grade A"
+elsif marks >= 75
+  puts "Grade B"
+elsif marks >= 50
+  puts "Grade C"
+else
+  puts "Needs improvement"
+end
+    </pre>
+</section>
+
+<section>
+    <h2>13. Unless Statement</h2>
+    <p>
+        The <code>unless</code> statement runs its block when
+        the condition is false.
+    </p>
+
+    <pre>
+logged_in = false
+
+unless logged_in
+  puts "Please log in"
+end
+    </pre>
+</section>
+
+<section>
+    <h2>14. Case Statement</h2>
+    <p>A case statement is useful when checking several possible values.</p>
+
+    <pre>
+day = "Monday"
+
+case day
+when "Monday"
+  puts "Start of the week"
+when "Friday"
+  puts "Almost weekend"
+when "Sunday"
+  puts "Weekend"
+else
+  puts "Regular day"
+end
+    </pre>
+</section>
+
+<section>
+    <h2>15. Loops</h2>
+
+    <h3>While loop</h3>
+    <pre>
+i = 1
+
+while i <= 5
+  puts i
+  i += 1
+end
+    </pre>
+
+    <h3>Until loop</h3>
+    <pre>
+i = 1
+
+until i > 5
+  puts i
+  i += 1
+end
+    </pre>
+
+    <h3>For loop</h3>
+    <pre>
+for i in 1..5
+  puts i
+end
+    </pre>
+
+    <h3>Times loop</h3>
+    <pre>
+5.times do |i|
+  puts i
+end
+    </pre>
+
+    <h3>Each loop</h3>
+    <pre>
+[10, 20, 30].each do |number|
+  puts number
+end
+    </pre>
+</section>
+
+<section>
+    <h2>16. Break and Next</h2>
+    <p>
+        <code>break</code> exits a loop.
+        <code>next</code> skips the current iteration.
+    </p>
+
+    <pre>
+(1..5).each do |number|
+  break if number == 4
+  puts number
+end
+
+(1..5).each do |number|
+  next if number == 3
+  puts number
+end
+    </pre>
+</section>
+
+<section>
+    <h2>17. Arrays</h2>
+    <p>
+        An array stores multiple values in an ordered collection.
+    </p>
+
+    <pre>
+fruits = ["Apple", "Banana", "Mango"]
+
+puts fruits[0]
+puts fruits[1]
+
+fruits.push("Orange")
+puts fruits.length
+
+fruits.each do |fruit|
+  puts fruit
+end
+    </pre>
+
+    <h3>Useful array methods</h3>
+    <pre>
+numbers = [5, 2, 8, 1]
+
+puts numbers.length
+puts numbers.first
+puts numbers.last
+
+numbers.push(10)
+numbers.pop
+
+puts numbers.sort
+puts numbers.reverse
+    </pre>
+</section>
+
+<section>
+    <h2>18. Hashes</h2>
+    <p>
+        A hash stores information as key-value pairs.
+    </p>
+
+    <pre>
+student = {
+  name: "Alex",
+  age: 20,
+  course: "Ruby"
+}
+
+puts student[:name]
+puts student[:age]
+
+student[:city] = "Hyderabad"
+
+student.each do |key, value|
+  puts "#{key}: #{value}"
+end
+    </pre>
+</section>
+
+<section>
+    <h2>19. Symbols</h2>
+    <p>
+        Symbols are commonly used as lightweight identifiers
+        and hash keys.
+    </p>
+
+    <pre>
+name = :ruby
+status = :active
+
+puts name
+puts status
+    </pre>
+</section>
+
+<section>
+    <h2>20. Ranges</h2>
+    <p>Ranges represent a sequence of values.</p>
+
+    <pre>
+numbers = (1..5)
+
+numbers.each do |number|
+  puts number
+end
+
+letters = ("a"..."e")
+puts letters.to_a
+    </pre>
+
+    <p>
+        <code>..</code> includes the ending value.
+        <code>...</code> excludes the ending value.
+    </p>
+</section>
+
+<section>
+    <h2>21. Methods</h2>
+    <p>
+        Methods are reusable blocks of code that perform tasks.
+    </p>
+
+    <pre>
+def greet
+  puts "Hello, Ruby!"
+end
+
+greet
+    </pre>
+
+    <h3>Method with parameters</h3>
+    <pre>
+def greet(name)
+  puts "Hello, #{name}!"
+end
+
+greet("Alex")
+    </pre>
+
+    <h3>Method with return value</h3>
+    <pre>
+def add(a, b)
+  return a + b
+end
+
+result = add(10, 20)
+puts result
+    </pre>
+</section>
+
+<section>
+    <h2>22. Default Parameters</h2>
+    <p>Methods can have default parameter values.</p>
+
+    <pre>
+def greet(name = "Guest")
+  puts "Welcome, #{name}!"
+end
+
+greet
+greet("Sam")
+    </pre>
+</section>
+
+<section>
+    <h2>23. Blocks</h2>
+    <p>
+        A block is a group of code that can be passed to a method.
+    </p>
+
+    <pre>
+3.times do
+  puts "Ruby"
+end
+
+3.times { puts "Learning" }
+    </pre>
+</section>
+
+<section>
+    <h2>24. Procs and Lambdas</h2>
+    <p>
+        Procs and lambdas store reusable blocks of code.
+    </p>
+
+    <pre>
+my_proc = Proc.new do |name|
+  puts "Hello #{name}"
+end
+
+my_proc.call("Alex")
+
+my_lambda = lambda do |number|
+  number * number
+end
+
+puts my_lambda.call(5)
+    </pre>
+</section>
+
+<section>
+    <h2>25. Object-Oriented Programming</h2>
+    <p>
+        Ruby supports object-oriented programming (OOP).
+        It organizes programs using classes and objects.
+    </p>
+
+    <h3>Main OOP concepts</h3>
+    <ul>
+        <li>Class</li>
+        <li>Object</li>
+        <li>Encapsulation</li>
+        <li>Inheritance</li>
+        <li>Polymorphism</li>
+        <li>Abstraction</li>
+    </ul>
+</section>
+
+<section>
+    <h2>26. Classes and Objects</h2>
+    <p>A class is a blueprint for creating objects.</p>
+
+    <pre>
+class Student
+  def introduce
+    puts "I am a student"
+  end
+end
+
+student1 = Student.new
+student1.introduce
+    </pre>
+</section>
+
+<section>
+    <h2>27. Constructors and Initialize</h2>
+    <p>
+        The <code>initialize</code> method runs when a new object is created.
+    </p>
+
+    <pre>
+class Student
+  def initialize(name, age)
+    @name = name
+    @age = age
+  end
+
+  def display
+    puts "Name: #{@name}"
+    puts "Age: #{@age}"
+  end
+end
+
+student = Student.new("Alex", 20)
+student.display
+    </pre>
+</section>
+
+<section>
+    <h2>28. Instance Variables</h2>
+    <p>
+        Instance variables begin with <code>@</code> and belong
+        to an object.
+    </p>
+
+    <pre>
+class Car
+  def initialize(brand)
+    @brand = brand
+  end
+
+  def show_brand
+    puts @brand
+  end
+end
+
+car = Car.new("Toyota")
+car.show_brand
+    </pre>
+</section>
+
+<section>
+    <h2>29. Class Variables</h2>
+    <p>
+        Class variables begin with <code>@@</code> and are shared
+        across instances of a class.
+    </p>
+
+    <pre>
+class Student
+  @@count = 0
+
+  def initialize
+    @@count += 1
+  end
+
+  def self.show_count
+    puts @@count
+  end
+end
+
+Student.new
+Student.new
+Student.show_count
+    </pre>
+</section>
+
+<section>
+    <h2>30. Getters and Setters</h2>
+    <p>
+        Ruby provides convenient methods for reading and changing
+        instance variables.
+    </p>
+
+    <pre>
+class Person
+  attr_accessor :name
+end
+
+person = Person.new
+person.name = "Alex"
+
+puts person.name
+    </pre>
+
+    <p>
+        <code>attr_reader</code> creates a getter.
+        <code>attr_writer</code> creates a setter.
+        <code>attr_accessor</code> creates both.
+    </p>
+</section>
+
+<section>
+    <h2>31. Inheritance</h2>
+    <p>
+        Inheritance allows one class to reuse methods from another class.
+    </p>
+
+    <pre>
+class Animal
+  def speak
+    puts "Animal makes a sound"
+  end
+end
+
+class Dog < Animal
+  def bark
+    puts "Dog barks"
+  end
+end
+
+dog = Dog.new
+dog.speak
+dog.bark
+    </pre>
+</section>
+
+<section>
+    <h2>32. Method Overriding</h2>
+    <p>
+        A child class can provide its own version of a parent method.
+    </p>
+
+    <pre>
+class Animal
+  def sound
+    puts "Some sound"
+  end
+end
+
+class Cat < Animal
+  def sound
+    puts "Meow"
+  end
+end
+
+cat = Cat.new
+cat.sound
+    </pre>
+</section>
+
+<section>
+    <h2>33. Modules</h2>
+    <p>
+        Modules organize reusable methods and constants.
+        They can also be included in classes.
+    </p>
+
+    <pre>
+module Greetings
+  def hello
+    puts "Hello!"
+  end
+end
+
+class Person
+  include Greetings
+end
+
+person = Person.new
+person.hello
+    </pre>
+</section>
+
+<section>
+    <h2>34. Mixins</h2>
+    <p>
+        A mixin allows a class to use methods from a module.
+    </p>
+
+    <pre>
+module Walkable
+  def walk
+    puts "Walking..."
+  end
+end
+
+class Person
+  include Walkable
+end
+
+person = Person.new
+person.walk
+    </pre>
+</section>
+
+<section>
+    <h2>35. Exception Handling</h2>
+    <p>
+        Exception handling helps programs respond to errors.
+    </p>
+
+    <pre>
+begin
+  result = 10 / 0
+rescue ZeroDivisionError
+  puts "Cannot divide by zero"
+ensure
+  puts "Program finished"
+end
+    </pre>
+</section>
+
+<section>
+    <h2>36. File Handling</h2>
+    <p>Ruby can read and write files.</p>
+
+    <h3>Writing to a file</h3>
+    <pre>
+File.write("notes.txt", "Hello from Ruby!")
+    </pre>
+
+    <h3>Reading a file</h3>
+    <pre>
+content = File.read("notes.txt")
+puts content
+    </pre>
+
+    <h3>Appending to a file</h3>
+    <pre>
+File.open("notes.txt", "a") do |file|
+  file.puts "Another line"
+end
+    </pre>
+</section>
+
+<section>
+    <h2>37. Regular Expressions</h2>
+    <p>
+        Regular expressions help search for patterns in text.
+    </p>
+
+    <pre>
+text = "Ruby programming"
+
+puts text.match?(/Ruby/)
+puts text.gsub("Ruby", "Python")
+    </pre>
+</section>
+
+<section>
+    <h2>38. Enumerables</h2>
+    <p>
+        Enumerable methods make it easier to process collections.
+    </p>
+
+    <pre>
+numbers = [1, 2, 3, 4, 5]
+
+puts numbers.map { |n| n * 2 }
+
+puts numbers.select { |n| n > 2 }
+
+puts numbers.reject { |n| n > 3 }
+
+puts numbers.reduce(0) { |sum, n| sum + n }
+    </pre>
+</section>
+
+<section>
+    <h2>39. Sorting and Searching</h2>
+
+    <pre>
+numbers = [5, 2, 8, 1, 4]
+
+puts numbers.sort
+puts numbers.include?(8)
+puts numbers.index(4)
+    </pre>
+</section>
+
+<section>
+    <h2>40. Gems</h2>
+    <p>
+        Gems are packages that add extra features to Ruby applications.
+        RubyGems is the package management system for Ruby.
+    </p>
+
+    <p>Install a gem from the terminal:</p>
+    <pre>gem install colorize</pre>
+
+    <p>Use an installed gem in Ruby:</p>
+    <pre>
+require "colorize"
+
+puts "Hello Ruby".red
+    </pre>
+</section>
+
+<section>
+    <h2>41. Bundler</h2>
+    <p>
+        Bundler manages the dependencies used by a Ruby project.
+    </p>
+
+    <p>Create a Gemfile:</p>
+    <pre>
+source "https://rubygems.org"
+
+gem "sinatra"
+    </pre>
+
+    <p>Install project dependencies:</p>
+    <pre>bundle install</pre>
+</section>
+
+<section>
+    <h2>42. Ruby on Rails</h2>
+    <p>
+        Ruby on Rails is a web application framework built with Ruby.
+        It helps developers create database-backed websites and web applications.
+    </p>
+
+    <h3>Common Rails concepts</h3>
+    <ul>
+        <li>MVC architecture</li>
+        <li>Models</li>
+        <li>Views</li>
+        <li>Controllers</li>
+        <li>Routes</li>
+        <li>Database migrations</li>
+    </ul>
+
+    <p>Ruby and Rails are related, but Rails is a framework rather than a separate language.</p>
+</section>
+
+<section>
+    <h2>43. Working with JSON</h2>
+    <p>
+        JSON is a common format for exchanging data between applications.
+    </p>
+
+    <pre>
+require "json"
+
+person = {
+  name: "Alex",
+  age: 20
+}
+
+json_text = JSON.generate(person)
+puts json_text
+
+data = JSON.parse(json_text)
+puts data["name"]
+    </pre>
+</section>
+
+<section>
+    <h2>44. Useful Ruby Methods</h2>
+
+    <pre>
+text = "hello ruby"
+numbers = [1, 2, 3, 4]
+
+puts text.upcase
+puts text.capitalize
+puts text.length
+puts text.include?("ruby")
+
+puts numbers.sum
+puts numbers.max
+puts numbers.min
+puts numbers.first
+puts numbers.last
+    </pre>
+</section>
+
+<section>
+    <h2>45. Best Practices</h2>
+    <ul>
+        <li>Use meaningful variable and method names.</li>
+        <li>Keep methods short and focused.</li>
+        <li>Use proper indentation.</li>
+        <li>Write comments when they clarify complex code.</li>
+        <li>Handle errors carefully.</li>
+        <li>Use reusable methods and modules.</li>
+        <li>Test your programs regularly.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>46. Common Ruby Interview Questions</h2>
+
+    <ol>
+        <li>What is Ruby?</li>
+        <li>Who created Ruby?</li>
+        <li>What are Ruby variables?</li>
+        <li>What is the difference between puts and print?</li>
+        <li>What is an array?</li>
+        <li>What is a hash?</li>
+        <li>What is a symbol?</li>
+        <li>What is a block?</li>
+        <li>What is a module?</li>
+        <li>What is inheritance?</li>
+        <li>What is Ruby on Rails?</li>
+        <li>What are gems?</li>
+    </ol>
+</section>
+
+<section>
+    <h2>47. Practice Programs</h2>
+
+    <h3>1. Add two numbers</h3>
+    <pre>
+a = 10
+b = 20
+
+puts a + b
+    </pre>
+
+    <h3>2. Find the largest number</h3>
+    <pre>
+a = 10
+b = 25
+c = 15
+
+puts [a, b, c].max
+    </pre>
+
+    <h3>3. Check even or odd</h3>
+    <pre>
+number = 8
+
+if number.even?
+  puts "Even"
+else
+  puts "Odd"
+end
+    </pre>
+
+    <h3>4. Calculate factorial</h3>
+    <pre>
+number = 5
+factorial = 1
+
+(1..number).each do |i|
+  factorial *= i
+end
+
+puts factorial
+    </pre>
+
+    <h3>5. Reverse a string</h3>
+    <pre>
+word = "Ruby"
+
+puts word.reverse
+    </pre>
+
+    <h3>6. Check a palindrome</h3>
+    <pre>
+word = "madam"
+
+if word == word.reverse
+  puts "Palindrome"
+else
+  puts "Not a palindrome"
+end
+    </pre>
+</section>
+
+<section>
+    <h2>48. Mini Projects</h2>
+    <ul>
+        <li>Simple calculator</li>
+        <li>Student marks manager</li>
+        <li>Number guessing game</li>
+        <li>To-do list application</li>
+        <li>Contact book</li>
+        <li>Library management system</li>
+        <li>Simple blog using Ruby on Rails</li>
+    </ul>
+</section>
+
+<section>
+    <h2>49. Ruby Learning Roadmap</h2>
+    <ol>
+        <li>Learn Ruby syntax and variables.</li>
+        <li>Understand data types and operators.</li>
+        <li>Practice conditions and loops.</li>
+        <li>Learn arrays, hashes, and methods.</li>
+        <li>Understand blocks, Procs, and lambdas.</li>
+        <li>Study classes and object-oriented programming.</li>
+        <li>Learn modules, files, and exceptions.</li>
+        <li>Explore gems and Bundler.</li>
+        <li>Build small Ruby projects.</li>
+        <li>Explore Ruby on Rails for web development.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>50. Conclusion</h2>
+    <p>
+        Ruby is a powerful and beginner-friendly programming language.
+        Its readable syntax and useful libraries make it suitable for
+        scripting, automation, and web development.
+    </p>
+
+    <p>
+        Practice the examples, solve the exercises, and build your own
+        projects to improve your Ruby programming skills.
+    </p>
+</section>
+
+<section>
+    <a class="back" href="index.html">← Back to Home</a>
+</section>
+
+<footer>
+    <p>© 2026 LANGUAGE LEARNER | Ruby Tutorial</p>
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>
+
