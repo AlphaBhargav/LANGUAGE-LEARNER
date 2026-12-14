@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Complete Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+<h1>MYSQL COMPLETE TUTORIAL</h1>
+<p>Learn MySQL from beginner to advanced level with simple explanations, examples and practical exercises.</p>
+
+<section class="tutorial-section">
+<h2>1. Introduction to MySQL</h2>
+<p>MySQL is an open-source relational database management system (RDBMS). It stores information in tables containing rows and columns.</p>
+<p><b>Features of MySQL:</b></p>
+<ul>
+<li>Open-source database system.</li>
+<li>Uses SQL to manage information.</li>
+<li>Supports relational tables.</li>
+<li>Provides security and user permissions.</li>
+<li>Supports transactions.</li>
+<li>Can connect with PHP, Python, Java and other languages.</li>
+</ul>
+<p><b>Uses of MySQL:</b></p>
+<ul>
+<li>Website databases.</li>
+<li>Student management systems.</li>
+<li>Online shopping applications.</li>
+<li>Banking and business applications.</li>
+<li>Inventory management.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>2. Installing MySQL</h2>
+<p>MySQL can be installed using MySQL Community Server or a development package such as XAMPP.</p>
+<ul>
+<li>Install MySQL Server.</li>
+<li>Set up a database administrator account.</li>
+<li>Install MySQL Workbench if you want a graphical interface.</li>
+<li>Connect to your local database server.</li>
+</ul>
+<pre><code>mysql -u root -p</code></pre>
+<p>This command opens the MySQL command-line client and asks for the password.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>3. MySQL Database</h2>
+<p>A database is a collection of organized information.</p>
+<pre><code>CREATE DATABASE school;
+
+SHOW DATABASES;
+
+USE school;
+
+DROP DATABASE school;</code></pre>
+<p>DROP DATABASE permanently removes a database and its contents. Use it carefully.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>4. Creating Tables</h2>
+<p>A table stores records in rows and columns.</p>
+<pre><code>CREATE DATABASE school;
+
+USE school;
+
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    marks DECIMAL(5,2)
+);
+
+SHOW TABLES;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>5. MySQL Data Types</h2>
+<ul>
+<li><b>INT:</b> Whole numbers.</li>
+<li><b>BIGINT:</b> Large whole numbers.</li>
+<li><b>DECIMAL:</b> Exact decimal values.</li>
+<li><b>FLOAT:</b> Approximate decimal values.</li>
+<li><b>VARCHAR:</b> Variable-length text.</li>
+<li><b>CHAR:</b> Fixed-length text.</li>
+<li><b>TEXT:</b> Longer text.</li>
+<li><b>DATE:</b> Date values.</li>
+<li><b>TIME:</b> Time values.</li>
+<li><b>DATETIME:</b> Date and time.</li>
+<li><b>BOOLEAN:</b> Boolean-like value represented by TINYINT.</li>
+<li><b>BLOB:</b> Binary data.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>6. INSERT Statement</h2>
+<p>INSERT adds new records to a table.</p>
+<pre><code>INSERT INTO students
+(id, name, age, marks)
+VALUES
+(1, 'Rahul', 16, 90.50);
+
+INSERT INTO students
+(id, name, age, marks)
+VALUES
+(2, 'Anita', 17, 85.00);
+
+INSERT INTO students
+(id, name, age, marks)
+VALUES
+(3, 'Arun', 16, 78.50);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>7. SELECT Statement</h2>
+<p>SELECT retrieves data from a table.</p>
+<pre><code>SELECT * FROM students;
+
+SELECT name, age FROM students;
+
+SELECT DISTINCT age FROM students;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>8. WHERE Clause</h2>
+<p>WHERE filters records using a condition.</p>
+<pre><code>SELECT * FROM students
+WHERE age = 16;
+
+SELECT * FROM students
+WHERE marks > 80;
+
+SELECT * FROM students
+WHERE name = 'Rahul';</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>9. MySQL Operators</h2>
+<ul>
+<li>Arithmetic: +, -, *, /, %</li>
+<li>Comparison: =, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=</li>
+<li>Logical: AND, OR, NOT</li>
+<li>Special: IN, BETWEEN, LIKE, IS NULL</li>
+</ul>
+<pre><code>SELECT * FROM students
+WHERE age >= 16 AND marks >= 80;
+
+SELECT * FROM students
+WHERE name LIKE 'R%';
+
+SELECT * FROM students
+WHERE marks BETWEEN 70 AND 90;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>10. ORDER BY</h2>
+<p>ORDER BY sorts query results.</p>
+<pre><code>SELECT * FROM students
+ORDER BY marks ASC;
+
+SELECT * FROM students
+ORDER BY marks DESC;
+
+SELECT * FROM students
+ORDER BY age ASC, marks DESC;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>11. LIMIT and OFFSET</h2>
+<p>LIMIT restricts the number of returned rows. OFFSET skips rows.</p>
+<pre><code>SELECT * FROM students
+LIMIT 2;
+
+SELECT * FROM students
+LIMIT 2 OFFSET 1;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>12. UPDATE Statement</h2>
+<p>UPDATE changes existing records. Use WHERE to select the intended rows.</p>
+<pre><code>UPDATE students
+SET marks = 95
+WHERE id = 1;
+
+UPDATE students
+SET age = 17
+WHERE id = 2;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>13. DELETE Statement</h2>
+<p>DELETE removes records from a table.</p>
+<pre><code>DELETE FROM students
+WHERE id = 3;</code></pre>
+<p>Without a WHERE condition, DELETE removes all records from the table.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>14. ALTER TABLE</h2>
+<p>ALTER TABLE changes the structure of a table.</p>
+<pre><code>ALTER TABLE students
+ADD email VARCHAR(150);
+
+ALTER TABLE students
+MODIFY name VARCHAR(150);
+
+ALTER TABLE students
+DROP COLUMN email;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>15. MySQL Constraints</h2>
+<p>Constraints define rules for the data stored in tables.</p>
+<ul>
+<li>PRIMARY KEY — uniquely identifies each row.</li>
+<li>FOREIGN KEY — connects related tables.</li>
+<li>NOT NULL — prevents NULL values.</li>
+<li>UNIQUE — prevents duplicate values.</li>
+<li>CHECK — validates a condition.</li>
+<li>DEFAULT — supplies a default value.</li>
+<li>AUTO_INCREMENT — generates increasing numeric values.</li>
+</ul>
+<pre><code>CREATE TABLE courses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    course_code VARCHAR(20) UNIQUE,
+    seats INT DEFAULT 30,
+    CHECK (seats >= 0)
+);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>16. Primary Key and Foreign Key</h2>
+<p>A primary key uniquely identifies a record. A foreign key references a key in another table.</p>
+<pre><code>CREATE TABLE departments (
+    id INT PRIMARY KEY,
+    department_name VARCHAR(100)
+);
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    department_id INT,
+    FOREIGN KEY (department_id)
+    REFERENCES departments(id)
+);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>17. Aggregate Functions</h2>
+<p>Aggregate functions calculate values from multiple records.</p>
+<pre><code>SELECT COUNT(*) FROM students;
+
+SELECT SUM(marks) FROM students;
+
+SELECT AVG(marks) FROM students;
+
+SELECT MAX(marks) FROM students;
+
+SELECT MIN(marks) FROM students;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>18. GROUP BY</h2>
+<p>GROUP BY combines records with matching values into groups.</p>
+<pre><code>SELECT age, COUNT(*)
+FROM students
+GROUP BY age;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>19. HAVING Clause</h2>
+<p>HAVING filters grouped results.</p>
+<pre><code>SELECT age, AVG(marks)
+FROM students
+GROUP BY age
+HAVING AVG(marks) > 80;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>20. MySQL Joins</h2>
+<p>Joins combine information from multiple tables.</p>
+<ul>
+<li>INNER JOIN — matching records from both tables.</li>
+<li>LEFT JOIN — all left table records and matching right records.</li>
+<li>RIGHT JOIN — all right table records and matching left records.</li>
+<li>CROSS JOIN — combinations of rows from both tables.</li>
+<li>SELF JOIN — joins a table with itself.</li>
+</ul>
+<pre><code>SELECT employees.employee_name,
+       departments.department_name
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.id;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>21. Subqueries</h2>
+<p>A subquery is a query inside another query.</p>
+<pre><code>SELECT name, marks
+FROM students
+WHERE marks > (
+    SELECT AVG(marks)
+    FROM students
+);</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>22. MySQL Views</h2>
+<p>A view is a saved query that behaves like a virtual table.</p>
+<pre><code>CREATE VIEW top_students AS
+SELECT name, marks
+FROM students
+WHERE marks >= 80;
+
+SELECT * FROM top_students;
+
+DROP VIEW top_students;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>23. MySQL Indexes</h2>
+<p>Indexes can make searches faster by helping MySQL locate records efficiently.</p>
+<pre><code>CREATE INDEX idx_student_name
+ON students(name);
+
+SHOW INDEX FROM students;
+
+DROP INDEX idx_student_name
+ON students;</code></pre>
+<p>Indexes also use storage and can slow down some write operations.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>24. MySQL Transactions</h2>
+<p>Transactions group database changes into a single unit of work.</p>
+<pre><code>START TRANSACTION;
+
+UPDATE students
+SET marks = 95
+WHERE id = 1;
+
+COMMIT;</code></pre>
+<p>To undo uncommitted changes, use ROLLBACK instead of COMMIT.</p>
+<pre><code>START TRANSACTION;
+
+UPDATE students
+SET marks = 50
+WHERE id = 1;
+
+ROLLBACK;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>25. Stored Procedures</h2>
+<p>Stored procedures are reusable blocks of SQL statements stored in the database.</p>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE GetStudents()
+BEGIN
+    SELECT * FROM students;
+END //
+
+DELIMITER ;
+
+CALL GetStudents();</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>26. MySQL Functions</h2>
+<p>MySQL provides built-in functions for calculations and data manipulation.</p>
+<pre><code>SELECT UPPER('hello');
+
+SELECT LOWER('MYSQL');
+
+SELECT LENGTH('Database');
+
+SELECT NOW();
+
+SELECT CURDATE();
+
+SELECT ROUND(45.678, 2);
+
+SELECT CONCAT('Hello', ' ', 'Student');</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>27. MySQL Triggers</h2>
+<p>Triggers run automatically when specified table events occur.</p>
+<pre><code>DELIMITER //
+
+CREATE TRIGGER before_student_insert
+BEFORE INSERT ON students
+FOR EACH ROW
+BEGIN
+    SET NEW.name = TRIM(NEW.name);
+END //
+
+DELIMITER ;</code></pre>
+</section>
+
+<section class="tutorial-section">
+<h2>28. MySQL Stored Events</h2>
+<p>Events allow scheduled database tasks to run automatically when the event scheduler is enabled.</p>
+<pre><code>CREATE EVENT daily_cleanup
+ON SCHEDULE EVERY 1 DAY
+DO
+    DELETE FROM old_records
+    WHERE created_at < NOW() - INTERVAL 30 DAY;</code></pre>
+<p>Use scheduled deletion only when it is appropriate for your data-retention requirements.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>29. MySQL User Management</h2>
+<p>MySQL supports database users and permissions.</p>
+<pre><code>CREATE USER 'student_user'@'localhost'
+IDENTIFIED BY 'use-a-strong-password';
+
+GRANT SELECT
+ON school.*
+TO 'student_user'@'localhost';
+
+SHOW GRANTS FOR 'student_user'@'localhost';
+
+REVOKE SELECT
+ON school.*
+FROM 'student_user'@'localhost';</code></pre>
+<p>Use strong passwords and grant only the permissions each user needs.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>30. MySQL Backup and Restore</h2>
+<p>MySQL databases can be backed up and restored using command-line tools.</p>
+<p><b>Backup:</b></p>
+<pre><code>mysqldump -u root -p school > school_backup.sql</code></pre>
+<p><b>Restore:</b></p>
+<pre><code>mysql -u root -p school < school_backup.sql</code></pre>
+<p>Test backups regularly to ensure they can be restored.</p>
+</section>
+
+<section class="tutorial-section">
+<h2>31. MySQL Security</h2>
+<ul>
+<li>Use strong database passwords.</li>
+<li>Create separate database users.</li>
+<li>Grant only necessary permissions.</li>
+<li>Use prepared statements in application code.</li>
+<li>Keep MySQL updated.</li>
+<li>Back up important information.</li>
+<li>Use encrypted connections when appropriate.</li>
+<li>Do not expose database credentials in public code.</li>
+</ul>
+</section>
+
+<section class="tutorial-section">
+<h2>32. MySQL Practical Projects</h2>
+<ol>
+<li>Student management database.</li>
+<li>Library management system.</li>
+<li>Employee records database.</li>
+<li>School management system.</li>
+<li>Hospital management database.</li>
+<li>Online shopping database.</li>
+<li>Banking database.</li>
+<li>Hotel booking database.</li>
+<li>Inventory management system.</li>
+<li>Course registration system.</li>
+</ol>
+</section>
+
+<section class="tutorial-section">
+<h2>33. MySQL Practice Questions</h2>
+<ol>
+<li>What is MySQL?</li>
+<li>What is an RDBMS?</li>
+<li>What is a database?</li>
+<li>What is a table?</li>
+<li>Explain MySQL data types.</li>
+<li>What is a primary key?</li>
+<li>What is a foreign key?</li>
+<li>Explain AUTO_INCREMENT.</li>
+<li>What is the difference between DELETE and DROP?</li>
+<li>Explain MySQL joins.</li>
+<li>What is GROUP BY?</li>
+<li>What is HAVING?</li>
+<li>What is a stored procedure?</li>
+<li>What is a trigger?</li>
+<li>What is an index?</li>
+<li>What is a transaction?</li>
+<li>What is a view?</li>
+<li>How do you back up a database?</li>
+<li>What is database normalization?</li>
+<li>How can a MySQL database be secured?</li>
+</ol>
+</section>
+
+<section class="tutorial-section">
+<h2>34. MySQL Final Example</h2>
+<p>A complete small student database example:</p>
+<pre><code>CREATE DATABASE school;
+
+USE school;
+
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT,
+    marks DECIMAL(5,2)
+);
+
+INSERT INTO students (name, age, marks)
+VALUES
+('Rahul', 16, 90),
+('Anita', 17, 85),
+('Arun', 16, 75);
+
+SELECT * FROM students;
+
+SELECT name, marks
+FROM students
+WHERE marks >= 80
+ORDER BY marks DESC;
+
+SELECT AVG(marks)
+FROM students;</code></pre>
+</section>
+
+<div style="text-align:center; margin:40px 0;">
+    <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+    <a href="index.html" class="back-home">HOME</a>
+</div>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
+
