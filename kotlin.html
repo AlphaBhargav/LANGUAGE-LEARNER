@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotlin Programming Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+    <h1>KOTLIN PROGRAMMING TUTORIAL</h1>
+    <p>
+        Welcome to the Kotlin programming tutorial! Learn Kotlin from
+        beginner to advanced level with simple explanations and practical examples.
+    </p>
+
+    <div class="tutorial-section">
+        <h2>1. Introduction to Kotlin</h2>
+        <p>
+            Kotlin is a modern, statically typed programming language
+            developed by JetBrains. It runs on the Java Virtual Machine
+            (JVM) and can also be used for Android, web, and multiplatform development.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>2. Features of Kotlin</h2>
+        <ul>
+            <li>Simple and readable syntax.</li>
+            <li>Statically typed language.</li>
+            <li>Null safety features.</li>
+            <li>Object-oriented and functional programming support.</li>
+            <li>Interoperability with Java.</li>
+            <li>Concise code.</li>
+            <li>Coroutines for asynchronous programming.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>3. Applications of Kotlin</h2>
+        <ul>
+            <li>Android application development.</li>
+            <li>Backend development.</li>
+            <li>Web development.</li>
+            <li>Desktop applications.</li>
+            <li>Cross-platform applications.</li>
+            <li>Server-side programming.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>4. Installing Kotlin</h2>
+        <p>
+            You can write Kotlin using IntelliJ IDEA or Android Studio.
+            You can also try Kotlin online.
+        </p>
+        <p>Official website: https://kotlinlang.org/</p>
+        <p>To check the Kotlin compiler version, use:</p>
+        <pre><code>kotlinc -version</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>5. First Kotlin Program</h2>
+        <pre><code>fun main() {
+    println("Hello, World!")
+}</code></pre>
+        <p><b>Explanation:</b></p>
+        <ul>
+            <li><code>fun</code> declares a function.</li>
+            <li><code>main()</code> is the entry point of the program.</li>
+            <li><code>println()</code> displays output.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>6. Variables in Kotlin</h2>
+        <p>Kotlin uses <code>var</code> and <code>val</code> to declare variables.</p>
+        <pre><code>fun main() {
+    var name = "Student"
+    var age = 16
+
+    println(name)
+    println(age)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>7. Val and Var</h2>
+        <p><code>var</code> allows reassignment, while <code>val</code> cannot be reassigned.</p>
+        <pre><code>fun main() {
+    var age = 16
+    age = 17
+
+    val country = "India"
+
+    println(age)
+    println(country)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>8. Data Types in Kotlin</h2>
+        <ul>
+            <li><code>Int</code> - Integer numbers.</li>
+            <li><code>Double</code> - Decimal numbers.</li>
+            <li><code>Float</code> - Single-precision decimal numbers.</li>
+            <li><code>String</code> - Text.</li>
+            <li><code>Char</code> - A single character.</li>
+            <li><code>Boolean</code> - True or false.</li>
+            <li><code>Long</code> - Large integer values.</li>
+        </ul>
+        <pre><code>fun main() {
+    val age: Int = 16
+    val price: Double = 99.50
+    val name: String = "Kotlin"
+    val active: Boolean = true
+
+    println(age)
+    println(price)
+    println(name)
+    println(active)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>9. Output in Kotlin</h2>
+        <p>Kotlin uses println() and print() to display information.</p>
+        <pre><code>fun main() {
+    print("Hello ")
+    println("Kotlin")
+    println("Welcome to programming!")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>10. User Input in Kotlin</h2>
+        <p>The readLine() function can read text input from the user.</p>
+        <pre><code>fun main() {
+    print("Enter your name: ")
+
+    val name = readLine()
+
+    println("Hello $name")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>11. String Templates</h2>
+        <p>Kotlin allows variables to be inserted into strings using $.</p>
+        <pre><code>fun main() {
+    val name = "Student"
+    val age = 16
+
+    println("My name is $name")
+    println("My age is $age")
+    println("Next year I will be ${age + 1}")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>12. Operators in Kotlin</h2>
+        <ul>
+            <li>Arithmetic: +, -, *, /, %</li>
+            <li>Comparison: ==, !=, &lt;, &gt;, &lt;=, &gt;=</li>
+            <li>Logical: &amp;&amp;, ||, !</li>
+            <li>Assignment: =, +=, -=, *=, /=</li>
+        </ul>
+        <pre><code>fun main() {
+    val a = 10
+    val b = 5
+
+    println(a + b)
+    println(a > b)
+    println(a == b)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>13. If Statement</h2>
+        <pre><code>fun main() {
+    val age = 16
+
+    if (age >= 18) {
+        println("Adult")
+    } else {
+        println("Student")
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>14. If as an Expression</h2>
+        <p>In Kotlin, if can return a value.</p>
+        <pre><code>fun main() {
+    val age = 16
+
+    val result = if (age >= 18) {
+        "Adult"
+    } else {
+        "Student"
+    }
+
+    println(result)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>15. When Expression</h2>
+        <p>The when expression is used to check multiple conditions.</p>
+        <pre><code>fun main() {
+    val day = 2
+
+    when (day) {
+        1 -> println("Monday")
+        2 -> println("Tuesday")
+        3 -> println("Wednesday")
+        else -> println("Other day")
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>16. For Loop</h2>
+        <pre><code>fun main() {
+    for (i in 1..5) {
+        println(i)
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>17. While Loop</h2>
+        <pre><code>fun main() {
+    var i = 1
+
+    while (i <= 5) {
+        println(i)
+        i++
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>18. Do While Loop</h2>
+        <p>A do-while loop executes its body at least once.</p>
+        <pre><code>fun main() {
+    var i = 1
+
+    do {
+        println(i)
+        i++
+    } while (i <= 5)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>19. Break and Continue</h2>
+        <pre><code>fun main() {
+    for (i in 1..5) {
+        if (i == 3) {
+            continue
+        }
+
+        if (i == 5) {
+            break
+        }
+
+        println(i)
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>20. Functions in Kotlin</h2>
+        <p>Functions are reusable blocks of code.</p>
+        <pre><code>fun greet() {
+    println("Welcome to Kotlin!")
+}
+
+fun main() {
+    greet()
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>21. Function Parameters</h2>
+        <pre><code>fun greet(name: String) {
+    println("Hello $name")
+}
+
+fun main() {
+    greet("Student")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>22. Return Values</h2>
+        <pre><code>fun add(a: Int, b: Int): Int {
+    return a + b
+}
+
+fun main() {
+    val result = add(10, 20)
+    println(result)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>23. Default Arguments</h2>
+        <p>Functions can have default parameter values.</p>
+        <pre><code>fun greet(name: String = "Student") {
+    println("Hello $name")
+}
+
+fun main() {
+    greet()
+    greet("Alex")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>24. Arrays in Kotlin</h2>
+        <p>An array stores multiple values of the same type.</p>
+        <pre><code>fun main() {
+    val numbers = arrayOf(10, 20, 30, 40)
+
+    println(numbers[0])
+    println(numbers[1])
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>25. Lists in Kotlin</h2>
+        <p>Kotlin supports read-only and mutable lists.</p>
+        <pre><code>fun main() {
+    val fruits = listOf("Apple", "Mango", "Banana")
+
+    println(fruits)
+    println(fruits[0])
+
+    val colors = mutableListOf("Red", "Blue")
+    colors.add("Green")
+
+    println(colors)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>26. Sets in Kotlin</h2>
+        <p>A set stores unique elements.</p>
+        <pre><code>fun main() {
+    val numbers = setOf(10, 20, 20, 30)
+
+    println(numbers)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>27. Maps in Kotlin</h2>
+        <p>Maps store data in key-value pairs.</p>
+        <pre><code>fun main() {
+    val student = mapOf(
+        "Math" to 90,
+        "Science" to 85
+    )
+
+    println(student["Math"])
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>28. Null Safety</h2>
+        <p>
+            Kotlin helps prevent many null-related errors.
+            A variable must be declared nullable using ? to hold null.
+        </p>
+        <pre><code>fun main() {
+    var name: String? = null
+
+    name = "Student"
+
+    println(name?.length)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>29. Safe Call Operator</h2>
+        <p>The ?. operator safely accesses a property or method.</p>
+        <pre><code>fun main() {
+    val name: String? = null
+
+    println(name?.length)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>30. Elvis Operator</h2>
+        <p>The ?: operator provides a default value when an expression is null.</p>
+        <pre><code>fun main() {
+    val name: String? = null
+
+    val result = name ?: "Guest"
+
+    println(result)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>31. Classes and Objects</h2>
+        <p>Classes define objects and their properties.</p>
+        <pre><code>class Student {
+    var name = "Student"
+    var age = 16
+}
+
+fun main() {
+    val s = Student()
+
+    println(s.name)
+    println(s.age)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>32. Constructors</h2>
+        <p>Constructors initialize objects when they are created.</p>
+        <pre><code>class Student(val name: String, val age: Int)
+
+fun main() {
+    val s = Student("Alex", 16)
+
+    println(s.name)
+    println(s.age)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>33. Inheritance</h2>
+        <p>Kotlin classes are final by default. Use open to allow inheritance.</p>
+        <pre><code>open class Animal {
+    fun eat() {
+        println("Animal is eating")
+    }
+}
+
+class Dog : Animal()
+
+fun main() {
+    val dog = Dog()
+    dog.eat()
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>34. Data Classes</h2>
+        <p>Data classes are useful for storing data.</p>
+        <pre><code>data class Student(
+    val name: String,
+    val age: Int
+)
+
+fun main() {
+    val s = Student("Alex", 16)
+
+    println(s)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>35. Interfaces</h2>
+        <p>Interfaces define properties and functions that classes can implement.</p>
+        <pre><code>interface Animal {
+    fun sound()
+}
+
+class Dog : Animal {
+    override fun sound() {
+        println("Dog makes a sound")
+    }
+}
+
+fun main() {
+    val dog = Dog()
+    dog.sound()
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>36. Exception Handling</h2>
+        <p>Use try and catch to handle exceptions.</p>
+        <pre><code>fun main() {
+    try {
+        val result = 10 / 0
+        println(result)
+    } catch (e: ArithmeticException) {
+        println("Cannot divide by zero")
+    } finally {
+        println("Program finished")
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>37. Lambda Expressions</h2>
+        <p>Lambdas are small anonymous functions.</p>
+        <pre><code>fun main() {
+    val add = { a: Int, b: Int -> a + b }
+
+    println(add(10, 20))
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>38. Extension Functions</h2>
+        <p>Extension functions add new functionality to existing types.</p>
+        <pre><code>fun String.greet(): String {
+    return "Hello $this"
+}
+
+fun main() {
+    println("Kotlin".greet())
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>39. Coroutines</h2>
+        <p>
+            Coroutines support asynchronous programming.
+            They are commonly used for tasks such as network requests
+            and background operations.
+        </p>
+        <p>
+            Kotlin coroutines are provided through the
+            kotlinx.coroutines library.
+        </p>
+        <pre><code>import kotlinx.coroutines.*
+
+fun main() = runBlocking {
+    launch {
+        delay(1000)
+        println("Hello from coroutine")
+    }
+
+    println("Program started")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>40. Practice Exercises</h2>
+        <ol>
+            <li>Print your name using Kotlin.</li>
+            <li>Create variables for your name and age.</li>
+            <li>Add two numbers using a function.</li>
+            <li>Check whether a number is even or odd.</li>
+            <li>Print numbers from 1 to 20.</li>
+            <li>Create a list of five programming languages.</li>
+            <li>Create a class for student details.</li>
+            <li>Write a program using a when expression.</li>
+            <li>Practice nullable variables and safe calls.</li>
+            <li>Create a simple calculator.</li>
+        </ol>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>41. Advantages of Kotlin</h2>
+        <ul>
+            <li>Concise and readable syntax.</li>
+            <li>Strong null safety support.</li>
+            <li>Works with existing Java code.</li>
+            <li>Popular for Android development.</li>
+            <li>Supports functional and object-oriented programming.</li>
+            <li>Provides modern language features.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>42. Disadvantages of Kotlin</h2>
+        <ul>
+            <li>Compilation can take time in some projects.</li>
+            <li>Some libraries have stronger Java support.</li>
+            <li>Advanced features can take time to learn.</li>
+            <li>Some multiplatform tools require additional setup.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>43. Conclusion</h2>
+        <p>
+            Kotlin is a modern programming language with powerful features
+            and a clean syntax. Learning variables, functions, classes,
+            collections, null safety, and coroutines will help you build
+            a strong foundation.
+        </p>
+        <p>Keep practicing and start creating your own Kotlin projects!</p>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+        <a href="index.html" class="back-home">HOME</a>
+    </div>
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
+
