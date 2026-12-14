@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Python Programming</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+
+<body style="background-color:#0f172a; color:white; font-family:Arial; line-height:1.7; padding:20px;">
+
+    <header>
+        <h1>PYTHON PROGRAMMING</h1>
+        <p>Complete Beginner's Guide to Python</p>
+        <hr>
+        <a href="index.html" style="color:yellow;">← Back to Home</a>
+    </header>
+
+    <br>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+        <section>
+            <h2>1. Introduction to Python</h2>
+
+            <p>
+                Python is a high-level, general-purpose programming language.
+                It was created by Guido van Rossum and first released in 1991.
+            </p>
+
+            <p>
+                Python is famous for its simple syntax, readability and
+                versatility. It is used by beginners as well as professional
+                software developers.
+            </p>
+
+            <h3>Uses of Python</h3>
+            <ul>
+                <li>Web Development</li>
+                <li>Artificial Intelligence</li>
+                <li>Machine Learning</li>
+                <li>Data Science</li>
+                <li>Game Development</li>
+                <li>Automation</li>
+                <li>Cybersecurity education</li>
+                <li>Scientific Computing</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- FEATURES -->
+        <section>
+            <h2>2. Features of Python</h2>
+
+            <ol>
+                <li>Easy to learn and understand.</li>
+                <li>Free and open-source.</li>
+                <li>Works on Windows, Linux and macOS.</li>
+                <li>Supports object-oriented programming.</li>
+                <li>Has a large collection of libraries.</li>
+                <li>Can be used for many different applications.</li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <!-- FIRST PROGRAM -->
+        <section>
+            <h2>3. Your First Python Program</h2>
+
+            <p>
+                The print() function is used to display information
+                on the screen.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+print("Hello World!")
+print("Welcome to Python")
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+Hello World!
+Welcome to Python
+            </pre>
+
+            <p>
+                Explanation: print() displays the text written inside
+                its parentheses. Text must be placed inside quotation marks.
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- COMMENTS -->
+        <section>
+            <h2>4. Comments in Python</h2>
+
+            <p>
+                Comments are notes written inside a program.
+                Python ignores comments while executing the program.
+            </p>
+
+            <h3>Single-line comment:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+# This is a comment
+print("Hello")
+            </pre>
+
+            <h3>Multi-line documentation:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+"""
+This is a multi-line
+documentation string.
+"""
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- VARIABLES -->
+        <section>
+            <h2>5. Variables in Python</h2>
+
+            <p>
+                A variable is a named location used to refer to a value.
+                Python automatically determines the data type.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+name = "Bhargav"
+age = 16
+marks = 95.5
+
+print(name)
+print(age)
+print(marks)
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+Bhargav
+16
+95.5
+            </pre>
+
+            <h3>Rules for naming variables</h3>
+
+            <ul>
+                <li>Variable names can contain letters and numbers.</li>
+                <li>They cannot begin with a number.</li>
+                <li>Spaces are not allowed.</li>
+                <li>Underscores are allowed.</li>
+                <li>Python keywords cannot be used as variable names.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- DATA TYPES -->
+        <section>
+            <h2>6. Data Types in Python</h2>
+
+            <p>
+                Data types describe the kind of value stored in a variable.
+            </p>
+
+            <h3>Main Python Data Types</h3>
+
+            <ul>
+                <li><b>int:</b> Whole numbers.</li>
+                <li><b>float:</b> Decimal numbers.</li>
+                <li><b>str:</b> Text values.</li>
+                <li><b>bool:</b> True or False values.</li>
+                <li><b>list:</b> Ordered, changeable collection.</li>
+                <li><b>tuple:</b> Ordered, unchangeable collection.</li>
+                <li><b>set:</b> Collection of unique values.</li>
+                <li><b>dict:</b> Collection of key-value pairs.</li>
+            </ul>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+a = 10
+b = 10.5
+c = "Python"
+d = True
+
+print(type(a))
+print(type(b))
+print(type(c))
+print(type(d))
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- INPUT -->
+        <section>
+            <h2>7. Taking Input from the User</h2>
+
+            <p>
+                The input() function allows a program to receive
+                information from the user.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+name = input("Enter your name: ")
+
+print("Welcome", name)
+            </pre>
+
+            <h3>Example Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+Enter your name: Bhargav
+Welcome Bhargav
+            </pre>
+
+            <p>
+                Important: input() returns a string by default.
+                Use int() or float() when you need numeric input.
+            </p>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+age = int(input("Enter your age: "))
+print(age)
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- OPERATORS -->
+        <section>
+            <h2>8. Operators in Python</h2>
+
+            <p>Operators perform operations on values and variables.</p>
+
+            <h3>Arithmetic Operators</h3>
+
+            <ul>
+                <li>+ Addition</li>
+                <li>- Subtraction</li>
+                <li>* Multiplication</li>
+                <li>/ Division</li>
+                <li>// Floor division</li>
+                <li>% Modulus</li>
+                <li>** Exponentiation</li>
+            </ul>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+a = 10
+b = 3
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)
+            </pre>
+
+            <h3>Comparison Operators</h3>
+
+            <ul>
+                <li>== Equal to</li>
+                <li>!= Not equal to</li>
+                <li>&gt; Greater than</li>
+                <li>&lt; Less than</li>
+                <li>&gt;= Greater than or equal to</li>
+                <li>&lt;= Less than or equal to</li>
+            </ul>
+
+            <h3>Logical Operators</h3>
+
+            <ul>
+                <li>and</li>
+                <li>or</li>
+                <li>not</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- CONDITIONS -->
+        <section>
+            <h2>9. Conditional Statements</h2>
+
+            <p>
+                Conditional statements allow a program to make decisions
+                based on conditions.
+            </p>
+
+            <h3>if statement</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+age = 18
+
+if age >= 18:
+    print("You are an adult")
+            </pre>
+
+            <h3>if-else statement</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+age = 16
+
+if age >= 18:
+    print("Eligible")
+else:
+    print("Not eligible")
+            </pre>
+
+            <h3>if-elif-else statement</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+marks = 85
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:
+    print("Grade B")
+elif marks >= 50:
+    print("Grade C")
+else:
+    print("Grade D")
+            </pre>
+
+            <p>
+                Python uses indentation (spaces at the beginning of a line)
+                to identify blocks of code.
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- LOOPS -->
+        <section>
+            <h2>10. Loops in Python</h2>
+
+            <p>
+                Loops are used to execute a block of code repeatedly.
+                Python mainly provides for and while loops.
+            </p>
+
+            <h3>For Loop</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+for i in range(1, 6):
+    print(i)
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+1
+2
+3
+4
+5
+            </pre>
+
+            <h3>While Loop</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+i = 1
+
+while i <= 5:
+    print(i)
+    i += 1
+            </pre>
+
+            <h3>Loop Control Statements</h3>
+
+            <ul>
+                <li><b>break:</b> Stops the loop.</li>
+                <li><b>continue:</b> Skips the current iteration.</li>
+                <li><b>pass:</b> Does nothing; acts as a placeholder.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- STRINGS -->
+        <section>
+            <h2>11. Strings in Python</h2>
+
+            <p>
+                A string is a sequence of characters enclosed in
+                single quotes, double quotes or triple quotes.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+name = "Python Programming"
+
+print(name.upper())
+print(name.lower())
+print(len(name))
+print(name.replace("Python", "Java"))
+            </pre>
+
+            <h3>Important String Methods</h3>
+
+            <ul>
+                <li>upper()</li>
+                <li>lower()</li>
+                <li>strip()</li>
+                <li>replace()</li>
+                <li>split()</li>
+                <li>find()</li>
+            </ul>
+
+            <p>
+                Strings are immutable, which means their characters
+                cannot be changed directly after creation.
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- LISTS -->
+        <section>
+            <h2>12. Lists in Python</h2>
+
+            <p>
+                A list stores multiple values in a single variable.
+                Lists are ordered and changeable.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+fruits = ["Apple", "Banana", "Mango"]
+
+print(fruits)
+print(fruits[0])
+
+fruits.append("Orange")
+fruits.remove("Banana")
+
+print(fruits)
+            </pre>
+
+            <h3>Important List Methods</h3>
+
+            <ul>
+                <li>append()</li>
+                <li>insert()</li>
+                <li>remove()</li>
+                <li>pop()</li>
+                <li>sort()</li>
+                <li>reverse()</li>
+                <li>clear()</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- TUPLES -->
+        <section>
+            <h2>13. Tuples in Python</h2>
+
+            <p>
+                A tuple is an ordered collection of values.
+                Unlike lists, tuples cannot be changed after creation.
+            </p>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+colors = ("Red", "Green", "Blue")
+
+print(colors)
+print(colors[0])
+print(len(colors))
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- SETS -->
+        <section>
+            <h2>14. Sets in Python</h2>
+
+            <p>
+                A set is an unordered collection of unique elements.
+                Duplicate values are automatically removed.
+            </p>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+numbers = {1, 2, 3, 3, 4}
+
+print(numbers)
+
+numbers.add(5)
+numbers.remove(2)
+
+print(numbers)
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- DICTIONARIES -->
+        <section>
+            <h2>15. Dictionaries in Python</h2>
+
+            <p>
+                A dictionary stores information in key-value pairs.
+                Keys are used to access their corresponding values.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+student = {
+    "name": "Bhargav",
+    "age": 16,
+    "course": "Python"
+}
+
+print(student["name"])
+print(student["age"])
+
+student["marks"] = 95
+
+print(student)
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- FUNCTIONS -->
+        <section>
+            <h2>16. Functions in Python</h2>
+
+            <p>
+                A function is a reusable block of code that performs
+                a particular task. Functions help organize programs
+                and avoid repeating code.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+def greet():
+    print("Welcome to Python")
+
+greet()
+            </pre>
+
+            <h3>Function with Parameters</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+
+print(result)
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+30
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- LAMBDA -->
+        <section>
+            <h2>17. Lambda Functions</h2>
+
+            <p>
+                A lambda function is a small anonymous function
+                written using the lambda keyword.
+            </p>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+square = lambda x: x * x
+
+print(square(5))
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+25
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- MODULES -->
+        <section>
+            <h2>18. Modules in Python</h2>
+
+            <p>
+                A module is a Python file containing reusable code,
+                such as functions, variables and classes.
+            </p>
+
+            <h3>Example using math module:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+import math
+
+print(math.sqrt(25))
+print(math.pi)
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+5.0
+3.141592653589793
+            </pre>
+
+            <p>
+                Other useful modules include random, datetime,
+                os and statistics.
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- EXCEPTIONS -->
+        <section>
+            <h2>19. Exception Handling</h2>
+
+            <p>
+                Exception handling allows a program to deal with
+                errors without stopping unexpectedly.
+            </p>
+
+            <h3>Example:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+try:
+    number = int(input("Enter a number: "))
+    print(10 / number)
+
+except ValueError:
+    print("Please enter a valid number")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+finally:
+    print("Program completed")
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- FILE HANDLING -->
+        <section>
+            <h2>20. File Handling in Python</h2>
+
+            <p>
+                File handling is used to create, read and write files.
+                The open() function is used to work with files.
+            </p>
+
+            <h3>Writing to a file:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+with open("sample.txt", "w") as file:
+    file.write("Hello Python")
+            </pre>
+
+            <h3>Reading a file:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+with open("sample.txt", "r") as file:
+    content = file.read()
+    print(content)
+            </pre>
+
+            <p>Common file modes:</p>
+
+            <ul>
+                <li>r - Read</li>
+                <li>w - Write (replaces existing content)</li>
+                <li>a - Append</li>
+                <li>x - Create a new file</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- OOP -->
+        <section>
+            <h2>21. Object-Oriented Programming (OOP)</h2>
+
+            <p>
+                Object-Oriented Programming is a programming approach
+                based on classes and objects.
+            </p>
+
+            <h3>Class and Object</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display(self):
+        print(self.name)
+        print(self.age)
+
+
+student1 = Student("Bhargav", 16)
+student1.display()
+            </pre>
+
+            <h3>Main OOP Concepts</h3>
+
+            <ul>
+                <li><b>Class:</b> A blueprint for creating objects.</li>
+                <li><b>Object:</b> An instance of a class.</li>
+                <li><b>Inheritance:</b> A class can reuse features of another class.</li>
+                <li><b>Encapsulation:</b> Organizing data and methods together.</li>
+                <li><b>Polymorphism:</b> Different objects can provide different implementations of an operation.</li>
+                <li><b>Abstraction:</b> Hiding implementation details behind a simpler interface.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- COMPREHENSIONS -->
+        <section>
+            <h2>22. List Comprehension</h2>
+
+            <p>
+                List comprehension provides a concise way to create
+                lists from existing sequences.
+            </p>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+squares = [x * x for x in range(1, 6)]
+
+print(squares)
+            </pre>
+
+            <h3>Output:</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#4ade80;">
+[1, 4, 9, 16, 25]
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- PROJECTS -->
+        <section>
+            <h2>23. Beginner Python Projects</h2>
+
+            <p>Practice your Python knowledge with these projects:</p>
+
+            <ol>
+                <li>Simple Calculator</li>
+                <li>Number Guessing Game</li>
+                <li>Student Marks Calculator</li>
+                <li>Temperature Converter</li>
+                <li>To-Do List Application</li>
+                <li>Quiz Application</li>
+                <li>Simple Contact Book</li>
+                <li>Rock Paper Scissors Game</li>
+            </ol>
+
+            <h3>Example: Simple Calculator</h3>
+
+            <pre style="background:#1e293b; padding:15px; color:#38bdf8;">
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+
+if b != 0:
+    print("Division:", a / b)
+else:
+    print("Cannot divide by zero")
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- PRACTICE -->
+        <section>
+            <h2>24. Python Practice Questions</h2>
+
+            <ol>
+                <li>Write a program to print Hello World.</li>
+                <li>Write a program to add two numbers.</li>
+                <li>Write a program to check whether a number is even or odd.</li>
+                <li>Write a program to find the largest of three numbers.</li>
+                <li>Write a program to print numbers from 1 to 100.</li>
+                <li>Write a program to calculate the factorial of a number.</li>
+                <li>Write a program to reverse a string.</li>
+                <li>Write a program to find the sum of a list.</li>
+                <li>Write a function to check whether a number is prime.</li>
+                <li>Create a student class with name and marks.</li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <!-- CAREER -->
+        <section>
+            <h2>25. What Can You Do After Learning Python?</h2>
+
+            <ul>
+                <li>Python Developer</li>
+                <li>Web Developer</li>
+                <li>Data Analyst</li>
+                <li>Machine Learning Engineer</li>
+                <li>AI Developer</li>
+                <li>Automation Developer</li>
+            </ul>
+
+            <p>
+                Continue practising, building projects and learning
+                new concepts to improve your programming skills.
+            </p>
+        </section>
+
+    </main>
+
+    <br>
+    <hr>
+
+    <footer>
+        <h2>THANK YOU!</h2>
+        <p>Keep Learning. Keep Coding. Keep Growing.</p>
+
+        <a href="index.html" style="color:yellow;">
+            ← Return to Home Page
+        </a>
+
+        <p>&copy; 2026 Language Learner</p>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
+
