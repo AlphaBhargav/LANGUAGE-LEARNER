@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+    <h1>MONGODB TUTORIAL</h1>
+    <p>
+        Welcome to the MongoDB tutorial! Learn NoSQL databases,
+        documents, collections, CRUD operations, queries, indexes,
+        and aggregation with simple explanations and examples.
+    </p>
+
+    <div class="tutorial-section">
+        <h2>1. Introduction to MongoDB</h2>
+        <p>
+            MongoDB is a popular, open-source NoSQL database.
+            It stores data in flexible, document-based structures
+            instead of traditional relational tables.
+        </p>
+        <p>
+            MongoDB documents are stored in BSON, a binary
+            representation of JSON-like data.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>2. What is a NoSQL Database?</h2>
+        <p>
+            NoSQL databases are designed to store and manage data
+            using models other than traditional relational tables.
+        </p>
+        <ul>
+            <li>Document databases.</li>
+            <li>Key-value databases.</li>
+            <li>Wide-column databases.</li>
+            <li>Graph databases.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>3. Features of MongoDB</h2>
+        <ul>
+            <li>Flexible document structure.</li>
+            <li>Stores data in BSON format.</li>
+            <li>Supports indexing.</li>
+            <li>Provides aggregation pipelines.</li>
+            <li>Supports replication.</li>
+            <li>Supports sharding.</li>
+            <li>Provides flexible queries.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>4. Applications of MongoDB</h2>
+        <ul>
+            <li>Web applications.</li>
+            <li>Mobile applications.</li>
+            <li>Content management systems.</li>
+            <li>Real-time applications.</li>
+            <li>Product catalogs.</li>
+            <li>Internet of Things applications.</li>
+            <li>Data analytics systems.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>5. Installing MongoDB</h2>
+        <p>
+            Visit the official MongoDB website to learn about
+            installation options:
+        </p>
+        <p>https://www.mongodb.com/</p>
+        <p>
+            You can install MongoDB Community Server locally or
+            use MongoDB Atlas, its managed cloud database service.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>6. MongoDB Shell</h2>
+        <p>
+            MongoDB Shell, also called mongosh, lets you interact
+            with a MongoDB database using commands.
+        </p>
+        <pre><code>mongosh</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>7. Checking the Database Version</h2>
+        <pre><code>db.version()</code></pre>
+        <p>This command displays the server version.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>8. Showing Databases</h2>
+        <p>Use show dbs to list databases.</p>
+        <pre><code>show dbs</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>9. Creating or Switching Databases</h2>
+        <p>Use use to switch to a database.</p>
+        <pre><code>use school</code></pre>
+        <p>
+            MongoDB creates the database when data is first stored
+            in it, rather than immediately when you switch to it.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>10. Checking the Current Database</h2>
+        <pre><code>db</code></pre>
+        <p>This displays the name of the current database.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>11. Creating a Collection</h2>
+        <p>
+            A collection is a group of documents. It is similar
+            to a table in a relational database.
+        </p>
+        <pre><code>db.createCollection("students")</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>12. Showing Collections</h2>
+        <pre><code>show collections</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>13. MongoDB Documents</h2>
+        <p>
+            A document stores information as field-value pairs.
+            Documents can contain strings, numbers, arrays,
+            nested objects, and other data types.
+        </p>
+        <pre><code>{
+    name: "Alex",
+    age: 16,
+    course: "Computer Science",
+    active: true
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>14. BSON Data Types</h2>
+        <ul>
+            <li>String</li>
+            <li>Integer</li>
+            <li>Double</li>
+            <li>Boolean</li>
+            <li>Date</li>
+            <li>Array</li>
+            <li>Object</li>
+            <li>ObjectId</li>
+            <li>Null</li>
+            <li>Decimal128</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>15. Inserting One Document</h2>
+        <p>insertOne() adds a single document to a collection.</p>
+        <pre><code>db.students.insertOne({
+    name: "Alex",
+    age: 16,
+    marks: 90
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>16. Inserting Multiple Documents</h2>
+        <p>insertMany() adds multiple documents.</p>
+        <pre><code>db.students.insertMany([
+    {
+        name: "Sam",
+        age: 17,
+        marks: 85
+    },
+    {
+        name: "Jordan",
+        age: 16,
+        marks: 92
+    },
+    {
+        name: "Taylor",
+        age: 17,
+        marks: 88
+    }
+])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>17. Finding All Documents</h2>
+        <p>find() retrieves documents from a collection.</p>
+        <pre><code>db.students.find()</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>18. Finding One Document</h2>
+        <p>findOne() returns one matching document.</p>
+        <pre><code>db.students.findOne({
+    name: "Alex"
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>19. Filtering Documents</h2>
+        <p>Use query conditions to find matching documents.</p>
+        <pre><code>db.students.find({
+    age: 16
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>20. Comparison Operators</h2>
+        <ul>
+            <li><code>$eq</code> - Equal to.</li>
+            <li><code>$ne</code> - Not equal to.</li>
+            <li><code>$gt</code> - Greater than.</li>
+            <li><code>$gte</code> - Greater than or equal to.</li>
+            <li><code>$lt</code> - Less than.</li>
+            <li><code>$lte</code> - Less than or equal to.</li>
+            <li><code>$in</code> - Matches a value in a list.</li>
+            <li><code>$nin</code> - Does not match values in a list.</li>
+        </ul>
+        <pre><code>db.students.find({
+    marks: { $gt: 80 }
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>21. AND Operator</h2>
+        <p>$and matches documents that satisfy every condition.</p>
+        <pre><code>db.students.find({
+    $and: [
+        { age: 16 },
+        { marks: { $gt: 80 } }
+    ]
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>22. OR Operator</h2>
+        <p>$or matches documents that satisfy at least one condition.</p>
+        <pre><code>db.students.find({
+    $or: [
+        { age: 16 },
+        { marks: { $gt: 90 } }
+    ]
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>23. NOT Operator</h2>
+        <p>$not performs a logical NOT operation on a condition.</p>
+        <pre><code>db.students.find({
+    marks: {
+        $not: { $gt: 90 }
+    }
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>24. Sorting Documents</h2>
+        <p>sort() arranges documents by a field.</p>
+        <pre><code>// Ascending order
+db.students.find().sort({ marks: 1 })
+
+// Descending order
+db.students.find().sort({ marks: -1 })</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>25. Limiting Results</h2>
+        <p>limit() restricts the number of returned documents.</p>
+        <pre><code>db.students.find().limit(5)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>26. Skipping Documents</h2>
+        <p>skip() skips a specified number of documents.</p>
+        <pre><code>db.students.find().skip(5)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>27. Projection</h2>
+        <p>
+            Projection selects which fields should appear
+            in the query result.
+        </p>
+        <pre><code>db.students.find(
+    {},
+    {
+        name: 1,
+        marks: 1,
+        _id: 0
+    }
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>28. Updating One Document</h2>
+        <p>updateOne() modifies the first matching document.</p>
+        <pre><code>db.students.updateOne(
+    { name: "Alex" },
+    {
+        $set: { marks: 95 }
+    }
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>29. Updating Multiple Documents</h2>
+        <p>updateMany() modifies all matching documents.</p>
+        <pre><code>db.students.updateMany(
+    { age: 16 },
+    {
+        $set: { active: true }
+    }
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>30. Update Operators</h2>
+        <ul>
+            <li><code>$set</code> - Sets a field value.</li>
+            <li><code>$unset</code> - Removes a field.</li>
+            <li><code>$inc</code> - Increases a numeric value.</li>
+            <li><code>$mul</code> - Multiplies a numeric value.</li>
+            <li><code>$rename</code> - Renames a field.</li>
+            <li><code>$push</code> - Adds an item to an array.</li>
+            <li><code>$pull</code> - Removes matching array items.</li>
+        </ul>
+        <pre><code>db.students.updateOne(
+    { name: "Alex" },
+    {
+        $inc: { marks: 2 }
+    }
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>31. Replacing a Document</h2>
+        <p>replaceOne() replaces the contents of a matching document.</p>
+        <pre><code>db.students.replaceOne(
+    { name: "Alex" },
+    {
+        name: "Alex",
+        age: 17,
+        marks: 95
+    }
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>32. Deleting One Document</h2>
+        <p>deleteOne() removes the first matching document.</p>
+        <pre><code>db.students.deleteOne({
+    name: "Alex"
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>33. Deleting Multiple Documents</h2>
+        <p>deleteMany() removes all matching documents.</p>
+        <pre><code>db.students.deleteMany({
+    age: 16
+})</code></pre>
+        <p>
+            Be careful when using deleteMany() with an empty filter,
+            because it removes every document in the collection.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>34. Counting Documents</h2>
+        <p>countDocuments() counts documents matching a filter.</p>
+        <pre><code>db.students.countDocuments({
+    age: 16
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>35. Distinct Values</h2>
+        <p>distinct() returns unique values for a specified field.</p>
+        <pre><code>db.students.distinct("age")</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>36. Indexes in MongoDB</h2>
+        <p>
+            Indexes help MongoDB locate documents more efficiently.
+            They can improve reads but require additional storage.
+        </p>
+        <pre><code>db.students.createIndex({
+    name: 1
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>37. Unique Index</h2>
+        <p>A unique index prevents duplicate values in an indexed field.</p>
+        <pre><code>db.students.createIndex(
+    { email: 1 },
+    { unique: true }
+)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>38. Viewing Indexes</h2>
+        <pre><code>db.students.getIndexes()</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>39. Removing an Index</h2>
+        <pre><code>db.students.dropIndex("name_1")</code></pre>
+        <p>
+            The index name can be checked using getIndexes().
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>40. Embedded Documents</h2>
+        <p>
+            MongoDB allows one document to contain another document.
+        </p>
+        <pre><code>db.students.insertOne({
+    name: "Alex",
+    age: 16,
+    address: {
+        city: "Hyderabad",
+        country: "India"
+    }
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>41. Querying Embedded Documents</h2>
+        <p>Use dot notation to access nested fields.</p>
+        <pre><code>db.students.find({
+    "address.city": "Hyderabad"
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>42. Working with Arrays</h2>
+        <p>MongoDB documents can contain arrays.</p>
+        <pre><code>db.students.insertOne({
+    name: "Sam",
+    subjects: [
+        "Math",
+        "Science",
+        "Computer Science"
+    ]
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>43. Querying Arrays</h2>
+        <p>Find documents containing a particular array value.</p>
+        <pre><code>db.students.find({
+    subjects: "Math"
+})</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>44. Aggregation Pipeline</h2>
+        <p>
+            Aggregation processes documents through multiple stages
+            to calculate and transform results.
+        </p>
+        <pre><code>db.students.aggregate([
+    {
+        $match: {
+            marks: { $gt: 80 }
+        }
+    },
+    {
+        $project: {
+            name: 1,
+            marks: 1
+        }
+    }
+])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>45. Grouping with Aggregation</h2>
+        <p>$group combines documents based on a specified field.</p>
+        <pre><code>db.students.aggregate([
+    {
+        $group: {
+            _id: "$age",
+            totalStudents: {
+                $sum: 1
+            }
+        }
+    }
+])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>46. Lookup and Relationships</h2>
+        <p>
+            $lookup combines data from another collection using
+            a matching field. It is often used for relationships
+            between collections.
+        </p>
+        <pre><code>db.students.aggregate([
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseDetails"
+        }
+    }
+])</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>47. Dropping a Collection</h2>
+        <p>drop() removes a collection and its documents.</p>
+        <pre><code>db.students.drop()</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>48. Dropping a Database</h2>
+        <p>dropDatabase() removes the current database.</p>
+        <pre><code>db.dropDatabase()</code></pre>
+        <p>
+            This operation permanently removes the database.
+            Use it only when you are certain the data is no longer needed.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>49. Practice Exercises</h2>
+        <ol>
+            <li>Create a database named school.</li>
+            <li>Create a collection named students.</li>
+            <li>Insert five student documents.</li>
+            <li>Find all student documents.</li>
+            <li>Find students older than 15.</li>
+            <li>Sort students by marks.</li>
+            <li>Update a student's marks.</li>
+            <li>Delete one selected student.</li>
+            <li>Create an index on the name field.</li>
+            <li>Store an embedded address document.</li>
+            <li>Practice array queries.</li>
+            <li>Create an aggregation pipeline.</li>
+        </ol>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>50. Advantages of MongoDB</h2>
+        <ul>
+            <li>Flexible document structure.</li>
+            <li>Supports different data types.</li>
+            <li>Easy to work with JSON-like data.</li>
+            <li>Supports horizontal scaling through sharding.</li>
+            <li>Provides replication for availability.</li>
+            <li>Useful for many modern applications.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>51. Disadvantages of MongoDB</h2>
+        <ul>
+            <li>Data modeling requires careful planning.</li>
+            <li>Relationships can require additional queries or aggregation.</li>
+            <li>Indexes use extra storage.</li>
+            <li>Large documents and inefficient queries can affect performance.</li>
+            <li>Some relational database features work differently.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>52. Conclusion</h2>
+        <p>
+            MongoDB is a flexible NoSQL database used in many modern
+            applications. Learning databases, collections, documents,
+            CRUD operations, queries, indexes, and aggregation will
+            help you build a strong foundation.
+        </p>
+        <p>Keep practicing and start building your own MongoDB projects!</p>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+        <a href="index.html" class="back-home">HOME</a>
+    </div>
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
+
