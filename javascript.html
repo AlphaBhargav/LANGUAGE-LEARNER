@@ -1,0 +1,1549 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Complete Tutorial</title>
+    <link rel="stylesheet" href="2.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            line-height: 1.7;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: #1e293b;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #38bdf8;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #facc15;
+        }
+
+        section {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        pre {
+            background: #020617;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #a7f3d0;
+        }
+
+        code {
+            color: #facc15;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 18px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>JAVASCRIPT COMPLETE TUTORIAL</h1>
+    <p>Learn JavaScript from Beginner to Advanced Level</p>
+    <p>Examples | Explanations | Practice | Projects</p>
+</header>
+
+<a class="back" href="index.html">← Back to Home</a>
+
+<section>
+    <h2>1. What is JavaScript?</h2>
+
+    <p>
+        JavaScript is a programming language used to make
+        websites interactive and dynamic.
+    </p>
+
+    <p>
+        HTML creates the structure of a web page,
+        CSS styles the page, and JavaScript adds functionality.
+    </p>
+
+    <h3>Important points:</h3>
+    <ul>
+        <li>JavaScript is a programming language.</li>
+        <li>It can run in web browsers.</li>
+        <li>It can also run outside browsers using environments like Node.js.</li>
+        <li>It can respond to user actions.</li>
+        <li>It can update HTML and CSS dynamically.</li>
+        <li>JavaScript files usually end with .js.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>2. How to Add JavaScript to HTML</h2>
+
+    <h3>1. Inline JavaScript</h3>
+
+    <pre>
+&lt;button onclick="alert('Hello!')"&gt;
+    Click Me
+&lt;/button&gt;
+    </pre>
+
+    <h3>2. Internal JavaScript</h3>
+
+    <pre>
+&lt;script&gt;
+    alert("Hello World!");
+&lt;/script&gt;
+    </pre>
+
+    <h3>3. External JavaScript</h3>
+
+    <p>Create a file named script.js.</p>
+
+    <pre>
+&lt;script src="script.js" defer&gt;&lt;/script&gt;
+    </pre>
+
+    <p>Inside script.js:</p>
+
+    <pre>
+console.log("Hello World!");
+    </pre>
+
+    <p>
+        External JavaScript is useful because the same file
+        can be connected to multiple HTML pages.
+    </p>
+</section>
+
+<section>
+    <h2>3. JavaScript Output</h2>
+
+    <p>JavaScript provides different ways to display information.</p>
+
+    <h3>Console Output</h3>
+
+    <pre>
+console.log("Hello World!");
+    </pre>
+
+    <h3>Alert Box</h3>
+
+    <pre>
+alert("Welcome!");
+    </pre>
+
+    <h3>Writing into HTML</h3>
+
+    <pre>
+document.getElementById("demo").textContent =
+    "Hello JavaScript!";
+    </pre>
+
+    <h3>Prompt Box</h3>
+
+    <pre>
+let name = prompt("Enter your name");
+alert("Hello " + name);
+    </pre>
+</section>
+
+<section>
+    <h2>4. JavaScript Variables</h2>
+
+    <p>
+        Variables store data that can be used in a program.
+    </p>
+
+    <pre>
+var age = 20;
+
+let name = "Rahul";
+
+const country = "India";
+
+console.log(age);
+console.log(name);
+console.log(country);
+    </pre>
+
+    <h3>Types of variable declarations:</h3>
+
+    <ul>
+        <li><code>var</code> - older declaration with function scope.</li>
+        <li><code>let</code> - block-scoped variable that can be reassigned.</li>
+        <li><code>const</code> - block-scoped binding that cannot be reassigned.</li>
+    </ul>
+
+    <p>
+        Use let when a variable needs reassignment and const
+        when the binding should remain unchanged.
+    </p>
+</section>
+
+<section>
+    <h2>5. JavaScript Data Types</h2>
+
+    <p>JavaScript has several built-in data types.</p>
+
+    <h3>Primitive Data Types</h3>
+
+    <pre>
+let name = "Rahul";       // String
+
+let age = 20;             // Number
+
+let isStudent = true;     // Boolean
+
+let result;               // Undefined
+
+let value = null;         // Null
+
+let bigNumber = 12345678901234567890n; // BigInt
+
+let id = Symbol("id");    // Symbol
+    </pre>
+
+    <h3>Non-Primitive Type</h3>
+
+    <pre>
+let student = {
+    name: "Rahul",
+    age: 20
+};
+
+let numbers = [10, 20, 30];
+    </pre>
+</section>
+
+<section>
+    <h2>6. JavaScript Operators</h2>
+
+    <h3>Arithmetic Operators</h3>
+
+    <pre>
+let a = 10;
+let b = 5;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);
+console.log(a ** b);
+    </pre>
+
+    <h3>Assignment Operators</h3>
+
+    <pre>
+let x = 10;
+
+x += 5;
+x -= 2;
+x *= 3;
+x /= 2;
+    </pre>
+
+    <h3>Comparison Operators</h3>
+
+    <pre>
+console.log(10 == "10");
+console.log(10 === "10");
+console.log(10 != 5);
+console.log(10 !== "10");
+console.log(10 > 5);
+console.log(10 < 5);
+console.log(10 >= 10);
+console.log(5 <= 10);
+    </pre>
+
+    <h3>Logical Operators</h3>
+
+    <pre>
+let age = 20;
+
+console.log(age > 18 && age < 60);
+console.log(age < 18 || age > 60);
+console.log(!(age > 18));
+    </pre>
+
+    <h3>Other Operators</h3>
+
+    <pre>
+let number = 10;
+
+number++;
+
+number--;
+
+let message = age >= 18 ? "Adult" : "Minor";
+    </pre>
+</section>
+
+<section>
+    <h2>7. JavaScript Conditional Statements</h2>
+
+    <h3>If Statement</h3>
+
+    <pre>
+let age = 20;
+
+if (age >= 18) {
+    console.log("Eligible");
+}
+    </pre>
+
+    <h3>If Else Statement</h3>
+
+    <pre>
+let number = 7;
+
+if (number % 2 === 0) {
+    console.log("Even");
+} else {
+    console.log("Odd");
+}
+    </pre>
+
+    <h3>Else If Statement</h3>
+
+    <pre>
+let marks = 85;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 75) {
+    console.log("Grade B");
+} else if (marks >= 50) {
+    console.log("Grade C");
+} else {
+    console.log("Fail");
+}
+    </pre>
+
+    <h3>Switch Statement</h3>
+
+    <pre>
+let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    case 3:
+        console.log("Wednesday");
+        break;
+
+    default:
+        console.log("Invalid day");
+}
+    </pre>
+</section>
+
+<section>
+    <h2>8. JavaScript Loops</h2>
+
+    <h3>For Loop</h3>
+
+    <pre>
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+    </pre>
+
+    <h3>While Loop</h3>
+
+    <pre>
+let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}
+    </pre>
+
+    <h3>Do While Loop</h3>
+
+    <pre>
+let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);
+    </pre>
+
+    <h3>For Of Loop</h3>
+
+    <pre>
+let fruits = ["Apple", "Banana", "Mango"];
+
+for (let fruit of fruits) {
+    console.log(fruit);
+}
+    </pre>
+
+    <h3>For In Loop</h3>
+
+    <pre>
+let student = {
+    name: "Rahul",
+    age: 20
+};
+
+for (let key in student) {
+    console.log(key, student[key]);
+}
+    </pre>
+
+    <h3>Break and Continue</h3>
+
+    <pre>
+for (let i = 1; i <= 10; i++) {
+
+    if (i === 5) {
+        continue;
+    }
+
+    if (i === 8) {
+        break;
+    }
+
+    console.log(i);
+}
+    </pre>
+</section>
+
+<section>
+    <h2>9. JavaScript Functions</h2>
+
+    <p>
+        Functions are reusable blocks of code that perform tasks.
+    </p>
+
+    <h3>Function Declaration</h3>
+
+    <pre>
+function greet() {
+    console.log("Hello World!");
+}
+
+greet();
+    </pre>
+
+    <h3>Function with Parameters</h3>
+
+    <pre>
+function add(a, b) {
+    console.log(a + b);
+}
+
+add(10, 20);
+    </pre>
+
+    <h3>Function with Return</h3>
+
+    <pre>
+function multiply(a, b) {
+    return a * b;
+}
+
+let result = multiply(5, 4);
+
+console.log(result);
+    </pre>
+
+    <h3>Function Expression</h3>
+
+    <pre>
+const greet = function() {
+    console.log("Welcome!");
+};
+
+greet();
+    </pre>
+
+    <h3>Arrow Function</h3>
+
+    <pre>
+const add = (a, b) => {
+    return a + b;
+};
+
+console.log(add(10, 20));
+    </pre>
+</section>
+
+<section>
+    <h2>10. JavaScript Arrays</h2>
+
+    <p>
+        Arrays store multiple values in a single variable.
+    </p>
+
+    <pre>
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits[0]);
+
+fruits.push("Orange");
+
+fruits.pop();
+
+fruits.unshift("Grapes");
+
+fruits.shift();
+
+console.log(fruits.length);
+    </pre>
+
+    <h3>Important Array Methods</h3>
+
+    <pre>
+let numbers = [1, 2, 3, 4, 5];
+
+numbers.forEach(function(num) {
+    console.log(num);
+});
+
+let doubled = numbers.map(num => num * 2);
+
+let even = numbers.filter(num => num % 2 === 0);
+
+let total = numbers.reduce(
+    (sum, num) => sum + num,
+    0
+);
+
+console.log(doubled);
+console.log(even);
+console.log(total);
+    </pre>
+</section>
+
+<section>
+    <h2>11. JavaScript Strings</h2>
+
+    <p>
+        Strings are used to store text.
+    </p>
+
+    <pre>
+let message = "Hello JavaScript";
+
+console.log(message.length);
+
+console.log(message.toUpperCase());
+
+console.log(message.toLowerCase());
+
+console.log(message.includes("JavaScript"));
+
+console.log(message.indexOf("Java"));
+
+console.log(message.slice(0, 5));
+
+console.log(message.replace("Hello", "Welcome"));
+
+console.log(message.trim());
+    </pre>
+
+    <h3>Template Literals</h3>
+
+    <pre>
+let name = "Rahul";
+let age = 20;
+
+let message = `My name is ${name}
+and my age is ${age}.`;
+
+console.log(message);
+    </pre>
+</section>
+
+<section>
+    <h2>12. JavaScript Objects</h2>
+
+    <p>
+        Objects store information using key-value pairs.
+    </p>
+
+    <pre>
+let student = {
+    name: "Rahul",
+    age: 20,
+    course: "Computer Science",
+
+    greet: function() {
+        console.log("Hello!");
+    }
+};
+
+console.log(student.name);
+console.log(student.age);
+
+student.city = "Hyderabad";
+
+student.greet();
+    </pre>
+
+    <h3>Object Destructuring</h3>
+
+    <pre>
+const person = {
+    name: "Priya",
+    age: 19
+};
+
+const { name, age } = person;
+
+console.log(name);
+console.log(age);
+    </pre>
+</section>
+
+<section>
+    <h2>13. JavaScript DOM</h2>
+
+    <p>
+        DOM stands for Document Object Model.
+        It represents an HTML page as a structure that
+        JavaScript can access and modify.
+    </p>
+
+    <h3>Selecting Elements</h3>
+
+    <pre>
+document.getElementById("demo");
+
+document.getElementsByClassName("box");
+
+document.getElementsByTagName("p");
+
+document.querySelector(".box");
+
+document.querySelectorAll("p");
+    </pre>
+
+    <h3>Changing HTML Content</h3>
+
+    <pre>
+document.getElementById("demo").textContent =
+    "Hello JavaScript!";
+    </pre>
+
+    <h3>Changing CSS</h3>
+
+    <pre>
+document.getElementById("demo").style.color = "red";
+
+document.getElementById("demo").style.backgroundColor =
+    "yellow";
+    </pre>
+
+    <h3>Changing Attributes</h3>
+
+    <pre>
+let image = document.querySelector("img");
+
+image.setAttribute("alt", "A beautiful image");
+    </pre>
+</section>
+
+<section>
+    <h2>14. JavaScript Events</h2>
+
+    <p>
+        Events happen when users interact with a web page.
+    </p>
+
+    <h3>Common Events</h3>
+
+    <ul>
+        <li>click</li>
+        <li>dblclick</li>
+        <li>mouseover</li>
+        <li>mouseout</li>
+        <li>keydown</li>
+        <li>keyup</li>
+        <li>submit</li>
+        <li>change</li>
+        <li>input</li>
+        <li>load</li>
+    </ul>
+
+    <h3>Click Event Example</h3>
+
+    <pre>
+&lt;button id="myButton"&gt;Click Me&lt;/button&gt;
+
+&lt;p id="message"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+document.getElementById("myButton")
+    .addEventListener("click", function() {
+
+        document.getElementById("message")
+            .textContent = "Button clicked!";
+
+    });
+&lt;/script&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>15. JavaScript Form Validation</h2>
+
+    <p>
+        JavaScript can check form values before they are submitted.
+    </p>
+
+    <pre>
+&lt;form id="myForm"&gt;
+    &lt;input type="text" id="username"
+           placeholder="Enter username"&gt;
+
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+document.getElementById("myForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let username =
+            document.getElementById("username").value;
+
+        if (username.trim() === "") {
+            document.getElementById("result")
+                .textContent = "Please enter your name.";
+        } else {
+            document.getElementById("result")
+                .textContent = "Welcome " + username;
+        }
+    });
+&lt;/script&gt;
+    </pre>
+
+    <p>
+        Server-side validation is also necessary for information
+        submitted to a real application.
+    </p>
+</section>
+
+<section>
+    <h2>16. JavaScript Math Object</h2>
+
+    <pre>
+console.log(Math.PI);
+
+console.log(Math.round(4.6));
+
+console.log(Math.floor(4.9));
+
+console.log(Math.ceil(4.1));
+
+console.log(Math.sqrt(25));
+
+console.log(Math.pow(2, 3));
+
+console.log(Math.abs(-10));
+
+console.log(Math.max(10, 20, 30));
+
+console.log(Math.min(10, 20, 30));
+
+console.log(Math.random());
+    </pre>
+</section>
+
+<section>
+    <h2>17. JavaScript Date Object</h2>
+
+    <pre>
+let today = new Date();
+
+console.log(today);
+
+console.log(today.getFullYear());
+
+console.log(today.getMonth());
+
+console.log(today.getDate());
+
+console.log(today.getDay());
+
+console.log(today.getHours());
+
+console.log(today.getMinutes());
+
+console.log(today.getSeconds());
+    </pre>
+
+    <p>
+        Note: getMonth() returns values from 0 to 11,
+        where January is 0.
+    </p>
+</section>
+
+<section>
+    <h2>18. JavaScript Error Handling</h2>
+
+    <p>
+        Error handling helps programs respond to unexpected problems.
+    </p>
+
+    <pre>
+try {
+    let result = 10 / 0;
+
+    console.log(result);
+
+} catch (error) {
+
+    console.log("An error occurred:", error);
+
+} finally {
+
+    console.log("Program finished.");
+
+}
+    </pre>
+
+    <h3>Throwing an Error</h3>
+
+    <pre>
+function checkAge(age) {
+
+    if (age < 0) {
+        throw new Error("Age cannot be negative");
+    }
+
+    return age;
+}
+
+try {
+    checkAge(-5);
+} catch (error) {
+    console.log(error.message);
+}
+    </pre>
+</section>
+
+<section>
+    <h2>19. JavaScript JSON</h2>
+
+    <p>
+        JSON stands for JavaScript Object Notation.
+        It is a common format for exchanging data.
+    </p>
+
+    <h3>Convert Object to JSON</h3>
+
+    <pre>
+let student = {
+    name: "Rahul",
+    age: 20
+};
+
+let jsonData = JSON.stringify(student);
+
+console.log(jsonData);
+    </pre>
+
+    <h3>Convert JSON to Object</h3>
+
+    <pre>
+let data = '{"name":"Rahul","age":20}';
+
+let student = JSON.parse(data);
+
+console.log(student.name);
+    </pre>
+</section>
+
+<section>
+    <h2>20. JavaScript Local Storage</h2>
+
+    <p>
+        Local storage allows a browser to save small amounts
+        of data that remain available after the page is closed.
+    </p>
+
+    <pre>
+localStorage.setItem("username", "Rahul");
+
+let name = localStorage.getItem("username");
+
+console.log(name);
+
+localStorage.removeItem("username");
+
+localStorage.clear();
+    </pre>
+
+    <p>
+        Do not store passwords or sensitive information
+        in local storage.
+    </p>
+</section>
+
+<section>
+    <h2>21. JavaScript Asynchronous Programming</h2>
+
+    <p>
+        Asynchronous programming allows certain operations
+        to complete without blocking the rest of the program.
+    </p>
+
+    <h3>setTimeout()</h3>
+
+    <pre>
+console.log("Start");
+
+setTimeout(function() {
+    console.log("Hello after 2 seconds");
+}, 2000);
+
+console.log("End");
+    </pre>
+
+    <h3>setInterval()</h3>
+
+    <pre>
+let count = 1;
+
+let timer = setInterval(function() {
+
+    console.log(count);
+
+    count++;
+
+    if (count > 5) {
+        clearInterval(timer);
+    }
+
+}, 1000);
+    </pre>
+</section>
+
+<section>
+    <h2>22. JavaScript Promises</h2>
+
+    <p>
+        A Promise represents the eventual success or failure
+        of an asynchronous operation.
+    </p>
+
+    <pre>
+let promise = new Promise(function(resolve, reject) {
+
+    let success = true;
+
+    if (success) {
+        resolve("Task completed!");
+    } else {
+        reject("Task failed!");
+    }
+
+});
+
+promise
+    .then(function(result) {
+        console.log(result);
+    })
+    .catch(function(error) {
+        console.log(error);
+    });
+    </pre>
+
+    <h3>Promise States</h3>
+
+    <ul>
+        <li>Pending</li>
+        <li>Fulfilled</li>
+        <li>Rejected</li>
+    </ul>
+</section>
+
+<section>
+    <h2>23. Async and Await</h2>
+
+    <p>
+        Async and await make Promise-based code easier to read.
+    </p>
+
+    <pre>
+function getData() {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve("Data received!");
+        }, 1000);
+    });
+}
+
+async function displayData() {
+
+    let result = await getData();
+
+    console.log(result);
+}
+
+displayData();
+    </pre>
+</section>
+
+<section>
+    <h2>24. JavaScript Fetch API</h2>
+
+    <p>
+        Fetch is used to request resources, commonly data
+        from a web API.
+    </p>
+
+    <pre>
+async function getUsers() {
+
+    try {
+        let response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        let users = await response.json();
+
+        console.log(users);
+
+    } catch (error) {
+
+        console.log(error.message);
+
+    }
+}
+
+getUsers();
+    </pre>
+</section>
+
+<section>
+    <h2>25. JavaScript ES6 Features</h2>
+
+    <p>
+        ES6 introduced many useful features to JavaScript.
+    </p>
+
+    <h3>Let and Const</h3>
+
+    <pre>
+let age = 20;
+const name = "Rahul";
+    </pre>
+
+    <h3>Arrow Functions</h3>
+
+    <pre>
+const greet = () => {
+    console.log("Hello!");
+};
+    </pre>
+
+    <h3>Template Literals</h3>
+
+    <pre>
+let name = "Rahul";
+
+console.log(`Hello ${name}`);
+    </pre>
+
+    <h3>Destructuring</h3>
+
+    <pre>
+let numbers = [10, 20];
+
+let [a, b] = numbers;
+    </pre>
+
+    <h3>Spread Operator</h3>
+
+    <pre>
+let first = [1, 2, 3];
+
+let second = [...first, 4, 5];
+
+console.log(second);
+    </pre>
+
+    <h3>Rest Parameters</h3>
+
+    <pre>
+function add(...numbers) {
+
+    return numbers.reduce(
+        (sum, number) => sum + number,
+        0
+    );
+}
+
+console.log(add(1, 2, 3, 4));
+    </pre>
+
+    <h3>Default Parameters</h3>
+
+    <pre>
+function greet(name = "Guest") {
+    console.log("Hello " + name);
+}
+
+greet();
+    </pre>
+</section>
+
+<section>
+    <h2>26. JavaScript Classes and Objects</h2>
+
+    <p>
+        Classes provide a way to create objects with shared
+        properties and methods.
+    </p>
+
+    <pre>
+class Student {
+
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    display() {
+        console.log(this.name);
+        console.log(this.age);
+    }
+}
+
+let student1 = new Student("Rahul", 20);
+
+student1.display();
+    </pre>
+</section>
+
+<section>
+    <h2>27. JavaScript Inheritance</h2>
+
+    <p>
+        Inheritance allows one class to extend another class.
+    </p>
+
+    <pre>
+class Animal {
+
+    speak() {
+        console.log("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+
+    bark() {
+        console.log("Dog barks");
+    }
+}
+
+let dog = new Dog();
+
+dog.speak();
+dog.bark();
+    </pre>
+</section>
+
+<section>
+    <h2>28. JavaScript Modules</h2>
+
+    <p>
+        Modules help divide JavaScript programs into separate files.
+    </p>
+
+    <h3>math.js</h3>
+
+    <pre>
+export function add(a, b) {
+    return a + b;
+}
+    </pre>
+
+    <h3>main.js</h3>
+
+    <pre>
+import { add } from "./math.js";
+
+console.log(add(10, 20));
+    </pre>
+
+    <h3>Connect the module in HTML</h3>
+
+    <pre>
+&lt;script type="module" src="main.js"&gt;&lt;/script&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>29. JavaScript Scope</h2>
+
+    <p>
+        Scope determines where a variable can be accessed.
+    </p>
+
+    <h3>Global Scope</h3>
+
+    <pre>
+let name = "Rahul";
+
+function greet() {
+    console.log(name);
+}
+
+greet();
+    </pre>
+
+    <h3>Function Scope</h3>
+
+    <pre>
+function test() {
+    let age = 20;
+    console.log(age);
+}
+
+test();
+    </pre>
+
+    <h3>Block Scope</h3>
+
+    <pre>
+if (true) {
+    let message = "Hello";
+    console.log(message);
+}
+    </pre>
+</section>
+
+<section>
+    <h2>30. JavaScript Closures</h2>
+
+    <p>
+        A closure happens when an inner function remembers
+        variables from its outer function, even after the
+        outer function has finished running.
+    </p>
+
+    <pre>
+function outer() {
+
+    let count = 0;
+
+    function inner() {
+        count++;
+        console.log(count);
+    }
+
+    return inner;
+}
+
+let counter = outer();
+
+counter();
+counter();
+counter();
+    </pre>
+</section>
+
+<section>
+    <h2>31. JavaScript Event Bubbling</h2>
+
+    <p>
+        Event bubbling means an event can travel from the
+        target element upward through its parent elements.
+    </p>
+
+    <pre>
+document.getElementById("parent")
+    .addEventListener("click", function() {
+        console.log("Parent clicked");
+    });
+
+document.getElementById("child")
+    .addEventListener("click", function(event) {
+        console.log("Child clicked");
+    });
+    </pre>
+
+    <p>
+        The event object provides methods such as
+        stopPropagation() when you need to stop propagation.
+    </p>
+</section>
+
+<section>
+    <h2>32. JavaScript Event Delegation</h2>
+
+    <p>
+        Event delegation uses a parent element to handle
+        events from its child elements.
+    </p>
+
+    <pre>
+document.getElementById("list")
+    .addEventListener("click", function(event) {
+
+        if (event.target.matches("li")) {
+            console.log(event.target.textContent);
+        }
+
+    });
+    </pre>
+</section>
+
+<section>
+    <h2>33. JavaScript Map and Set</h2>
+
+    <h3>Map</h3>
+
+    <p>
+        Map stores key-value pairs and allows different
+        types of keys.
+    </p>
+
+    <pre>
+let student = new Map();
+
+student.set("name", "Rahul");
+student.set("age", 20);
+
+console.log(student.get("name"));
+console.log(student.has("age"));
+    </pre>
+
+    <h3>Set</h3>
+
+    <p>
+        Set stores unique values.
+    </p>
+
+    <pre>
+let numbers = new Set([1, 2, 2, 3, 4]);
+
+numbers.add(5);
+
+console.log(numbers);
+
+console.log(numbers.has(3));
+    </pre>
+</section>
+
+<section>
+    <h2>34. JavaScript Debugging</h2>
+
+    <p>
+        Debugging means finding and fixing errors in code.
+    </p>
+
+    <pre>
+console.log("Checking value");
+
+console.error("An error occurred");
+
+console.warn("Warning message");
+
+console.table([
+    { name: "Rahul", age: 20 },
+    { name: "Priya", age: 19 }
+]);
+
+debugger;
+    </pre>
+
+    <p>
+        Browser developer tools can help inspect variables,
+        errors, network requests and program execution.
+    </p>
+</section>
+
+<section>
+    <h2>35. JavaScript Best Practices</h2>
+
+    <ul>
+        <li>Use const by default and let when reassignment is needed.</li>
+        <li>Use meaningful variable and function names.</li>
+        <li>Write clean and readable code.</li>
+        <li>Use strict equality (===) when appropriate.</li>
+        <li>Avoid unnecessary global variables.</li>
+        <li>Handle errors using try and catch.</li>
+        <li>Keep JavaScript in separate files when practical.</li>
+        <li>Validate user input.</li>
+        <li>Do not store sensitive information in browser storage.</li>
+        <li>Test your code in browser developer tools.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>36. JavaScript Interview Questions</h2>
+
+    <h3>Q1. What is JavaScript?</h3>
+    <p>JavaScript is a programming language used to create interactive applications and websites.</p>
+
+    <h3>Q2. What is the difference between let and const?</h3>
+    <p>Both are block-scoped. Let can be reassigned, while a const binding cannot be reassigned.</p>
+
+    <h3>Q3. What is the DOM?</h3>
+    <p>The Document Object Model represents a web page as objects that JavaScript can access.</p>
+
+    <h3>Q4. What is an array?</h3>
+    <p>An array stores multiple values in an ordered collection.</p>
+
+    <h3>Q5. What is a function?</h3>
+    <p>A function is a reusable block of code that performs a task.</p>
+
+    <h3>Q6. What is an event?</h3>
+    <p>An event is an action or occurrence that JavaScript can respond to.</p>
+
+    <h3>Q7. What is a Promise?</h3>
+    <p>A Promise represents the eventual result of an asynchronous operation.</p>
+
+    <h3>Q8. What is async and await?</h3>
+    <p>They provide a readable way to work with Promises.</p>
+
+    <h3>Q9. What is JSON?</h3>
+    <p>JSON is a text format commonly used to exchange structured data.</p>
+
+    <h3>Q10. What is a closure?</h3>
+    <p>A closure is a function that retains access to variables from its outer scope.</p>
+</section>
+
+<section>
+    <h2>37. JavaScript Practice Questions</h2>
+
+    <ol>
+        <li>Print Hello World using JavaScript.</li>
+        <li>Write a program to add two numbers.</li>
+        <li>Check whether a number is even or odd.</li>
+        <li>Find the largest of three numbers.</li>
+        <li>Print numbers from 1 to 100.</li>
+        <li>Find the sum of array elements.</li>
+        <li>Reverse a string.</li>
+        <li>Count the number of vowels in a string.</li>
+        <li>Find the factorial of a number.</li>
+        <li>Find the largest element in an array.</li>
+        <li>Create a function to check whether a number is prime.</li>
+        <li>Remove duplicate values from an array.</li>
+        <li>Create a simple calculator.</li>
+        <li>Change the background color using a button.</li>
+        <li>Validate a simple form.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>38. JavaScript Mini Projects</h2>
+
+    <h3>Project 1: Calculator</h3>
+    <p>Create a calculator that performs addition, subtraction, multiplication and division.</p>
+
+    <h3>Project 2: Digital Clock</h3>
+    <p>Create a clock that displays the current time.</p>
+
+    <h3>Project 3: To-Do List</h3>
+    <p>Create a list where users can add and remove tasks.</p>
+
+    <h3>Project 4: Quiz Application</h3>
+    <p>Create multiple-choice questions and display the final score.</p>
+
+    <h3>Project 5: Number Guessing Game</h3>
+    <p>Create a game where users guess a randomly selected number.</p>
+
+    <h3>Project 6: Form Validation</h3>
+    <p>Create a registration form with input validation.</p>
+
+    <h3>Project 7: Weather Application</h3>
+    <p>Build an application that displays weather information using a weather API.</p>
+
+    <h3>Project 8: Image Slider</h3>
+    <p>Create a slideshow with next and previous buttons.</p>
+</section>
+
+<section>
+    <h2>39. JavaScript Learning Roadmap</h2>
+
+    <ol>
+        <li>Learn variables and data types.</li>
+        <li>Practice operators and conditions.</li>
+        <li>Learn loops and functions.</li>
+        <li>Understand arrays and objects.</li>
+        <li>Learn DOM manipulation.</li>
+        <li>Practice JavaScript events.</li>
+        <li>Learn JSON and local storage.</li>
+        <li>Understand Promises and async/await.</li>
+        <li>Learn modern JavaScript features.</li>
+        <li>Practice APIs and modules.</li>
+        <li>Build real-world projects.</li>
+        <li>Explore frameworks and libraries after learning the fundamentals.</li>
+    </ol>
+</section>
+
+<footer>
+    <p>JavaScript Complete Tutorial</p>
+    <p>Keep Learning | Keep Practicing | Keep Building</p>
+    <a href="index.html">Back to Home</a>
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>
