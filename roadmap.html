@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmap | Language Learner</title>
+    <link rel="stylesheet" href="2.css">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .roadmap-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .roadmap-container h1 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .roadmap-intro {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+        }
+
+        .roadmap-card {
+            background: #1e293b;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #38bdf8;
+            transition: 0.3s;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .roadmap-card h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .roadmap-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .roadmap-card ul {
+            margin: 15px 0 15px 20px;
+            line-height: 2;
+            color: #e2e8f0;
+        }
+
+        .complete-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            color: #38bdf8;
+        }
+
+        .complete-label input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #38bdf8;
+        }
+
+        .progress-section {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #334155;
+            border-radius: 20px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #38bdf8;
+            transition: width 0.4s;
+        }
+
+        .back-home {
+            display: block;
+            width: fit-content;
+            margin: 35px auto;
+            padding: 12px 25px;
+            background: #38bdf8;
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-home:hover {
+            background: #0ea5e9;
+        }
+
+        @media(max-width: 600px) {
+            .roadmap-container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .roadmap-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>Language Learner</h2>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="languages.html">Languages</a>
+        <a href="notes.html">Notes</a>
+        <a href="roadmap.html">Roadmap</a>
+    </div>
+</nav>
+
+<div class="roadmap-container">
+
+    <h1>🚀 Learning Roadmap</h1>
+
+    <p class="roadmap-intro">
+        Follow these steps to become a skilled programmer.
+        Learn step by step and complete each stage.
+    </p>
+
+    <div class="progress-section">
+        <h3>Your Learning Progress</h3>
+        <p id="progressText">0% Completed</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>1. Beginner Level</h2>
+        <p>Start with programming fundamentals.</p>
+        <ul>
+            <li>Introduction to Programming</li>
+            <li>C Programming Basics</li>
+            <li>Variables and Data Types</li>
+            <li>Operators and Control Statements</li>
+            <li>Loops and Functions</li>
+        </ul>
+
+        <label class="complete-label">
+            <input type="checkbox" class="stage">
+            Mark as Completed
+        </label>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>2. Intermediate Level</h2>
+        <p>Improve your programming and problem-solving skills.</p>
+        <ul>
+            <li>Java Programming</li>
+            <li>Object-Oriented Programming</li>
+            <li>Arrays and Strings</li>
+            <li>Exception Handling</li>
+            <li>Data Structures</li>
+        </ul>
+
+        <label class="complete-label">
+            <input type="checkbox" class="stage">
+            Mark as Completed
+        </label>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>3. Web Development</h2>
+        <p>Learn how to build modern websites.</p>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Responsive Web Design</li>
+            <li>DOM Manipulation</li>
+        </ul>
+
+        <label class="complete-label">
+            <input type="checkbox" class="stage">
+            Mark as Completed
+        </label>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>4. Database & Backend</h2>
+        <p>Learn how websites store and process information.</p>
+        <ul>
+            <li>SQL Fundamentals</li>
+            <li>MySQL Database</li>
+            <li>Node.js</li>
+            <li>Express.js</li>
+            <li>Database Connectivity</li>
+        </ul>
+
+        <label class="complete-label">
+            <input type="checkbox" class="stage">
+            Mark as Completed
+        </label>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>5. Project Development</h2>
+        <p>Apply your knowledge by building real projects.</p>
+        <ul>
+            <li>Library Management System</li>
+            <li>Student Management System</li>
+            <li>Personal Portfolio Website</li>
+            <li>Language Learning Website</li>
+            <li>Full-Stack Web Application</li>
+        </ul>
+
+        <label class="complete-label">
+            <input type="checkbox" class="stage">
+            Mark as Completed
+        </label>
+    </div>
+
+    <a href="1.html" class="back-home">← Back to Home</a>
+
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll(".stage");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+
+    checkboxes.forEach((checkbox, index) => {
+        checkbox.checked =
+            localStorage.getItem("roadmap_" + index) === "true";
+
+        checkbox.addEventListener("change", () => {
+            localStorage.setItem(
+                "roadmap_" + index,
+                checkbox.checked
+            );
+
+            updateProgress();
+        });
+    });
+
+    function updateProgress() {
+        const completed = document.querySelectorAll(
+            ".stage:checked"
+        ).length;
+
+        const total = checkboxes.length;
+        const percentage = Math.round((completed / total) * 100);
+
+        progressText.textContent =
+            percentage + "% Completed";
+
+        progressFill.style.width = percentage + "%";
+    }
+
+    updateProgress();
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
