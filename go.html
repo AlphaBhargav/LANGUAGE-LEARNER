@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Programming Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+    <h1>GO PROGRAMMING TUTORIAL</h1>
+    <p>
+        Welcome to the Go programming tutorial! Learn Go from the basics
+        to advanced concepts with simple explanations and practical examples.
+    </p>
+
+    <div class="tutorial-section">
+        <h2>1. Introduction to Go</h2>
+        <p>
+            Go, also called Golang, is an open-source programming language
+            developed at Google. It is designed to be simple, efficient,
+            reliable, and easy to maintain.
+        </p>
+        <p>Go is commonly used for backend development, cloud computing,
+        networking, and distributed systems.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>2. Features of Go</h2>
+        <ul>
+            <li>Simple and easy-to-read syntax.</li>
+            <li>Fast compilation and execution.</li>
+            <li>Built-in concurrency support.</li>
+            <li>Automatic memory management.</li>
+            <li>Strong static typing.</li>
+            <li>Open-source and cross-platform.</li>
+            <li>Large standard library.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>3. Applications of Go</h2>
+        <ul>
+            <li>Web application development.</li>
+            <li>Cloud-based applications.</li>
+            <li>Network programming.</li>
+            <li>Microservices.</li>
+            <li>Command-line tools.</li>
+            <li>Distributed systems.</li>
+            <li>DevOps and automation tools.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>4. Installing Go</h2>
+        <p>
+            To start programming in Go, download and install Go from
+            its official website.
+        </p>
+        <p>Official website: https://go.dev/dl/</p>
+        <p>After installation, open a terminal and type:</p>
+        <pre><code>go version</code></pre>
+        <p>This command displays the installed Go version.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>5. First Go Program</h2>
+        <p>Every Go program starts with a package declaration.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Hello, World!")
+}</code></pre>
+        <p><b>Explanation:</b></p>
+        <ul>
+            <li><code>package main</code> defines an executable program.</li>
+            <li><code>import "fmt"</code> imports formatting functions.</li>
+            <li><code>func main()</code> is the program's entry point.</li>
+            <li><code>fmt.Println()</code> displays output.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>6. Go Program Structure</h2>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Learning Go")
+}</code></pre>
+        <p>A typical Go program contains a package declaration,
+        imports, functions, and statements.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>7. Variables in Go</h2>
+        <p>Variables store data that can be used by a program.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    var name string = "Student"
+    var age int = 16
+
+    fmt.Println(name)
+    fmt.Println(age)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>8. Short Variable Declaration</h2>
+        <p>Go allows you to declare variables using the <code>:=</code> operator.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    name := "Student"
+    age := 16
+
+    fmt.Println(name, age)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>9. Constants in Go</h2>
+        <p>Constants store values that cannot be changed after declaration.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    const pi = 3.14
+    const country = "India"
+
+    fmt.Println(pi)
+    fmt.Println(country)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>10. Data Types in Go</h2>
+        <p>Go supports different types of data.</p>
+        <ul>
+            <li><code>int</code> - Integer numbers.</li>
+            <li><code>float64</code> - Decimal numbers.</li>
+            <li><code>string</code> - Text values.</li>
+            <li><code>bool</code> - True or false values.</li>
+            <li><code>byte</code> - An alias for uint8.</li>
+            <li><code>rune</code> - A Unicode code point.</li>
+        </ul>
+        <pre><code>var age int = 16
+var price float64 = 99.50
+var name string = "Go"
+var isActive bool = true</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>11. Output in Go</h2>
+        <p>Go uses the fmt package to display information.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    fmt.Print("Hello ")
+    fmt.Println("Go")
+
+    name := "Student"
+    fmt.Printf("Welcome, %s!", name)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>12. User Input in Go</h2>
+        <p>The fmt.Scan function can read input from the user.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    var name string
+
+    fmt.Print("Enter your name: ")
+    fmt.Scan(&name)
+
+    fmt.Println("Hello", name)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>13. Operators in Go</h2>
+        <p>Operators perform operations on values.</p>
+        <ul>
+            <li>Arithmetic: +, -, *, /, %</li>
+            <li>Comparison: ==, !=, &lt;, &gt;, &lt;=, &gt;=</li>
+            <li>Logical: &amp;&amp;, ||, !</li>
+            <li>Assignment: =, +=, -=, *=, /=</li>
+        </ul>
+        <pre><code>a := 10
+b := 5
+
+fmt.Println(a + b)
+fmt.Println(a > b)
+fmt.Println(a == b)</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>14. If Statement</h2>
+        <p>The if statement executes code when a condition is true.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    age := 16
+
+    if age >= 18 {
+        fmt.Println("Adult")
+    } else {
+        fmt.Println("Student")
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>15. Else If Statement</h2>
+        <p>Use else if to check multiple conditions.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    marks := 85
+
+    if marks >= 90 {
+        fmt.Println("Grade A")
+    } else if marks >= 75 {
+        fmt.Println("Grade B")
+    } else {
+        fmt.Println("Keep practicing")
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>16. Switch Statement</h2>
+        <p>The switch statement selects one of several possible cases.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    day := 2
+
+    switch day {
+    case 1:
+        fmt.Println("Monday")
+    case 2:
+        fmt.Println("Tuesday")
+    case 3:
+        fmt.Println("Wednesday")
+    default:
+        fmt.Println("Other day")
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>17. Loops in Go</h2>
+        <p>Go uses the for keyword for looping.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    for i := 1; i <= 5; i++ {
+        fmt.Println(i)
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>18. While-Style Loop</h2>
+        <p>A for loop can also work like a while loop.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    i := 1
+
+    for i <= 5 {
+        fmt.Println(i)
+        i++
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>19. Break and Continue</h2>
+        <p><code>break</code> stops a loop. <code>continue</code> skips the current iteration.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    for i := 1; i <= 5; i++ {
+        if i == 3 {
+            continue
+        }
+
+        if i == 5 {
+            break
+        }
+
+        fmt.Println(i)
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>20. Functions in Go</h2>
+        <p>Functions are reusable blocks of code.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func greet() {
+    fmt.Println("Welcome to Go!")
+}
+
+func main() {
+    greet()
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>21. Function Parameters</h2>
+        <p>Functions can receive values through parameters.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func greet(name string) {
+    fmt.Println("Hello", name)
+}
+
+func main() {
+    greet("Student")
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>22. Return Values</h2>
+        <p>Functions can return results using the return keyword.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func add(a int, b int) int {
+    return a + b
+}
+
+func main() {
+    result := add(10, 20)
+    fmt.Println(result)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>23. Arrays in Go</h2>
+        <p>An array stores a fixed number of elements of the same type.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    numbers := [5]int{10, 20, 30, 40, 50}
+
+    fmt.Println(numbers)
+    fmt.Println(numbers[0])
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>24. Slices in Go</h2>
+        <p>Slices are flexible, dynamically sized views of arrays.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    fruits := []string{"Apple", "Mango", "Banana"}
+
+    fruits = append(fruits, "Orange")
+
+    fmt.Println(fruits)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>25. Maps in Go</h2>
+        <p>Maps store data as key-value pairs.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    student := map[string]int{
+        "Math": 90,
+        "Science": 85,
+    }
+
+    fmt.Println(student["Math"])
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>26. Strings in Go</h2>
+        <p>Strings are used to store text.</p>
+        <pre><code>package main
+
+import (
+    "fmt"
+    "strings"
+)
+
+func main() {
+    message := "Hello Go"
+
+    fmt.Println(len(message))
+    fmt.Println(strings.ToUpper(message))
+    fmt.Println(strings.ToLower(message))
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>27. Pointers in Go</h2>
+        <p>A pointer stores the memory address of a variable.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    number := 10
+    pointer := &number
+
+    fmt.Println(number)
+    fmt.Println(*pointer)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>28. Structures in Go</h2>
+        <p>A struct groups related data together.</p>
+        <pre><code>package main
+
+import "fmt"
+
+type Student struct {
+    Name string
+    Age  int
+}
+
+func main() {
+    s := Student{
+        Name: "Student",
+        Age:  16,
+    }
+
+    fmt.Println(s.Name)
+    fmt.Println(s.Age)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>29. Methods in Go</h2>
+        <p>Methods are functions associated with a particular type.</p>
+        <pre><code>package main
+
+import "fmt"
+
+type Student struct {
+    Name string
+}
+
+func (s Student) greet() {
+    fmt.Println("Hello", s.Name)
+}
+
+func main() {
+    student := Student{Name: "Student"}
+    student.greet()
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>30. Interfaces in Go</h2>
+        <p>An interface defines a set of method requirements.</p>
+        <pre><code>package main
+
+import "fmt"
+
+type Speaker interface {
+    Speak()
+}
+
+type Person struct{}
+
+func (p Person) Speak() {
+    fmt.Println("Hello!")
+}
+
+func main() {
+    var s Speaker = Person{}
+    s.Speak()
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>31. Goroutines</h2>
+        <p>
+            Goroutines are lightweight functions that can run concurrently.
+            The Go runtime manages their execution.
+        </p>
+        <pre><code>package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func sayHello() {
+    fmt.Println("Hello from a goroutine")
+}
+
+func main() {
+    go sayHello()
+
+    time.Sleep(time.Second)
+}</code></pre>
+        <p>In larger programs, use synchronization tools rather than relying
+        on sleep to coordinate goroutines.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>32. Channels in Go</h2>
+        <p>Channels allow goroutines to communicate and share values.</p>
+        <pre><code>package main
+
+import "fmt"
+
+func main() {
+    messages := make(chan string)
+
+    go func() {
+        messages <- "Hello from Go"
+    }()
+
+    message := <-messages
+    fmt.Println(message)
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>33. Error Handling</h2>
+        <p>Go commonly handles errors by returning an error value.</p>
+        <pre><code>package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+func checkAge(age int) error {
+    if age < 0 {
+        return errors.New("age cannot be negative")
+    }
+
+    return nil
+}
+
+func main() {
+    err := checkAge(16)
+
+    if err != nil {
+        fmt.Println(err)
+    } else {
+        fmt.Println("Age is valid")
+    }
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>34. Packages in Go</h2>
+        <p>Packages organize related Go code into reusable groups.</p>
+        <ul>
+            <li><code>fmt</code> - Formatting and input/output.</li>
+            <li><code>math</code> - Mathematical functions.</li>
+            <li><code>strings</code> - String operations.</li>
+            <li><code>time</code> - Date and time operations.</li>
+            <li><code>os</code> - Operating system functionality.</li>
+        </ul>
+        <pre><code>package main
+
+import (
+    "fmt"
+    "math"
+)
+
+func main() {
+    fmt.Println(math.Sqrt(25))
+}</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>35. Go Modules</h2>
+        <p>Go modules manage project dependencies and versions.</p>
+        <p>To create a new module, open a terminal inside your project folder:</p>
+        <pre><code>go mod init myproject</code></pre>
+        <p>To download or update dependencies:</p>
+        <pre><code>go mod tidy</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>36. Running a Go Program</h2>
+        <p>Save your code in a file named <code>main.go</code>.</p>
+        <p>Run the program using:</p>
+        <pre><code>go run main.go</code></pre>
+        <p>To build an executable program:</p>
+        <pre><code>go build main.go</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>37. Advantages of Go</h2>
+        <ul>
+            <li>Easy to learn and understand.</li>
+            <li>Fast compilation.</li>
+            <li>Excellent concurrency support.</li>
+            <li>Useful for cloud and backend systems.</li>
+            <li>Strong standard library.</li>
+            <li>Good support for large software projects.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>38. Disadvantages of Go</h2>
+        <ul>
+            <li>Some developers find its error-handling style repetitive.</li>
+            <li>It has fewer traditional object-oriented features than some languages.</li>
+            <li>Some specialized areas have smaller libraries than older ecosystems.</li>
+            <li>Its simplicity may require additional code for certain tasks.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>39. Practice Exercises</h2>
+        <ol>
+            <li>Write a program to print your name.</li>
+            <li>Create variables for your name and age.</li>
+            <li>Write a program to add two numbers.</li>
+            <li>Check whether a number is positive or negative.</li>
+            <li>Print numbers from 1 to 10 using a loop.</li>
+            <li>Create a function that multiplies two numbers.</li>
+            <li>Create a slice containing five fruits.</li>
+            <li>Create a struct to store student details.</li>
+        </ol>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>40. Conclusion</h2>
+        <p>
+            Go is a powerful and practical programming language used in
+            modern software development. By learning variables, conditions,
+            loops, functions, slices, maps, structs, interfaces, and
+            concurrency, you can build a strong foundation in Go.
+        </p>
+        <p>Keep practicing and start building your own Go projects!</p>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+        <a href="index.html" class="back-home">HOME</a>
+    </div>
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
+
