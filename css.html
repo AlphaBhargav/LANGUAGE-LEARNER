@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Complete Tutorial</title>
+    <link rel="stylesheet" href="2.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            line-height: 1.7;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: #1e293b;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #38bdf8;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #facc15;
+        }
+
+        section {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        pre {
+            background: #020617;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #a7f3d0;
+        }
+
+        code {
+            color: #facc15;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 18px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CSS COMPLETE TUTORIAL</h1>
+    <p>Learn CSS from Beginner to Advanced Level</p>
+    <p>Examples | Explanations | Practice | Projects</p>
+</header>
+
+<a class="back" href="index.html">← Back to Home</a>
+
+<section>
+    <h2>1. What is CSS?</h2>
+
+    <p>
+        CSS stands for Cascading Style Sheets.
+        It is used to style and design HTML web pages.
+    </p>
+
+    <p>
+        CSS controls colors, fonts, backgrounds, spacing,
+        borders, layouts, animations and responsive designs.
+    </p>
+
+    <h3>Important points:</h3>
+    <ul>
+        <li>CSS stands for Cascading Style Sheets.</li>
+        <li>CSS is used to style HTML elements.</li>
+        <li>CSS controls the appearance of websites.</li>
+        <li>CSS works together with HTML and JavaScript.</li>
+        <li>CSS files usually end with .css.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>2. Three Ways to Add CSS</h2>
+
+    <h3>1. Inline CSS</h3>
+    <p>CSS is written directly inside an HTML element.</p>
+
+    <pre>
+&lt;p style="color: red;"&gt;
+    Hello World
+&lt;/p&gt;
+    </pre>
+
+    <h3>2. Internal CSS</h3>
+    <p>CSS is written inside a style element in the HTML head.</p>
+
+    <pre>
+&lt;head&gt;
+    &lt;style&gt;
+        p {
+            color: blue;
+            font-size: 20px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+    </pre>
+
+    <h3>3. External CSS</h3>
+    <p>CSS is written in a separate .css file.</p>
+
+    <pre>
+&lt;link rel="stylesheet" href="style.css"&gt;
+    </pre>
+
+    <p>
+        External CSS is commonly used for larger websites
+        because one stylesheet can style multiple pages.
+    </p>
+</section>
+
+<section>
+    <h2>3. CSS Syntax</h2>
+
+    <pre>
+selector {
+    property: value;
+}
+    </pre>
+
+    <h3>Example:</h3>
+
+    <pre>
+h1 {
+    color: blue;
+    font-size: 30px;
+}
+    </pre>
+
+    <ul>
+        <li><b>Selector:</b> Selects the HTML element.</li>
+        <li><b>Property:</b> Specifies what to change.</li>
+        <li><b>Value:</b> Specifies the setting for the property.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>4. CSS Selectors</h2>
+
+    <p>Selectors identify which HTML elements should be styled.</p>
+
+    <h3>Element Selector</h3>
+    <pre>
+p {
+    color: white;
+}
+    </pre>
+
+    <h3>Class Selector</h3>
+    <pre>
+.box {
+    background-color: blue;
+}
+    </pre>
+
+    <h3>ID Selector</h3>
+    <pre>
+#heading {
+    color: yellow;
+}
+    </pre>
+
+    <h3>Universal Selector</h3>
+    <pre>
+* {
+    margin: 0;
+    padding: 0;
+}
+    </pre>
+
+    <h3>Grouping Selector</h3>
+    <pre>
+h1, h2, p {
+    font-family: Arial;
+}
+    </pre>
+
+    <h3>Descendant Selector</h3>
+    <pre>
+div p {
+    color: red;
+}
+    </pre>
+
+    <h3>Child Selector</h3>
+    <pre>
+div > p {
+    color: green;
+}
+    </pre>
+
+    <h3>Attribute Selector</h3>
+    <pre>
+input[type="text"] {
+    border: 2px solid blue;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>5. CSS Colors</h2>
+
+    <p>CSS supports several ways to specify colors.</p>
+
+    <pre>
+h1 {
+    color: red;
+}
+
+p {
+    color: #00ff00;
+}
+
+div {
+    background-color: rgb(0, 0, 255);
+}
+
+section {
+    background-color: rgba(255, 0, 0, 0.5);
+}
+
+body {
+    background-color: hsl(220, 50%, 20%);
+}
+    </pre>
+
+    <h3>Common color formats:</h3>
+    <ul>
+        <li>Color names: red, blue, green.</li>
+        <li>HEX: #ff0000.</li>
+        <li>RGB: rgb(255, 0, 0).</li>
+        <li>RGBA: rgba(255, 0, 0, 0.5).</li>
+        <li>HSL: hsl(0, 100%, 50%).</li>
+    </ul>
+</section>
+
+<section>
+    <h2>6. CSS Background Properties</h2>
+
+    <pre>
+body {
+    background-color: lightblue;
+}
+
+div {
+    background-image: url("image.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+    </pre>
+
+    <h3>Important properties:</h3>
+    <ul>
+        <li>background-color</li>
+        <li>background-image</li>
+        <li>background-repeat</li>
+        <li>background-position</li>
+        <li>background-size</li>
+        <li>background-attachment</li>
+    </ul>
+</section>
+
+<section>
+    <h2>7. CSS Text Properties</h2>
+
+    <pre>
+p {
+    color: white;
+    text-align: center;
+    text-decoration: underline;
+    text-transform: uppercase;
+    text-indent: 30px;
+    letter-spacing: 2px;
+    word-spacing: 5px;
+    line-height: 1.5;
+}
+    </pre>
+
+    <h3>Common text properties:</h3>
+    <ul>
+        <li>color</li>
+        <li>text-align</li>
+        <li>text-decoration</li>
+        <li>text-transform</li>
+        <li>text-indent</li>
+        <li>letter-spacing</li>
+        <li>word-spacing</li>
+        <li>line-height</li>
+    </ul>
+</section>
+
+<section>
+    <h2>8. CSS Font Properties</h2>
+
+    <pre>
+h1 {
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+p {
+    font-size: 18px;
+    font-weight: 400;
+}
+    </pre>
+
+    <h3>Common font properties:</h3>
+    <ul>
+        <li>font-family</li>
+        <li>font-size</li>
+        <li>font-weight</li>
+        <li>font-style</li>
+        <li>font-variant</li>
+    </ul>
+</section>
+
+<section>
+    <h2>9. CSS Borders</h2>
+
+    <pre>
+div {
+    border: 2px solid red;
+    border-width: 2px;
+    border-style: dashed;
+    border-color: blue;
+    border-radius: 10px;
+}
+    </pre>
+
+    <h3>Border styles:</h3>
+    <ul>
+        <li>solid</li>
+        <li>dotted</li>
+        <li>dashed</li>
+        <li>double</li>
+        <li>groove</li>
+        <li>ridge</li>
+        <li>none</li>
+    </ul>
+</section>
+
+<section>
+    <h2>10. CSS Margin and Padding</h2>
+
+    <p>
+        Margin creates space outside an element.
+        Padding creates space inside an element,
+        between its content and border.
+    </p>
+
+    <pre>
+.box {
+    margin: 20px;
+    padding: 15px;
+}
+    </pre>
+
+    <h3>Individual sides:</h3>
+
+    <pre>
+.box {
+    margin-top: 10px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    margin-left: 20px;
+
+    padding-top: 10px;
+    padding-right: 15px;
+    padding-bottom: 10px;
+    padding-left: 15px;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>11. CSS Box Model</h2>
+
+    <p>
+        Every HTML element can be understood as a box.
+        The CSS box model contains four main parts.
+    </p>
+
+    <ul>
+        <li>Content</li>
+        <li>Padding</li>
+        <li>Border</li>
+        <li>Margin</li>
+    </ul>
+
+    <pre>
+.box {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid black;
+    margin: 10px;
+    box-sizing: border-box;
+}
+    </pre>
+
+    <p>
+        With border-box, the declared width includes
+        the content, padding and border.
+    </p>
+</section>
+
+<section>
+    <h2>12. CSS Width and Height</h2>
+
+    <pre>
+.box {
+    width: 300px;
+    height: 200px;
+
+    min-width: 100px;
+    max-width: 500px;
+
+    min-height: 100px;
+    max-height: 400px;
+}
+    </pre>
+
+    <p>
+        Width and height control an element's dimensions.
+        Minimum and maximum properties set size limits.
+    </p>
+</section>
+
+<section>
+    <h2>13. CSS Display Property</h2>
+
+    <p>The display property controls how an element is laid out.</p>
+
+    <pre>
+.block {
+    display: block;
+}
+
+.inline {
+    display: inline;
+}
+
+.inline-block {
+    display: inline-block;
+}
+
+.hidden {
+    display: none;
+}
+
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+    </pre>
+
+    <h3>Common display values:</h3>
+    <ul>
+        <li>block</li>
+        <li>inline</li>
+        <li>inline-block</li>
+        <li>none</li>
+        <li>flex</li>
+        <li>grid</li>
+    </ul>
+</section>
+
+<section>
+    <h2>14. CSS Position Property</h2>
+
+    <pre>
+.static {
+    position: static;
+}
+
+.relative {
+    position: relative;
+    top: 10px;
+}
+
+.absolute {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+}
+
+.fixed {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
+}
+    </pre>
+
+    <h3>Position values:</h3>
+    <ul>
+        <li>static</li>
+        <li>relative</li>
+        <li>absolute</li>
+        <li>fixed</li>
+        <li>sticky</li>
+    </ul>
+</section>
+
+<section>
+    <h2>15. CSS Flexbox</h2>
+
+    <p>
+        Flexbox is a layout system used to arrange elements
+        in a row or column.
+    </p>
+
+    <pre>
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.item {
+    padding: 20px;
+    background: blue;
+}
+    </pre>
+
+    <h3>Important Flexbox properties:</h3>
+    <ul>
+        <li>display: flex</li>
+        <li>flex-direction</li>
+        <li>justify-content</li>
+        <li>align-items</li>
+        <li>flex-wrap</li>
+        <li>gap</li>
+        <li>flex-grow</li>
+        <li>flex-shrink</li>
+        <li>flex-basis</li>
+    </ul>
+</section>
+
+<section>
+    <h2>16. CSS Grid</h2>
+
+    <p>
+        CSS Grid is a two-dimensional layout system
+        that works with rows and columns.
+    </p>
+
+    <pre>
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.item {
+    background: blue;
+    padding: 20px;
+}
+    </pre>
+
+    <h3>More Grid properties:</h3>
+
+    <pre>
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    row-gap: 10px;
+    justify-items: center;
+    align-items: center;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>17. CSS Overflow</h2>
+
+    <pre>
+.box {
+    width: 200px;
+    height: 100px;
+    overflow: hidden;
+}
+
+.scroll {
+    overflow: scroll;
+}
+
+.auto {
+    overflow: auto;
+}
+
+.visible {
+    overflow: visible;
+}
+    </pre>
+
+    <p>
+        Overflow controls what happens when content
+        is larger than its container.
+    </p>
+</section>
+
+<section>
+    <h2>18. CSS Z-Index</h2>
+
+    <p>
+        The z-index property controls the stacking order
+        of positioned elements and certain other layout items.
+    </p>
+
+    <pre>
+.box1 {
+    position: absolute;
+    z-index: 1;
+}
+
+.box2 {
+    position: absolute;
+    z-index: 2;
+}
+    </pre>
+
+    <p>
+        A higher z-index can place an element above another
+        when they participate in the same stacking context.
+    </p>
+</section>
+
+<section>
+    <h2>19. CSS Pseudo-Classes</h2>
+
+    <p>
+        Pseudo-classes style elements in a particular state.
+    </p>
+
+    <pre>
+button:hover {
+    background-color: blue;
+}
+
+input:focus {
+    border: 2px solid green;
+}
+
+li:first-child {
+    color: red;
+}
+
+li:last-child {
+    color: yellow;
+}
+
+a:visited {
+    color: purple;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>20. CSS Pseudo-Elements</h2>
+
+    <p>
+        Pseudo-elements style a specific part of an element
+        or insert generated content.
+    </p>
+
+    <pre>
+p::first-letter {
+    font-size: 30px;
+}
+
+p::first-line {
+    color: blue;
+}
+
+h1::before {
+    content: "★ ";
+}
+
+h1::after {
+    content: " ★";
+}
+
+::selection {
+    background: yellow;
+    color: black;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>21. CSS Transitions</h2>
+
+    <p>
+        Transitions make changes in CSS properties happen gradually.
+    </p>
+
+    <pre>
+button {
+    background: blue;
+    color: white;
+    padding: 12px 20px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: red;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>22. CSS Transforms</h2>
+
+    <pre>
+.box {
+    transform: translateX(20px);
+}
+
+.rotate {
+    transform: rotate(45deg);
+}
+
+.scale {
+    transform: scale(1.2);
+}
+
+.skew {
+    transform: skew(10deg);
+}
+    </pre>
+
+    <p>
+        Transform can move, rotate, resize and skew elements.
+    </p>
+</section>
+
+<section>
+    <h2>23. CSS Animations</h2>
+
+    <pre>
+.box {
+    animation: move 2s infinite alternate;
+}
+
+@keyframes move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100px);
+    }
+}
+    </pre>
+
+    <h3>Animation properties:</h3>
+    <ul>
+        <li>animation-name</li>
+        <li>animation-duration</li>
+        <li>animation-delay</li>
+        <li>animation-iteration-count</li>
+        <li>animation-direction</li>
+        <li>animation-timing-function</li>
+        <li>animation-fill-mode</li>
+    </ul>
+</section>
+
+<section>
+    <h2>24. CSS Gradients</h2>
+
+    <h3>Linear Gradient</h3>
+    <pre>
+.box {
+    background: linear-gradient(
+        to right,
+        red,
+        blue
+    );
+}
+    </pre>
+
+    <h3>Radial Gradient</h3>
+    <pre>
+.box {
+    background: radial-gradient(
+        circle,
+        yellow,
+        orange
+    );
+}
+    </pre>
+
+    <h3>Conic Gradient</h3>
+    <pre>
+.box {
+    background: conic-gradient(
+        red,
+        yellow,
+        green,
+        blue,
+        red
+    );
+}
+    </pre>
+</section>
+
+<section>
+    <h2>25. CSS Shadows</h2>
+
+    <h3>Box Shadow</h3>
+    <pre>
+.card {
+    box-shadow: 5px 5px 15px gray;
+}
+    </pre>
+
+    <h3>Text Shadow</h3>
+    <pre>
+h1 {
+    text-shadow: 2px 2px 5px gray;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>26. CSS Responsive Design</h2>
+
+    <p>
+        Responsive design makes websites work on different
+        screen sizes, including phones, tablets and computers.
+    </p>
+
+    <h3>Media Query Example</h3>
+
+    <pre>
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+    </pre>
+
+    <h3>Viewport Meta Tag</h3>
+
+    <pre>
+&lt;meta name="viewport"
+      content="width=device-width, initial-scale=1.0"&gt;
+    </pre>
+</section>
+
+<section>
+    <h2>27. CSS Units</h2>
+
+    <h3>Absolute Units</h3>
+    <ul>
+        <li>px - pixels</li>
+        <li>cm - centimeters</li>
+        <li>mm - millimeters</li>
+        <li>in - inches</li>
+        <li>pt - points</li>
+    </ul>
+
+    <h3>Relative Units</h3>
+    <ul>
+        <li>% - percentage</li>
+        <li>em - relative to the element's font size context</li>
+        <li>rem - relative to the root font size</li>
+        <li>vw - viewport width</li>
+        <li>vh - viewport height</li>
+        <li>vmin - smaller viewport dimension</li>
+        <li>vmax - larger viewport dimension</li>
+    </ul>
+
+    <pre>
+.box {
+    width: 80%;
+    font-size: 1.2rem;
+    height: 50vh;
+}
+    </pre>
+</section>
+
+<section>
+    <h2>28. CSS Variables</h2>
+
+    <p>
+        CSS custom properties allow you to reuse values
+        throughout a stylesheet.
+    </p>
+
+    <pre>
+:root {
+    --main-color: #38bdf8;
+    --background: #0f172a;
+    --spacing: 20px;
+}
+
+h1 {
+    color: var(--main-color);
+}
+
+body {
+    background: var(--background);
+}
+
+section {
+    padding: var(--spacing);
+}
+    </pre>
+</section>
+
+<section>
+    <h2>29. CSS Specificity</h2>
+
+    <p>
+        Specificity determines which CSS selector wins
+        when multiple rules target the same element.
+    </p>
+
+    <p>In general, selector priority is:</p>
+
+    <ol>
+        <li>Inline styles</li>
+        <li>ID selectors</li>
+        <li>Class, attribute and pseudo-class selectors</li>
+        <li>Element and pseudo-element selectors</li>
+    </ol>
+
+    <pre>
+p {
+    color: white;
+}
+
+.text {
+    color: blue;
+}
+
+#intro {
+    color: red;
+}
+    </pre>
+
+    <p>
+        The ID selector has greater specificity than the
+        class and element selectors in this example.
+    </p>
+</section>
+
+<section>
+    <h2>30. CSS Inheritance and the Cascade</h2>
+
+    <p>
+        Some properties, such as color and font-family,
+        can be inherited from parent elements.
+    </p>
+
+    <pre>
+body {
+    color: white;
+    font-family: Arial;
+}
+
+p {
+    color: inherit;
+}
+    </pre>
+
+    <p>
+        The cascade decides which applicable declarations
+        are used, considering origin, importance, layers,
+        specificity and source order.
+    </p>
+</section>
+
+<section>
+    <h2>31. CSS Functions</h2>
+
+    <pre>
+.box {
+    width: calc(100% - 40px);
+    background: rgb(20, 100, 200);
+    padding: clamp(10px, 3vw, 30px);
+}
+
+.container {
+    width: min(100%, 1000px);
+    margin: auto;
+}
+    </pre>
+
+    <h3>Useful functions:</h3>
+    <ul>
+        <li>calc()</li>
+        <li>rgb()</li>
+        <li>rgba()</li>
+        <li>var()</li>
+        <li>min()</li>
+        <li>max()</li>
+        <li>clamp()</li>
+    </ul>
+</section>
+
+<section>
+    <h2>32. CSS Filters</h2>
+
+    <pre>
+img {
+    filter: grayscale(100%);
+}
+
+.blur {
+    filter: blur(3px);
+}
+
+.bright {
+    filter: brightness(150%);
+}
+
+.contrast {
+    filter: contrast(150%);
+}
+    </pre>
+</section>
+
+<section>
+    <h2>33. CSS Object Fit</h2>
+
+    <p>
+        Object-fit controls how an image or video fits
+        inside its container.
+    </p>
+
+    <pre>
+img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+}
+    </pre>
+
+    <p>Common values include fill, contain, cover, none and scale-down.</p>
+</section>
+
+<section>
+    <h2>34. CSS Best Practices</h2>
+
+    <ul>
+        <li>Use external stylesheets for reusable styles.</li>
+        <li>Use meaningful class names.</li>
+        <li>Avoid unnecessary repeated CSS.</li>
+        <li>Use responsive layouts.</li>
+        <li>Use Flexbox and Grid when appropriate.</li>
+        <li>Keep selectors simple.</li>
+        <li>Use CSS variables for repeated values.</li>
+        <li>Test websites on different screen sizes.</li>
+        <li>Use readable indentation and formatting.</li>
+        <li>Check text contrast and keyboard accessibility.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>35. CSS Interview Questions</h2>
+
+    <h3>Q1. What is CSS?</h3>
+    <p>CSS stands for Cascading Style Sheets. It styles HTML pages.</p>
+
+    <h3>Q2. What are the three ways to add CSS?</h3>
+    <p>Inline CSS, internal CSS and external CSS.</p>
+
+    <h3>Q3. What is the CSS box model?</h3>
+    <p>It consists of content, padding, border and margin.</p>
+
+    <h3>Q4. What is the difference between margin and padding?</h3>
+    <p>Margin is outside the border; padding is between the content and border.</p>
+
+    <h3>Q5. What is Flexbox?</h3>
+    <p>Flexbox is a layout system for arranging elements along a row or column.</p>
+
+    <h3>Q6. What is CSS Grid?</h3>
+    <p>Grid is a layout system for arranging content in rows and columns.</p>
+
+    <h3>Q7. What is a media query?</h3>
+    <p>A media query applies CSS rules based on device or viewport conditions.</p>
+
+    <h3>Q8. What is z-index?</h3>
+    <p>It controls stacking order within stacking contexts.</p>
+
+    <h3>Q9. What is specificity?</h3>
+    <p>Specificity helps determine which CSS rule takes priority.</p>
+
+    <h3>Q10. What is a pseudo-class?</h3>
+    <p>It selects an element based on a particular state or condition.</p>
+</section>
+
+<section>
+    <h2>36. CSS Practice Questions</h2>
+
+    <ol>
+        <li>Change the background color of a web page.</li>
+        <li>Make a heading red and center it.</li>
+        <li>Create a card using margin, padding and border.</li>
+        <li>Design a navigation bar using Flexbox.</li>
+        <li>Create a three-column layout using Grid.</li>
+        <li>Make a button change color when hovered.</li>
+        <li>Create a responsive layout using media queries.</li>
+        <li>Add a shadow to a card.</li>
+        <li>Create a gradient background.</li>
+        <li>Make a simple CSS animation.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>37. CSS Mini Projects</h2>
+
+    <h3>Project 1: Personal Profile Card</h3>
+    <p>Create a profile card with an image, name, description and button.</p>
+
+    <h3>Project 2: Navigation Bar</h3>
+    <p>Create a responsive navigation bar with multiple links.</p>
+
+    <h3>Project 3: Login Page Design</h3>
+    <p>Design a login form with input fields and a submit button.</p>
+
+    <h3>Project 4: Product Cards</h3>
+    <p>Create product cards using Grid or Flexbox.</p>
+
+    <h3>Project 5: Responsive Portfolio</h3>
+    <p>Build a portfolio page that works on mobile and desktop screens.</p>
+
+    <h3>Project 6: Animated Button</h3>
+    <p>Create a button with hover effects and CSS transitions.</p>
+</section>
+
+<section>
+    <h2>38. CSS Learning Roadmap</h2>
+
+    <ol>
+        <li>Learn CSS syntax and selectors.</li>
+        <li>Practice colors, fonts and backgrounds.</li>
+        <li>Learn borders, margin and padding.</li>
+        <li>Understand the box model.</li>
+        <li>Learn display and position properties.</li>
+        <li>Master Flexbox and Grid.</li>
+        <li>Learn pseudo-classes and pseudo-elements.</li>
+        <li>Practice transitions and animations.</li>
+        <li>Learn responsive design and media queries.</li>
+        <li>Build complete website projects.</li>
+    </ol>
+</section>
+
+<footer>
+    <p>CSS Complete Tutorial</p>
+    <p>Keep Learning | Keep Practicing | Keep Building</p>
+    <a href="index.html">Back to Home</a>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
