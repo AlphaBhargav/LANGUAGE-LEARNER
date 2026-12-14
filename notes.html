@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes | Language Learner</title>
+    <link rel="stylesheet" href="2.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #111c32;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            color: #38bdf8;
+        }
+
+        .navbar div {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            color: #38bdf8;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .page-header h1 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #94a3b8;
+        }
+
+        .notes-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+        }
+
+        .note-form {
+            background: #1e293b;
+            padding: 25px;
+            border: 1px solid #334155;
+            border-radius: 14px;
+        }
+
+        .note-form h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        .cancel-btn {
+            background: #64748b;
+            color: white;
+            margin-left: 8px;
+        }
+
+        .notes-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 35px 0 20px;
+        }
+
+        .notes-heading h2 {
+            color: #38bdf8;
+        }
+
+        .search-box {
+            max-width: 300px;
+            margin-bottom: 0;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .note-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .note-card h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .note-language {
+            display: inline-block;
+            background: #0c4a6e;
+            color: #bae6fd;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .note-card p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            margin-bottom: 18px;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        .empty-message {
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            background: #111c32;
+            text-align: center;
+            padding: 22px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .navbar div {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .notes-heading {
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>Language Learner</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="languages.html">Languages</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="roadmap.html">Roadmap</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <h1>📒 My Personal Notes</h1>
+    <p>Save your programming concepts, examples and important points.</p>
+</header>
+
+<main class="notes-container">
+
+    <section class="note-form">
+        <h2 id="formHeading">✍️ Create a New Note</h2>
+
+        <input type="text" id="noteTitle" placeholder="Enter note title">
+
+        <select id="noteLanguage">
+            <option value="">Select Programming Language</option>
+            <option>Python</option>
+            <option>Java</option>
+            <option>C</option>
+            <option>C++</option>
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>JavaScript</option>
+            <option>SQL</option>
+            <option>MySQL</option>
+            <option>Other</option>
+        </select>
+
+        <textarea id="noteContent" placeholder="Write your notes here..."></textarea>
+
+        <button id="saveButton" onclick="saveNote()">Save Note</button>
+        <button class="cancel-btn" id="cancelButton" onclick="cancelEdit()" style="display:none;">Cancel</button>
+    </section>
+
+    <section>
+        <div class="notes-heading">
+            <h2>📚 Your Saved Notes</h2>
+            <input
+                type="text"
+                class="search-box"
+                id="searchNotes"
+                placeholder="🔍 Search notes..."
+                oninput="displayNotes()"
+            >
+        </div>
+
+        <div class="notes-grid" id="notesList"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Language Learner | Learn. Practice. Grow.</p>
+</footer>
+
+<script>
+    let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+    let editingId = null;
+
+    function saveNote() {
+        const title = document.getElementById("noteTitle").value.trim();
+        const language = document.getElementById("noteLanguage").value;
+        const content = document.getElementById("noteContent").value.trim();
+
+        if (!title || !language || !content) {
+            alert("Please fill in all fields!");
+            return;
+        }
+
+        if (editingId !== null) {
+            const index = notes.findIndex(note => note.id === editingId);
+
+            if (index !== -1) {
+                notes[index].title = title;
+                notes[index].language = language;
+                notes[index].content = content;
+            }
+
+            editingId = null;
+        } else {
+            notes.push({
+                id: Date.now(),
+                title: title,
+                language: language,
+                content: content
+            });
+        }
+
+        localStorage.setItem("myNotes", JSON.stringify(notes));
+
+        clearForm();
+        displayNotes();
+    }
+
+    function displayNotes() {
+        const notesList = document.getElementById("notesList");
+        const search = document.getElementById("searchNotes").value.toLowerCase();
+
+        const filteredNotes = notes.filter(note =>
+            note.title.toLowerCase().includes(search) ||
+            note.language.toLowerCase().includes(search) ||
+            note.content.toLowerCase().includes(search)
+        );
+
+        notesList.innerHTML = "";
+
+        if (filteredNotes.length === 0) {
+            notesList.innerHTML = '<p class="empty-message">No notes found. Create your first note!</p>';
+            return;
+        }
+
+        filteredNotes.forEach(note => {
+            const card = document.createElement("div");
+            card.className = "note-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = note.title;
+
+            const language = document.createElement("span");
+            language.className = "note-language";
+            language.textContent = note.language;
+
+            const content = document.createElement("p");
+            content.textContent = note.content;
+
+            const actions = document.createElement("div");
+            actions.className = "note-actions";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "✏️ Edit";
+            editButton.onclick = () => editNote(note.id);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "🗑 Delete";
+            deleteButton.className = "delete-btn";
+            deleteButton.onclick = () => deleteNote(note.id);
+
+            actions.append(editButton, deleteButton);
+            card.append(heading, language, content, actions);
+            notesList.appendChild(card);
+        });
+    }
+
+    function editNote(id) {
+        const note = notes.find(item => item.id === id);
+
+        if (!note) return;
+
+        document.getElementById("noteTitle").value = note.title;
+        document.getElementById("noteLanguage").value = note.language;
+        document.getElementById("noteContent").value = note.content;
+
+        editingId = id;
+
+        document.getElementById("formHeading").textContent = "✏️ Edit Your Note";
+        document.getElementById("saveButton").textContent = "Update Note";
+        document.getElementById("cancelButton").style.display = "inline-block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteNote(id) {
+        if (!confirm("Are you sure you want to delete this note?")) return;
+
+        notes = notes.filter(note => note.id !== id);
+
+        localStorage.setItem("myNotes", JSON.stringify(notes));
+
+        if (editingId === id) {
+            cancelEdit();
+        }
+
+        displayNotes();
+    }
+
+    function clearForm() {
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteLanguage").value = "";
+        document.getElementById("noteContent").value = "";
+        document.getElementById("formHeading").textContent = "✍️ Create a New Note";
+        document.getElementById("saveButton").textContent = "Save Note";
+        document.getElementById("cancelButton").style.display = "none";
+    }
+
+    function cancelEdit() {
+        editingId = null;
+        clearForm();
+    }
+
+    displayNotes();
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
