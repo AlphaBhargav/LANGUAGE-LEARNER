@@ -1,0 +1,985 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP Complete Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+    <h1>PHP COMPLETE TUTORIAL</h1>
+    <p>
+        Learn PHP from beginner to advanced level with simple explanations,
+        examples and practical exercises.
+    </p>
+
+    <section class="tutorial-section">
+        <h2>1. Introduction to PHP</h2>
+        <p>
+            PHP stands for Hypertext Preprocessor. It is a server-side
+            scripting language mainly used to create dynamic websites
+            and web applications.
+        </p>
+        <p><b>Features of PHP:</b></p>
+        <ul>
+            <li>Open-source and free to use.</li>
+            <li>Easy to learn for beginners.</li>
+            <li>Works on the server side.</li>
+            <li>Can connect with databases.</li>
+            <li>Supports object-oriented programming.</li>
+            <li>Works with HTML, CSS and JavaScript.</li>
+        </ul>
+        <p><b>Uses of PHP:</b></p>
+        <ul>
+            <li>Creating dynamic websites.</li>
+            <li>Developing web applications.</li>
+            <li>Handling website forms.</li>
+            <li>Managing database information.</li>
+            <li>Creating login and registration systems.</li>
+        </ul>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>2. PHP Syntax</h2>
+        <p>
+            PHP code is written inside PHP opening and closing tags.
+            PHP statements usually end with a semicolon.
+        </p>
+        <pre><code>&lt;?php
+echo "Hello World!";
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>3. PHP Comments</h2>
+        <p>Comments are notes in code that PHP does not execute.</p>
+        <pre><code>&lt;?php
+// Single-line comment
+
+# Another single-line comment
+
+/*
+   Multi-line comment
+   in PHP
+*/
+
+echo "Learning PHP";
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>4. PHP Variables</h2>
+        <p>
+            Variables store information. In PHP, variable names begin
+            with the dollar sign ($).
+        </p>
+        <pre><code>&lt;?php
+$name = "Student";
+$age = 16;
+$marks = 90;
+
+echo $name;
+echo $age;
+echo $marks;
+?&gt;</code></pre>
+        <p><b>Variable naming rules:</b></p>
+        <ul>
+            <li>A variable starts with $.</li>
+            <li>The name must begin with a letter or underscore.</li>
+            <li>Variable names are case-sensitive.</li>
+            <li>Spaces are not allowed in variable names.</li>
+        </ul>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>5. PHP Data Types</h2>
+        <p>PHP supports several data types:</p>
+        <ul>
+            <li><b>String:</b> Text data.</li>
+            <li><b>Integer:</b> Whole numbers.</li>
+            <li><b>Float:</b> Decimal numbers.</li>
+            <li><b>Boolean:</b> True or false.</li>
+            <li><b>Array:</b> A collection of values.</li>
+            <li><b>Object:</b> An instance of a class.</li>
+            <li><b>NULL:</b> A variable with no value.</li>
+            <li><b>Resource:</b> A reference to an external resource.</li>
+        </ul>
+        <pre><code>&lt;?php
+$name = "Rahul";
+$age = 16;
+$price = 99.50;
+$isStudent = true;
+$subjects = ["PHP", "HTML", "CSS"];
+$nothing = null;
+
+var_dump($name);
+var_dump($age);
+var_dump($price);
+var_dump($isStudent);
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>6. PHP Constants</h2>
+        <p>
+            Constants are values that cannot be changed after they
+            have been defined.
+        </p>
+        <pre><code>&lt;?php
+define("SITE_NAME", "Language Learner");
+
+echo SITE_NAME;
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>7. PHP Operators</h2>
+        <p>Operators perform operations on values and variables.</p>
+        <ul>
+            <li><b>Arithmetic:</b> +, -, *, /, %, **</li>
+            <li><b>Assignment:</b> =, +=, -=, *=, /=</li>
+            <li><b>Comparison:</b> ==, ===, !=, !==, &gt;, &lt;, &gt;=, &lt;=</li>
+            <li><b>Logical:</b> &amp;&amp;, ||, !</li>
+            <li><b>Increment/Decrement:</b> ++, --</li>
+            <li><b>String:</b> . and .=</li>
+        </ul>
+        <pre><code>&lt;?php
+$a = 10;
+$b = 5;
+
+echo $a + $b;
+echo $a - $b;
+echo $a * $b;
+echo $a / $b;
+
+$name = "Hello ";
+$name .= "Student";
+
+echo $name;
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>8. PHP Conditional Statements</h2>
+        <p>
+            Conditional statements execute different code depending
+            on whether a condition is true or false.
+        </p>
+
+        <h3>if Statement</h3>
+        <pre><code>&lt;?php
+$age = 18;
+
+if ($age >= 18) {
+    echo "You are an adult.";
+}
+?&gt;</code></pre>
+
+        <h3>if...else Statement</h3>
+        <pre><code>&lt;?php
+$marks = 75;
+
+if ($marks >= 40) {
+    echo "Pass";
+} else {
+    echo "Fail";
+}
+?&gt;</code></pre>
+
+        <h3>if...elseif...else Statement</h3>
+        <pre><code>&lt;?php
+$marks = 85;
+
+if ($marks >= 90) {
+    echo "Grade A";
+} elseif ($marks >= 75) {
+    echo "Grade B";
+} elseif ($marks >= 40) {
+    echo "Grade C";
+} else {
+    echo "Fail";
+}
+?&gt;</code></pre>
+
+        <h3>switch Statement</h3>
+        <pre><code>&lt;?php
+$day = 2;
+
+switch ($day) {
+    case 1:
+        echo "Monday";
+        break;
+    case 2:
+        echo "Tuesday";
+        break;
+    default:
+        echo "Invalid day";
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>9. PHP Loops</h2>
+        <p>Loops repeat a block of code.</p>
+
+        <h3>for Loop</h3>
+        <pre><code>&lt;?php
+for ($i = 1; $i <= 5; $i++) {
+    echo $i . "&lt;br&gt;";
+}
+?&gt;</code></pre>
+
+        <h3>while Loop</h3>
+        <pre><code>&lt;?php
+$i = 1;
+
+while ($i <= 5) {
+    echo $i . "&lt;br&gt;";
+    $i++;
+}
+?&gt;</code></pre>
+
+        <h3>do...while Loop</h3>
+        <pre><code>&lt;?php
+$i = 1;
+
+do {
+    echo $i . "&lt;br&gt;";
+    $i++;
+} while ($i <= 5);
+?&gt;</code></pre>
+
+        <h3>foreach Loop</h3>
+        <pre><code>&lt;?php
+$colors = ["Red", "Green", "Blue"];
+
+foreach ($colors as $color) {
+    echo $color . "&lt;br&gt;";
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>10. PHP Functions</h2>
+        <p>
+            A function is a reusable block of code that performs
+            a particular task.
+        </p>
+        <pre><code>&lt;?php
+function greet() {
+    echo "Welcome to PHP!";
+}
+
+greet();
+?&gt;</code></pre>
+
+        <h3>Function with Parameters</h3>
+        <pre><code>&lt;?php
+function add($a, $b) {
+    return $a + $b;
+}
+
+echo add(10, 20);
+?&gt;</code></pre>
+
+        <h3>Function with Default Parameter</h3>
+        <pre><code>&lt;?php
+function welcome($name = "Student") {
+    echo "Hello " . $name;
+}
+
+welcome();
+welcome("Rahul");
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>11. PHP Arrays</h2>
+        <p>An array stores multiple values in one variable.</p>
+
+        <h3>Indexed Array</h3>
+        <pre><code>&lt;?php
+$fruits = ["Apple", "Banana", "Mango"];
+
+echo $fruits[0];
+?&gt;</code></pre>
+
+        <h3>Associative Array</h3>
+        <pre><code>&lt;?php
+$student = [
+    "name" => "Rahul",
+    "age" => 16,
+    "marks" => 90
+];
+
+echo $student["name"];
+?&gt;</code></pre>
+
+        <h3>Multidimensional Array</h3>
+        <pre><code>&lt;?php
+$students = [
+    ["Rahul", 90],
+    ["Anita", 85],
+    ["Arun", 88]
+];
+
+echo $students[0][0];
+?&gt;</code></pre>
+
+        <h3>Useful Array Functions</h3>
+        <pre><code>&lt;?php
+$numbers = [10, 20, 30];
+
+echo count($numbers);
+array_push($numbers, 40);
+array_pop($numbers);
+
+sort($numbers);
+print_r($numbers);
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>12. PHP Strings</h2>
+        <p>Strings are sequences of characters.</p>
+        <pre><code>&lt;?php
+$text = "Hello PHP";
+
+echo strlen($text);
+echo str_word_count($text);
+echo strtoupper($text);
+echo strtolower($text);
+echo str_replace("PHP", "World", $text);
+echo substr($text, 0, 5);
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>13. PHP Superglobals</h2>
+        <p>
+            Superglobals are built-in variables available in all
+            scopes of a PHP script.
+        </p>
+        <ul>
+            <li><b>$GLOBALS:</b> Access global variables.</li>
+            <li><b>$_SERVER:</b> Server and request information.</li>
+            <li><b>$_GET:</b> Values sent through URL parameters.</li>
+            <li><b>$_POST:</b> Values sent through POST requests.</li>
+            <li><b>$_FILES:</b> Uploaded file information.</li>
+            <li><b>$_COOKIE:</b> Cookie values.</li>
+            <li><b>$_SESSION:</b> Session values.</li>
+            <li><b>$_REQUEST:</b> Request data.</li>
+            <li><b>$_ENV:</b> Environment variables.</li>
+        </ul>
+        <pre><code>&lt;?php
+$name = "Student";
+
+function showName() {
+    global $name;
+    echo $name;
+}
+
+showName();
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>14. PHP Forms</h2>
+        <p>
+            PHP can collect and process information submitted
+            through HTML forms.
+        </p>
+        <pre><code>&lt;form method="post" action=""&gt;
+    &lt;label&gt;Name:&lt;/label&gt;
+    &lt;input type="text" name="username" required&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = trim($_POST["username"] ?? "");
+    $safeName = htmlspecialchars($name, ENT_QUOTES, "UTF-8");
+
+    echo "Welcome, " . $safeName;
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>15. GET and POST Methods</h2>
+        <p><b>GET:</b> Sends information through URL parameters.</p>
+        <p><b>POST:</b> Sends information in the request body.</p>
+
+        <h3>GET Example</h3>
+        <pre><code>&lt;form method="get"&gt;
+    &lt;input type="text" name="city"&gt;
+    &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+$city = $_GET["city"] ?? "";
+echo htmlspecialchars($city, ENT_QUOTES, "UTF-8");
+?&gt;</code></pre>
+
+        <h3>POST Example</h3>
+        <pre><code>&lt;form method="post"&gt;
+    &lt;input type="text" name="city"&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $city = $_POST["city"] ?? "";
+    echo htmlspecialchars($city, ENT_QUOTES, "UTF-8");
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>16. PHP Include and Require</h2>
+        <p>
+            Include and require allow you to reuse code from
+            another PHP file.
+        </p>
+        <pre><code>&lt;?php
+include "header.php";
+
+echo "Main page content";
+
+require "footer.php";
+?&gt;</code></pre>
+        <ul>
+            <li><b>include:</b> Produces a warning if the file is missing.</li>
+            <li><b>require:</b> Stops execution if the file is missing.</li>
+            <li><b>include_once:</b> Includes a file only once.</li>
+            <li><b>require_once:</b> Requires a file only once.</li>
+        </ul>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>17. PHP Date and Time</h2>
+        <p>PHP provides functions for working with dates and times.</p>
+        <pre><code>&lt;?php
+date_default_timezone_set("Asia/Kolkata");
+
+echo date("d-m-Y");
+echo date("h:i:s A");
+echo date("l");
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>18. PHP File Handling</h2>
+        <p>
+            PHP can create, read, write and close files.
+            File operations should use appropriate permissions.
+        </p>
+        <pre><code>&lt;?php
+// Write to a file
+$file = fopen("notes.txt", "w");
+
+fwrite($file, "Welcome to PHP!");
+fclose($file);
+
+// Read a file
+$content = file_get_contents("notes.txt");
+
+echo htmlspecialchars($content, ENT_QUOTES, "UTF-8");
+?&gt;</code></pre>
+        <p><b>Common file modes:</b></p>
+        <ul>
+            <li>r - Read an existing file.</li>
+            <li>w - Write and replace file contents.</li>
+            <li>a - Add content at the end of a file.</li>
+            <li>r+ - Read and write an existing file.</li>
+        </ul>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>19. PHP Cookies</h2>
+        <p>
+            Cookies store small pieces of information in a user's browser.
+            Set cookies before sending page output.
+        </p>
+        <pre><code>&lt;?php
+setcookie(
+    "username",
+    "Student",
+    time() + 3600,
+    "/",
+    "",
+    false,
+    true
+);
+?&gt;</code></pre>
+        <p>Read a cookie:</p>
+        <pre><code>&lt;?php
+if (isset($_COOKIE["username"])) {
+    echo htmlspecialchars(
+        $_COOKIE["username"],
+        ENT_QUOTES,
+        "UTF-8"
+    );
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>20. PHP Sessions</h2>
+        <p>
+            Sessions store user information on the server between
+            requests. Call session_start() before output.
+        </p>
+        <pre><code>&lt;?php
+session_start();
+
+$_SESSION["username"] = "Student";
+
+echo $_SESSION["username"];
+?&gt;</code></pre>
+
+        <h3>Destroy a Session</h3>
+        <pre><code>&lt;?php
+session_start();
+
+session_unset();
+session_destroy();
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>21. PHP Object-Oriented Programming (OOP)</h2>
+        <p>
+            Object-oriented programming organizes code using classes
+            and objects.
+        </p>
+
+        <h3>Class and Object</h3>
+        <pre><code>&lt;?php
+class Student {
+    public $name = "Rahul";
+
+    public function display() {
+        echo $this->name;
+    }
+}
+
+$student = new Student();
+$student->display();
+?&gt;</code></pre>
+
+        <h3>Constructor</h3>
+        <pre><code>&lt;?php
+class Student {
+    public $name;
+
+    public function __construct($name) {
+        $this->name = $name;
+    }
+
+    public function show() {
+        echo $this->name;
+    }
+}
+
+$student = new Student("Anita");
+$student->show();
+?&gt;</code></pre>
+
+        <h3>Inheritance</h3>
+        <pre><code>&lt;?php
+class Animal {
+    public function sound() {
+        echo "Animal sound";
+    }
+}
+
+class Dog extends Animal {
+    public function bark() {
+        echo "Dog barks";
+    }
+}
+
+$dog = new Dog();
+$dog->sound();
+$dog->bark();
+?&gt;</code></pre>
+
+        <h3>Encapsulation</h3>
+        <pre><code>&lt;?php
+class BankAccount {
+    private $balance = 1000;
+
+    public function getBalance() {
+        return $this->balance;
+    }
+}
+
+$account = new BankAccount();
+echo $account->getBalance();
+?&gt;</code></pre>
+
+        <h3>Interfaces</h3>
+        <pre><code>&lt;?php
+interface Vehicle {
+    public function start();
+}
+
+class Car implements Vehicle {
+    public function start() {
+        echo "Car started";
+    }
+}
+
+$car = new Car();
+$car->start();
+?&gt;</code></pre>
+
+        <h3>Traits</h3>
+        <pre><code>&lt;?php
+trait Message {
+    public function sayHello() {
+        echo "Hello!";
+    }
+}
+
+class Student {
+    use Message;
+}
+
+$student = new Student();
+$student->sayHello();
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>22. PHP Exception Handling</h2>
+        <p>
+            Exceptions help handle unexpected situations in a program.
+        </p>
+        <pre><code>&lt;?php
+try {
+    $number = 10;
+
+    if ($number > 5) {
+        throw new Exception("Number is too large");
+    }
+
+    echo $number;
+
+} catch (Exception $e) {
+    echo $e->getMessage();
+
+} finally {
+    echo " Program finished";
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>23. PHP Database Connectivity</h2>
+        <p>
+            PHP can connect to databases such as MySQL using
+            PDO or MySQLi.
+        </p>
+        <p><b>PDO connection example:</b></p>
+        <pre><code>&lt;?php
+$host = "localhost";
+$dbname = "school";
+$username = "root";
+$password = "";
+
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password
+    );
+
+    $pdo->setAttribute(
+        PDO::ATTR_ERRMODE,
+        PDO::ERRMODE_EXCEPTION
+    );
+
+    echo "Database connected successfully";
+
+} catch (PDOException $e) {
+    echo "Database connection failed.";
+}
+?&gt;</code></pre>
+        <p>
+            Keep real database passwords private and use prepared
+            statements when working with user-provided data.
+        </p>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>24. PHP CRUD Operations</h2>
+        <p>
+            CRUD means Create, Read, Update and Delete. These are
+            common operations used to manage database records.
+        </p>
+
+        <h3>Create</h3>
+        <pre><code>&lt;?php
+$stmt = $pdo->prepare(
+    "INSERT INTO students (name, age) VALUES (?, ?)"
+);
+
+$stmt->execute(["Rahul", 16]);
+?&gt;</code></pre>
+
+        <h3>Read</h3>
+        <pre><code>&lt;?php
+$stmt = $pdo->query("SELECT name, age FROM students");
+
+$students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+foreach ($students as $student) {
+    echo htmlspecialchars($student["name"]);
+}
+?&gt;</code></pre>
+
+        <h3>Update</h3>
+        <pre><code>&lt;?php
+$stmt = $pdo->prepare(
+    "UPDATE students SET age = ? WHERE name = ?"
+);
+
+$stmt->execute([17, "Rahul"]);
+?&gt;</code></pre>
+
+        <h3>Delete</h3>
+        <pre><code>&lt;?php
+$stmt = $pdo->prepare(
+    "DELETE FROM students WHERE name = ?"
+);
+
+$stmt->execute(["Rahul"]);
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>25. PHP JSON Handling</h2>
+        <p>
+            JSON is a common format for exchanging information
+            between applications.
+        </p>
+        <pre><code>&lt;?php
+$student = [
+    "name" => "Rahul",
+    "age" => 16
+];
+
+// Convert PHP array to JSON
+$json = json_encode($student);
+
+echo $json;
+
+// Convert JSON to PHP array
+$data = json_decode($json, true);
+
+echo $data["name"];
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>26. PHP Regular Expressions</h2>
+        <p>
+            Regular expressions are used to search and match
+            patterns in strings.
+        </p>
+        <pre><code>&lt;?php
+$text = "PHP is easy to learn";
+
+if (preg_match("/PHP/", $text)) {
+    echo "PHP was found";
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>27. PHP Namespaces</h2>
+        <p>
+            Namespaces help organize classes, functions and constants
+            and prevent naming conflicts.
+        </p>
+        <pre><code>&lt;?php
+namespace School;
+
+class Student {
+    public function show() {
+        echo "Student details";
+    }
+}
+
+$student = new Student();
+$student->show();
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>28. PHP Modern Features</h2>
+        <p>Important modern PHP concepts include:</p>
+        <ul>
+            <li>Type declarations and return types.</li>
+            <li>Arrow functions.</li>
+            <li>Null coalescing operator.</li>
+            <li>Anonymous functions.</li>
+            <li>Typed properties.</li>
+            <li>Enumerations (Enums).</li>
+            <li>Generators and iterators.</li>
+            <li>Attributes.</li>
+            <li>Namespaces and Composer packages.</li>
+        </ul>
+        <pre><code>&lt;?php
+// Type declarations
+function add(int $a, int $b): int {
+    return $a + $b;
+}
+
+// Arrow function
+$square = fn($number) => $number * $number;
+
+// Null coalescing
+$name = $_GET["name"] ?? "Student";
+
+echo add(10, 20);
+echo $square(5);
+echo htmlspecialchars($name, ENT_QUOTES, "UTF-8");
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>29. PHP Security</h2>
+        <p>
+            Security is important when building PHP websites and applications.
+        </p>
+        <ul>
+            <li>Validate and sanitize user input.</li>
+            <li>Use prepared statements for database queries.</li>
+            <li>Escape output with htmlspecialchars().</li>
+            <li>Hash passwords using password_hash().</li>
+            <li>Verify passwords using password_verify().</li>
+            <li>Protect forms against CSRF attacks.</li>
+            <li>Use HTTPS for website communication.</li>
+            <li>Do not display sensitive error details to visitors.</li>
+            <li>Keep PHP and its libraries updated.</li>
+        </ul>
+        <pre><code>&lt;?php
+$password = "example-password";
+
+// Store the password hash, not the original password
+$hash = password_hash($password, PASSWORD_DEFAULT);
+
+// Verify a password during login
+if (password_verify($password, $hash)) {
+    echo "Password verified";
+}
+?&gt;</code></pre>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>30. PHP Frameworks and Tools</h2>
+        <p>Popular tools used in PHP development include:</p>
+        <ul>
+            <li><b>Laravel:</b> A popular PHP web application framework.</li>
+            <li><b>Symfony:</b> A reusable PHP framework and component set.</li>
+            <li><b>CodeIgniter:</b> A lightweight PHP framework.</li>
+            <li><b>Composer:</b> PHP dependency manager.</li>
+            <li><b>PHPUnit:</b> Testing framework for PHP.</li>
+            <li><b>XAMPP:</b> A local development environment.</li>
+            <li><b>MySQL:</b> A relational database commonly used with PHP.</li>
+        </ul>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>31. PHP Practical Projects</h2>
+        <p>Practice PHP by building these beginner projects:</p>
+        <ol>
+            <li>Simple calculator.</li>
+            <li>Student marks management system.</li>
+            <li>Contact form.</li>
+            <li>Login and registration system.</li>
+            <li>To-do list application.</li>
+            <li>Student database management system.</li>
+            <li>Library management system.</li>
+            <li>Blog website.</li>
+            <li>Online quiz application.</li>
+            <li>Simple e-commerce website.</li>
+        </ol>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>32. PHP Practice Questions</h2>
+        <ol>
+            <li>What is PHP and why is it used?</li>
+            <li>What is the difference between GET and POST?</li>
+            <li>What are PHP variables?</li>
+            <li>Explain PHP data types.</li>
+            <li>What is an associative array?</li>
+            <li>Explain the different types of loops.</li>
+            <li>What is a PHP function?</li>
+            <li>What is the difference between include and require?</li>
+            <li>What are sessions and cookies?</li>
+            <li>Explain classes and objects.</li>
+            <li>What is inheritance?</li>
+            <li>What is exception handling?</li>
+            <li>What is PDO?</li>
+            <li>What are CRUD operations?</li>
+            <li>How can PHP applications be made secure?</li>
+        </ol>
+    </section>
+
+    <section class="tutorial-section">
+        <h2>33. PHP Final Example</h2>
+        <p>A simple PHP program using variables, conditions and loops:</p>
+        <pre><code>&lt;?php
+$name = "Student";
+$marks = 85;
+
+echo "&lt;h2&gt;Student Report&lt;/h2&gt;";
+echo "Name: " . htmlspecialchars($name) . "&lt;br&gt;";
+echo "Marks: " . $marks . "&lt;br&gt;";
+
+if ($marks >= 40) {
+    echo "Result: Pass&lt;br&gt;";
+} else {
+    echo "Result: Fail&lt;br&gt;";
+}
+
+echo "Numbers from 1 to 5:&lt;br&gt;";
+
+for ($i = 1; $i <= 5; $i++) {
+    echo $i . "&lt;br&gt;";
+}
+?&gt;</code></pre>
+    </section>
+
+    <div style="text-align:center; margin:40px 0;">
+        <a href="languages.html" class="back-home">
+            ← BACK TO LANGUAGES
+        </a>
+        <a href="index.html" class="back-home">
+            HOME
+        </a>
+    </div>
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
