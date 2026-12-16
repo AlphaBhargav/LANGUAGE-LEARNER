@@ -1,0 +1,136 @@
+
+#ai-launcher {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: #0284c7;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 5px 20px #0006;
+}
+
+#ai-window {
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    width: 360px;
+    height: 500px;
+    background: #111c32;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    box-shadow: 0 10px 40px #0008;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+#ai-window.ai-open {
+    display: flex;
+}
+
+.ai-header {
+    background: #1e293b;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-header h3 {
+    color: #38bdf8;
+    margin: 0;
+}
+
+#ai-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+#ai-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ai-message {
+    padding: 11px 13px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-bot {
+    background: #1e293b;
+    align-self: flex-start;
+}
+
+.ai-user {
+    background: #075985;
+    align-self: flex-end;
+}
+
+.ai-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: #1e293b;
+}
+
+#ai-input {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 11px;
+    background: #0f172a;
+    color: white;
+    outline: none;
+}
+
+#ai-send {
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+#ai-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media(max-width: 450px) {
+    #ai-window {
+        right: 10px;
+        left: 10px;
+        bottom: 85px;
+        width: auto;
+        height: min(500px, 70vh);
+    }
+
+    #ai-launcher {
+        right: 15px;
+        bottom: 15px;
+    }
+}
