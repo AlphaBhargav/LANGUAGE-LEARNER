@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Language Learner</title>
+
+    <link rel="stylesheet" href="2.css">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #1e293b;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px #0005;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #38bdf8;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            color: #0f172a;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #334155;
+            color: white;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #38bdf8;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <div class="avatar">👤</div>
+
+        <h1>My Profile</h1>
+        <p>Manage your Language Learner account</p>
+
+        <form id="profileForm">
+
+            <input type="text" id="fullName"
+                   placeholder="Your Full Name" required>
+
+            <input type="email" id="email"
+                   placeholder="Email Address" disabled>
+
+            <button type="submit">Save Profile</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <button onclick="window.location.href='index.html'">
+            Home
+        </button>
+
+        <button id="logoutBtn">
+            Logout
+        </button>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script>
+        async function loadProfile() {
+            const { data: { user }, error: authError } =
+                await window.supabaseClient.auth.getUser();
+
+            if (authError || !user) {
+                alert("Please login first!");
+                window.location.href = "login.html";
+                return;
+            }
+
+            document.getElementById("email").value =
+                user.email || "";
+
+            const { data, error } = await window.supabaseClient
+                .from("profiles")
+                .select("*")
+                .eq("id", user.id)
+                .single();
+
+            if (error) {
+                document.getElementById("message").textContent =
+                    "Could not load profile: " + error.message;
+                return;
+            }
+
+            document.getElementById("fullName").value =
+                data.full_name || "";
+        }
+
+        document.getElementById("profileForm")
+        .addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const { data: { user } } =
+                await window.supabaseClient.auth.getUser();
+
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const name =
+                document.getElementById("fullName").value.trim();
+
+            const { error } = await window.supabaseClient
+                .from("profiles")
+                .update({
+                    full_name: name,
+                    updated_at: new Date().toISOString()
+                })
+                .eq("id", user.id);
+
+            if (error) {
+                document.getElementById("message").textContent =
+                    error.message;
+            } else {
+                document.getElementById("message").textContent =
+                    "Profile updated successfully!";
+            }
+        });
+
+        document.getElementById("logoutBtn")
+        .addEventListener("click", async function() {
+            const { error } =
+                await window.supabaseClient.auth.signOut();
+
+            if (error) {
+                alert(error.message);
+                return;
+            }
+
+            window.location.href = "login.html";
+        });
+
+        loadProfile();
+    </script>
+
+</body>
+</html>
