@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Profile | Language Learner</title>
 
     <link rel="stylesheet" href="2.css">
@@ -11,181 +12,465 @@
     <style>
         body {
             background: #0f172a;
-            color: white;
+            color: #f1f5f9;
             font-family: Arial, sans-serif;
+            min-height: 100vh;
         }
 
         .profile-container {
-            max-width: 500px;
-            margin: 60px auto;
-            padding: 30px;
-            background: #1e293b;
-            border-radius: 20px;
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .profile-card {
+            background: #17243a;
+            border: 1px solid #263750;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .profile-header {
             text-align: center;
-            box-shadow: 0 0 20px #0005;
+            margin-bottom: 30px;
         }
 
         .avatar {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
+            width: 100px;
+            height: 100px;
             background: #38bdf8;
-            margin: 0 auto 20px;
+            color: #0f172a;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 45px;
-            color: #0f172a;
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .profile-header h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .profile-header p {
+            color: #94a3b8;
+        }
+
+        .profile-info {
+            margin-top: 25px;
+        }
+
+        .info-box {
+            background: #0f172a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #263750;
+        }
+
+        .info-box label {
+            display: block;
+            color: #38bdf8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #f1f5f9;
+            overflow-wrap: anywhere;
         }
 
         input {
-            width: 90%;
+            width: 100%;
             padding: 12px;
-            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            margin-top: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+        }
+
+        .section-title {
+            color: #38bdf8;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 12px 20px;
             border: none;
             border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 8px 5px 0 0;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .primary-btn:hover {
+            background: #0ea5e9;
+        }
+
+        .secondary-btn {
             background: #334155;
             color: white;
         }
 
-        button {
-            padding: 12px 20px;
-            margin: 10px;
-            border: none;
-            border-radius: 8px;
-            background: #38bdf8;
-            color: #0f172a;
-            font-weight: bold;
-            cursor: pointer;
+        .secondary-btn:hover {
+            background: #475569;
         }
 
-        button:hover {
-            background: #0ea5e9;
+        .danger-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .danger-btn:hover {
+            background: #dc2626;
         }
 
         #message {
             margin-top: 15px;
+            font-weight: bold;
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
             color: #38bdf8;
         }
 
-        a {
-            color: #38bdf8;
-            text-decoration: none;
+        @media (max-width: 600px) {
+            .profile-container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2 class="logo">LANGUAGE <span>LEARNER</span></h2>
+
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="languages.html">Languages</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- PROFILE -->
     <div class="profile-container">
 
-        <div class="avatar">👤</div>
+        <div class="profile-card" id="profileCard">
 
-        <h1>My Profile</h1>
-        <p>Manage your Language Learner account</p>
+            <div class="loading" id="loading">
+                Loading your profile...
+            </div>
 
-        <form id="profileForm">
+            <div id="profileContent" style="display:none;">
 
-            <input type="text" id="fullName"
-                   placeholder="Your Full Name" required>
+                <div class="profile-header">
+                    <div class="avatar" id="avatar">U</div>
 
-            <input type="email" id="email"
-                   placeholder="Email Address" disabled>
+                    <h1>My Profile</h1>
+                    <p>Manage your Language Learner account</p>
+                </div>
 
-            <button type="submit">Save Profile</button>
+                <div class="profile-info">
 
-        </form>
+                    <div class="info-box">
+                        <label>Full Name</label>
+                        <p id="displayName">Loading...</p>
+                    </div>
 
-        <p id="message"></p>
+                    <div class="info-box">
+                        <label>Email Address</label>
+                        <p id="displayEmail">Loading...</p>
+                    </div>
 
-        <button onclick="window.location.href='index.html'">
-            Home
-        </button>
+                    <div class="info-box">
+                        <label>User ID</label>
+                        <p id="displayId">Loading...</p>
+                    </div>
 
-        <button id="logoutBtn">
-            Logout
-        </button>
+                    <div class="info-box">
+                        <label>Account Created</label>
+                        <p id="displayDate">Loading...</p>
+                    </div>
+
+                </div>
+
+                <h2 class="section-title">Edit Profile</h2>
+
+                <div class="info-box">
+                    <label for="fullName">Your Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                    >
+                </div>
+
+                <button class="btn primary-btn" id="saveProfile">
+                    Save Profile
+                </button>
+
+                <h2 class="section-title">Change Password</h2>
+
+                <div class="info-box">
+                    <label for="newPassword">New Password</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter new password"
+                    >
+                </div>
+
+                <div class="info-box">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                    >
+                </div>
+
+                <button class="btn primary-btn" id="changePassword">
+                    Update Password
+                </button>
+
+                <h2 class="section-title">Account Settings</h2>
+
+                <button
+                    class="btn secondary-btn"
+                    onclick="window.location.href='dashboard.html'">
+                    Dashboard
+                </button>
+
+                <button
+                    class="btn secondary-btn"
+                    onclick="window.location.href='home.html'">
+                    Home
+                </button>
+
+                <button class="btn danger-btn" id="logoutBtn">
+                    Logout
+                </button>
+
+                <p id="message"></p>
+
+            </div>
+
+        </div>
 
     </div>
 
+    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
 
     <script>
+        let currentUser = null;
+
+        const loading = document.getElementById("loading");
+        const profileContent = document.getElementById("profileContent");
+        const message = document.getElementById("message");
+
+        // LOAD CURRENT USER PROFILE
         async function loadProfile() {
-            const { data: { user }, error: authError } =
-                await window.supabaseClient.auth.getUser();
+            try {
+                const { data: authData, error: authError } =
+                    await window.supabaseClient.auth.getUser();
 
-            if (authError || !user) {
-                alert("Please login first!");
-                window.location.href = "login.html";
-                return;
+                if (authError || !authData.user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                currentUser = authData.user;
+
+                // Get only this user's profile
+                const { data: profile, error: profileError } =
+                    await window.supabaseClient
+                        .from("profiles")
+                        .select("full_name, email, created_at")
+                        .eq("id", currentUser.id)
+                        .maybeSingle();
+
+                if (profileError) {
+                    throw profileError;
+                }
+
+                const fullName =
+                    profile?.full_name ||
+                    currentUser.user_metadata?.full_name ||
+                    currentUser.email.split("@")[0];
+
+                // Display current authenticated user's information
+                document.getElementById("displayName").textContent = fullName;
+                document.getElementById("displayEmail").textContent =
+                    currentUser.email;
+
+                document.getElementById("displayId").textContent =
+                    currentUser.id;
+
+                document.getElementById("displayDate").textContent =
+                    new Date(currentUser.created_at).toLocaleDateString();
+
+                document.getElementById("fullName").value = fullName;
+
+                document.getElementById("avatar").textContent =
+                    fullName.charAt(0).toUpperCase();
+
+                loading.style.display = "none";
+                profileContent.style.display = "block";
+
+            } catch (error) {
+                loading.textContent = "Error loading profile: " + error.message;
             }
-
-            document.getElementById("email").value =
-                user.email || "";
-
-            const { data, error } = await window.supabaseClient
-                .from("profiles")
-                .select("*")
-                .eq("id", user.id)
-                .single();
-
-            if (error) {
-                document.getElementById("message").textContent =
-                    "Could not load profile: " + error.message;
-                return;
-            }
-
-            document.getElementById("fullName").value =
-                data.full_name || "";
         }
 
-        document.getElementById("profileForm")
-        .addEventListener("submit", async function(event) {
-            event.preventDefault();
+        // SAVE PROFILE
+        document.getElementById("saveProfile").addEventListener("click",
+            async function () {
 
-            const { data: { user } } =
-                await window.supabaseClient.auth.getUser();
+                if (!currentUser) return;
 
-            if (!user) {
+                const name = document.getElementById("fullName").value.trim();
+
+                if (name.length < 2) {
+                    message.textContent = "Please enter a valid name.";
+                    return;
+                }
+
+                message.textContent = "Saving profile...";
+
+                try {
+                    // Update Supabase Auth metadata
+                    const { error: authError } =
+                        await window.supabaseClient.auth.updateUser({
+                            data: {
+                                full_name: name
+                            }
+                        });
+
+                    if (authError) {
+                        throw authError;
+                    }
+
+                    // Save profile using the logged-in user's ID
+                    const { error: profileError } =
+                        await window.supabaseClient
+                            .from("profiles")
+                            .upsert({
+                                id: currentUser.id,
+                                full_name: name,
+                                email: currentUser.email,
+                                updated_at: new Date().toISOString()
+                            });
+
+                    if (profileError) {
+                        throw profileError;
+                    }
+
+                    document.getElementById("displayName").textContent = name;
+
+                    document.getElementById("avatar").textContent =
+                        name.charAt(0).toUpperCase();
+
+                    message.textContent = "Profile updated successfully!";
+
+                } catch (error) {
+                    message.textContent = "Error: " + error.message;
+                }
+            }
+        );
+
+        // CHANGE PASSWORD
+        document.getElementById("changePassword").addEventListener("click",
+            async function () {
+
+                const password =
+                    document.getElementById("newPassword").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                if (password.length < 6) {
+                    message.textContent =
+                        "Password must contain at least 6 characters.";
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    message.textContent = "Passwords do not match.";
+                    return;
+                }
+
+                message.textContent = "Updating password...";
+
+                try {
+                    const { error } =
+                        await window.supabaseClient.auth.updateUser({
+                            password: password
+                        });
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    document.getElementById("newPassword").value = "";
+                    document.getElementById("confirmPassword").value = "";
+
+                    message.textContent = "Password updated successfully!";
+
+                } catch (error) {
+                    message.textContent = "Error: " + error.message;
+                }
+            }
+        );
+
+        // LOGOUT
+        document.getElementById("logoutBtn").addEventListener("click",
+            async function () {
+
+                const { error } =
+                    await window.supabaseClient.auth.signOut();
+
+                if (error) {
+                    message.textContent = error.message;
+                    return;
+                }
+
                 window.location.href = "login.html";
-                return;
             }
+        );
 
-            const name =
-                document.getElementById("fullName").value.trim();
-
-            const { error } = await window.supabaseClient
-                .from("profiles")
-                .update({
-                    full_name: name,
-                    updated_at: new Date().toISOString()
-                })
-                .eq("id", user.id);
-
-            if (error) {
-                document.getElementById("message").textContent =
-                    error.message;
-            } else {
-                document.getElementById("message").textContent =
-                    "Profile updated successfully!";
-            }
-        });
-
-        document.getElementById("logoutBtn")
-        .addEventListener("click", async function() {
-            const { error } =
-                await window.supabaseClient.auth.signOut();
-
-            if (error) {
-                alert(error.message);
-                return;
-            }
-
-            window.location.href = "login.html";
-        });
-
+        // START
         loadProfile();
     </script>
 
