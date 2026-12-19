@@ -1,32 +1,57 @@
+
 const compilerHTML = `
 <div class="compiler-widget">
 
     <button id="compilerButton" class="compiler-button">
-        ⌨ Compiler
+        ⌨ Online Compiler
     </button>
 
     <div id="compilerWindow" class="compiler-window">
 
         <div class="compiler-header">
-            <h3>Online Compiler</h3>
-            <button id="closeCompiler">✕</button>
+            <h3>⚡ Code Studio</h3>
+
+            <div class="compiler-header-actions">
+                <button id="fullscreenCompiler" title="Full Screen">⛶</button>
+                <button id="closeCompiler" title="Close">✕</button>
+            </div>
         </div>
 
         <select id="compilerLanguage">
             <option>Loading languages...</option>
         </select>
 
+        <div class="compiler-toolbar">
+            <button id="templateCompiler">📄 Template</button>
+            <button id="clearCompiler">🧹 Clear Code</button>
+            <button id="downloadCompiler">⬇ Download</button>
+        </div>
+
         <textarea id="compilerCode"
+            spellcheck="false"
             placeholder="Write your code here..."></textarea>
 
         <textarea id="compilerInput"
-            placeholder="Enter input (optional)"></textarea>
+            placeholder="Program input (optional)"></textarea>
 
-        <button id="runCompiler">▶ Run Code</button>
+        <div class="compiler-run-toolbar">
+            <button id="runCompiler">▶ Run Code</button>
+            <button id="previewCompiler">🌐 HTML Preview</button>
+            <button id="clearOutputCompiler">🗑 Clear Output</button>
+        </div>
 
         <div class="compiler-output">
-            <h4>Output</h4>
-            <pre id="compilerResult">Your output will appear here...</pre>
+            <h4>Output / Console</h4>
+            <pre id="compilerResult">Ready to code!</pre>
+        </div>
+
+        <div id="previewArea" class="compiler-preview-area">
+            <h4>Live Preview</h4>
+            <iframe id="compilerPreview"
+                title="HTML Live Preview"
+                sandbox="allow-scripts"
+                srcdoc="<h2 style='font-family:Arial'>Preview will appear here</h2>">
+            </iframe>
         </div>
 
     </div>
@@ -42,11 +67,22 @@ const compilerButton = document.getElementById("compilerButton");
 const compilerWindow = document.getElementById("compilerWindow");
 const closeCompiler = document.getElementById("closeCompiler");
 
+const fullscreenButton = document.getElementById("fullscreenCompiler");
+
 const languageSelect = document.getElementById("compilerLanguage");
 const codeInput = document.getElementById("compilerCode");
 const programInput = document.getElementById("compilerInput");
 
 const runButton = document.getElementById("runCompiler");
+const templateButton = document.getElementById("templateCompiler");
+const clearButton = document.getElementById("clearCompiler");
+const downloadButton = document.getElementById("downloadCompiler");
+const clearOutputButton = document.getElementById("clearOutputCompiler");
+
+const previewButton = document.getElementById("previewCompiler");
+const previewArea = document.getElementById("previewArea");
+const previewFrame = document.getElementById("compilerPreview");
+
 const resultBox = document.getElementById("compilerResult");
 
 
@@ -55,7 +91,7 @@ const resultBox = document.getElementById("compilerResult");
 const API = "https://ce.judge0.com";
 
 
-// AUTOMATIC LANGUAGE MAPPING
+// LANGUAGE MAPPING
 
 const pageLanguageMap = {
 
@@ -89,6 +125,184 @@ const pageLanguageMap = {
 };
 
 
+// CODE TEMPLATES
+
+const codeTemplates = {
+
+    "python": `print("Hello, World!")
+
+name = input("Enter your name: ")
+print("Welcome", name)`,
+
+    "java": `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Hello, World!");
+
+        sc.close();
+    }
+}`,
+
+    "c": `#include <stdio.h>
+
+int main() {
+    printf("Hello, World!\\n");
+    return 0;
+}`,
+
+    "cpp": `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello, World!" << endl;
+    return 0;
+}`,
+
+    "javascript": `console.log("Hello, World!");
+
+let name = "Student";
+console.log("Welcome " + name);`,
+
+    "html": `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Webpage</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <p>Welcome to Language Learner.</p>
+    <button onclick="alert('Hello!')">Click Me</button>
+</body>
+</html>`,
+
+    "css": `body {
+    background: #0f172a;
+    color: #38bdf8;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 50px;
+}`,
+
+    "ruby": `puts "Hello, World!"`,
+
+    "php": `<?php
+echo "Hello, World!";
+?>`,
+
+    "sql": `CREATE TABLE students (
+    id INT,
+    name VARCHAR(50)
+);
+
+INSERT INTO students VALUES (1, 'Student');
+
+SELECT * FROM students;`,
+
+    "csharp": `using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine("Hello, World!");
+    }
+}`,
+
+    "go": `package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Hello, World!")
+}`,
+
+    "kotlin": `fun main() {
+    println("Hello, World!")
+}`,
+
+    "swift": `print("Hello, World!")`,
+
+    "typescript": `let message: string = "Hello, World!";
+console.log(message);`,
+
+    "rust": `fn main() {
+    println!("Hello, World!");
+}`,
+
+    "r": `print("Hello, World!")`
+
+};
+
+
+// FILE EXTENSIONS
+
+const fileExtensions = {
+
+    "python": "py",
+    "java": "java",
+    "c": "c",
+    "cpp": "cpp",
+    "javascript": "js",
+    "html": "html",
+    "css": "css",
+    "ruby": "rb",
+    "php": "php",
+    "sql": "sql",
+    "mysql": "sql",
+    "postgresql": "sql",
+    "csharp": "cs",
+    "go": "go",
+    "kotlin": "kt",
+    "swift": "swift",
+    "typescript": "ts",
+    "rust": "rs",
+    "r": "r",
+    "mongodb": "js"
+
+};
+
+
+// GET CURRENT LANGUAGE
+
+function getCurrentLanguage() {
+
+    const selectedOption =
+        languageSelect.options[languageSelect.selectedIndex];
+
+    if (!selectedOption) {
+        return "";
+    }
+
+    const name = selectedOption.textContent.toLowerCase();
+
+    if (name.includes("c++")) return "cpp";
+    if (name.includes("c#")) return "csharp";
+    if (name.includes("javascript")) return "javascript";
+    if (name.startsWith("python")) return "python";
+    if (name.startsWith("java")) return "java";
+    if (name.startsWith("c (")) return "c";
+    if (name.startsWith("ruby")) return "ruby";
+    if (name.startsWith("php")) return "php";
+    if (name.startsWith("sql")) return "sql";
+    if (name.startsWith("go")) return "go";
+    if (name.startsWith("kotlin")) return "kotlin";
+    if (name.startsWith("swift")) return "swift";
+    if (name.startsWith("typescript")) return "typescript";
+    if (name.startsWith("rust")) return "rust";
+    if (name.startsWith("r (")) return "r";
+    if (name.includes("html")) return "html";
+    if (name.includes("css")) return "css";
+
+    return "";
+}
+
+
+
 // OPEN COMPILER
 
 compilerButton.addEventListener("click", () => {
@@ -100,6 +314,20 @@ compilerButton.addEventListener("click", () => {
 
 closeCompiler.addEventListener("click", () => {
     compilerWindow.classList.remove("active");
+});
+
+
+// FULLSCREEN
+
+fullscreenButton.addEventListener("click", () => {
+
+    compilerWindow.classList.toggle("fullscreen");
+
+    fullscreenButton.textContent =
+        compilerWindow.classList.contains("fullscreen")
+        ? "⛶"
+        : "⛶";
+
 });
 
 
@@ -119,7 +347,18 @@ async function loadLanguages() {
 
         languageSelect.innerHTML = "";
 
-        // Add all available languages
+        // SPECIAL HTML PREVIEW OPTION
+
+        const htmlOption = document.createElement("option");
+
+        htmlOption.value = "html-preview";
+        htmlOption.textContent = "HTML / CSS Live Preview";
+        htmlOption.dataset.key = "html";
+
+        languageSelect.appendChild(htmlOption);
+
+
+        // JUDGE0 LANGUAGES
 
         languages.forEach(language => {
 
@@ -128,29 +367,38 @@ async function loadLanguages() {
             option.value = language.id;
             option.textContent = language.name;
 
+            const name = language.name.toLowerCase();
+
+            option.dataset.key = name;
+
             languageSelect.appendChild(option);
 
         });
 
 
-        // DETECT CURRENT WEBPAGE
+        // DETECT CURRENT PAGE
 
         const pageName = window.location.pathname
             .split("/")
             .pop()
-            .replace(".html", "")
+            .replace(/\.html$/i, "")
             .toLowerCase();
 
 
         const targetLanguage = pageLanguageMap[pageName];
 
 
-        // AUTOMATIC SELECTION
+        // AUTO SELECT
 
         if (targetLanguage === null) {
 
+            languageSelect.value = "html-preview";
+
+            codeInput.value =
+                codeTemplates[pageName] || codeTemplates["html"];
+
             resultBox.textContent =
-                "This language needs a special execution environment.";
+                "HTML / CSS Preview Mode Ready!";
 
         }
 
@@ -164,15 +412,11 @@ async function loadLanguages() {
 
                 languageSelect.value = matchedLanguage.id;
 
-                resultBox.textContent =
-                    "Automatically selected: " + matchedLanguage.name;
-
-            }
-
-            else {
+                codeInput.value =
+                    codeTemplates[pageName] || "";
 
                 resultBox.textContent =
-                    "This language is not supported by the compiler server.";
+                    "Selected: " + matchedLanguage.name;
 
             }
 
@@ -183,22 +427,183 @@ async function loadLanguages() {
     catch (error) {
 
         languageSelect.innerHTML =
-            '<option value="">Languages unavailable</option>';
+            '<option value="html-preview">HTML / CSS Live Preview</option>';
 
         resultBox.textContent =
-            "Could not connect to the compiler server. Try again later.";
+            "Could not load Judge0 languages. HTML Preview is still available.";
 
     }
 
 }
 
 
-// START LANGUAGE LOADING
+// START
 
 loadLanguages();
 
 
-// RUN PROGRAM
+// LANGUAGE CHANGE
+
+languageSelect.addEventListener("change", () => {
+
+    const key = getCurrentLanguage();
+
+    if (key === "html") {
+
+        codeInput.value = codeTemplates["html"];
+
+    }
+
+    else if (codeTemplates[key]) {
+
+        codeInput.value = codeTemplates[key];
+
+    }
+
+    resultBox.textContent = "Template loaded. Ready to run!";
+
+});
+
+
+// LOAD TEMPLATE
+
+templateButton.addEventListener("click", () => {
+
+    const key = getCurrentLanguage();
+
+    if (codeTemplates[key]) {
+
+        codeInput.value = codeTemplates[key];
+
+        resultBox.textContent = "Starter template loaded!";
+
+    }
+
+    else {
+
+        resultBox.textContent =
+            "No starter template available for this language.";
+
+    }
+
+});
+
+
+// CLEAR CODE
+
+clearButton.addEventListener("click", () => {
+
+    codeInput.value = "";
+
+    resultBox.textContent = "Code editor cleared.";
+
+});
+
+
+// CLEAR OUTPUT
+
+clearOutputButton.addEventListener("click", () => {
+
+    resultBox.textContent = "Output cleared.";
+
+});
+
+
+// DOWNLOAD CODE
+
+downloadButton.addEventListener("click", () => {
+
+    const code = codeInput.value;
+
+    if (!code.trim()) {
+
+        resultBox.textContent = "Write code before downloading.";
+        return;
+
+    }
+
+    const key = getCurrentLanguage();
+
+    const extension = fileExtensions[key] || "txt";
+
+    const blob = new Blob([code], {
+        type: "text/plain"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "program." + extension;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    resultBox.textContent = "Code downloaded successfully!";
+
+});
+
+
+// HTML LIVE PREVIEW
+
+function showHTMLPreview() {
+
+    const key = getCurrentLanguage();
+
+    let code = codeInput.value;
+
+    if (!code.trim()) {
+
+        resultBox.textContent = "Write HTML or CSS first.";
+        return;
+
+    }
+
+
+    // CSS ONLY PREVIEW
+
+    if (key === "css") {
+
+        code = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <style>
+                ${code}
+            </style>
+        </head>
+        <body>
+            <h1>CSS Live Preview</h1>
+            <p>Your CSS is applied to this sample webpage.</p>
+            <button>Sample Button</button>
+        </body>
+        </html>
+        `;
+
+    }
+
+
+    previewFrame.srcdoc = code;
+
+    previewArea.classList.add("active");
+
+    resultBox.textContent = "Live Preview updated!";
+
+}
+
+
+// PREVIEW BUTTON
+
+previewButton.addEventListener("click", showHTMLPreview);
+
+
+// RUN CODE
 
 runButton.addEventListener("click", async () => {
 
@@ -206,10 +611,23 @@ runButton.addEventListener("click", async () => {
     const languageId = languageSelect.value;
     const input = programInput.value;
 
+    const key = getCurrentLanguage();
+
 
     if (!sourceCode.trim()) {
 
         resultBox.textContent = "Please write some code first.";
+        return;
+
+    }
+
+
+    // HTML PREVIEW MODE
+
+    if (languageId === "html-preview" || key === "html" || key === "css") {
+
+        showHTMLPreview();
+
         return;
 
     }
@@ -226,7 +644,7 @@ runButton.addEventListener("click", async () => {
     runButton.disabled = true;
     runButton.textContent = "Running...";
 
-    resultBox.textContent = "Compiling your code...";
+    resultBox.textContent = "Submitting code...";
 
 
     try {
@@ -275,7 +693,7 @@ runButton.addEventListener("click", async () => {
         let result = null;
 
 
-        // CHECK EXECUTION RESULT
+        // CHECK RESULT
 
         for (let i = 0; i < 30; i++) {
 
@@ -308,7 +726,7 @@ runButton.addEventListener("click", async () => {
         }
 
 
-        // DISPLAY OUTPUT
+        // DISPLAY RESULT
 
         if (!result || !result.status || result.status.id <= 2) {
 
@@ -319,12 +737,16 @@ runButton.addEventListener("click", async () => {
 
         else {
 
-            resultBox.textContent =
+            const output =
                 result.stdout ||
                 result.compile_output ||
                 result.stderr ||
                 result.message ||
                 result.status.description;
+
+            resultBox.textContent =
+                "Status: " + result.status.description +
+                "\n\n" + output;
 
         }
 
@@ -334,7 +756,7 @@ runButton.addEventListener("click", async () => {
     catch (error) {
 
         resultBox.textContent =
-            "Compiler error: " + error.message;
+            "Compiler Error: " + error.message;
 
     }
 
@@ -343,6 +765,21 @@ runButton.addEventListener("click", async () => {
 
         runButton.disabled = false;
         runButton.textContent = "▶ Run Code";
+
+    }
+
+});
+
+
+// KEYBOARD SHORTCUT
+
+codeInput.addEventListener("keydown", event => {
+
+    if (event.ctrlKey && event.key === "Enter") {
+
+        event.preventDefault();
+
+        runButton.click();
 
     }
 
