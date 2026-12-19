@@ -1,7 +1,7 @@
 
 #ai-launcher {
     position: fixed;
-    right: 25px;
+    left: 25px;
     bottom: 25px;
     width: 60px;
     height: 60px;
@@ -17,7 +17,7 @@
 
 #ai-window {
     position: fixed;
-    right: 25px;
+    left: 25px;
     bottom: 100px;
     width: 360px;
     height: 500px;
@@ -130,7 +130,7 @@
     }
 
     #ai-launcher {
-        right: 15px;
+        left: 15px;
         bottom: 15px;
     }
 }
