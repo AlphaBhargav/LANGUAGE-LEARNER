@@ -4,16 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
     <title>LANGUAGE LEARNER</title>
     <link rel="stylesheet" href="2.css">
-    <link rel="stylesheet" href="ai-chat.css">
 </head>
 
+
 <body>
+
 
     <!-- NAVIGATION -->
     <nav class="navbar">
         <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+
 
         <div class="nav-links">
             <a href="home.html">HOME</a>
@@ -25,17 +28,22 @@
         </div>
     </nav>
 
+
     <!-- HERO SECTION -->
     <section class="hero">
 
+
         <div class="hero-content">
 
+
             <p class="welcome">WELCOME TO YOUR CODING WORLD</p>
+
 
             <h1>
                 LEARN TO CODE.
                 <span>BUILD YOUR FUTURE.</span>
             </h1>
+
 
             <p class="hero-description">
                 Explore 20+ programming languages, web technologies
@@ -45,11 +53,14 @@
                 > USE COMIPLER AT BOTTOM-RIGHTSIDE OF THE SCREEN 
            </p>
 
+
             <a href="languages.html" class="main-button">
                 EXPLORE LANGUAGES →
             </a>
 
+
         </div>
+
 
         
          <div class="hero-image">
@@ -59,41 +70,55 @@
          </div>
 
 
+
+
     </section>
+
 
         <!-- STATISTICS -->
 
+
     <section class="stats">
+
 
         <div class="stat-box">
             <h2>20+</h2>
             <p>LEARNING TOPICS</p>
         </div>
 
+
         <div class="stat-box">
             <h2>100%</h2>
             <p>LEARNING ENTHUSIASM</p>
         </div>
+
 
         <div class="stat-box">
             <h2>∞</h2>
             <p>POSSIBILITIES</p>
         </div>
 
+
     </section>
+
 
     <!-- FEATURES -->
     <main>
 
+
         <section id="features" class="features">
 
+
             <h2 class="section-title">WHY LEARN WITH US?</h2>
+
 
             <p class="section-description">
                 Everything you need to begin your programming journey.
             </p>
 
+
             <div class="feature-container">
+
 
                 <div class="feature-card">
                     <div class="feature-icon">💻</div>
@@ -104,6 +129,7 @@
                     </p>
                 </div>
 
+
                 <div class="feature-card">
                     <div class="feature-icon">🚀</div>
                     <h3>LEARN AT YOUR PACE</h3>
@@ -112,6 +138,7 @@
                         whenever you want.
                     </p>
                 </div>
+
 
                 <div class="feature-card">
                     <div class="feature-icon">🎯</div>
@@ -122,12 +149,16 @@
                     </p>
                 </div>
 
+
             </div>
+
 
         </section>
 
+
         <!-- LEARNING JOURNEY -->
         <section class="journey">
+
 
             <div class="journey-image">
                 <img
@@ -135,9 +166,12 @@
                     alt="Person learning on a laptop">
             </div>
 
+
             <div class="journey-content">
 
+
                 <h2>START YOUR CODING JOURNEY</h2>
+
 
                 <p>
                     Programming is a powerful skill that helps
@@ -145,23 +179,30 @@
                     amazing digital projects.
                 </p>
 
+
                 <p>
                     Choose your favourite programming language
                     and begin learning today!
                 </p>
 
+
                 <a href="languages.html" class="main-button">
                     START LEARNING →
                 </a>
 
+
             </div>
 
+
         </section>
+
 
         <!-- ABOUT -->
         <section id="about" class="about">
 
+
             <h2>ABOUT LANGUAGE LEARNER</h2>
+
 
             <p>
                 I am learning Web Development and programming.
@@ -171,13 +212,17 @@
                 and enjoyable for everyone.
             </p>
 
+
         </section>
     
 <section class="extra-features">
 
+
     <h2>EXPLORE MORE FEATURES</h2>
 
+
     <div class="extra-grid">
+
 
         <div class="extra-card">
         <h3>🚀 Learning Roadmap</h3><br>
@@ -185,61 +230,80 @@
           <a href="roadmap.html">Explore Roadmap</a>
         </div>
 
+
     </div>
+
 
 </section>
 
+
     </main>
+
 
     <!-- FOOTER -->
     <footer id="contact">
 
+
         <h2>LANGUAGE LEARNER</h2>
+
 
         <p>LEARN • CREATE • EXPLORE • INNOVATE</p>
 
+
         <p>FOLLOW US ON</p>
+
 
         <a href="https://www.instagram.com/primebhargav_029"
            target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
 
+
         |
+
 
         <a href="https://discord.com"
            target="_blank" rel="noopener noreferrer">DISCORD</a>
 
+
         |
+
 
         <a href="https://github.com/AlphaBhargav"
            target="_blank" rel="noopener noreferrer">GITHUB</a>
+
 
         <p class="copyright">
             © 2026 LANGUAGE LEARNER. ALL RIGHTS RESERVED.
         </p>
 
+
     </footer>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+
 
 <script>
 async function protectPage() {
     const { data, error } =
         await window.supabaseClient.auth.getSession();
 
+
     if (error || !data.session) {
         window.location.replace("index.html");
         return;
     }
 
+
     document.body.style.visibility = "visible";
 }
+
 
 document.body.style.visibility = "hidden";
 protectPage();
 </script>
 
+
 <script src="script.js"></script>
-<script src="ai-chat.js"></script>
 </body>
 </html>
