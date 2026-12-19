@@ -593,149 +593,54 @@ a:hover{
     }
 }
 
-/* CODE COPILOT */
 
-.code-copilot {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 9999;
-    font-family: Arial, sans-serif;
-}
-
-.copilot-button {
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: white;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 25px rgba(37, 99, 235, 0.4);
-    transition: 0.3s;
-}
-
-.copilot-button:hover {
-    transform: translateY(-4px);
-}
-
-.copilot-window {
-    display: none;
-    position: absolute;
-    right: 0;
-    bottom: 65px;
-    width: 390px;
-    height: 550px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-}
-
-.copilot-window.active {
-    display: flex;
-    flex-direction: column;
-}
-
-.copilot-header {
-    background: #172554;
-    color: white;
-    padding: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.copilot-header h3 {
-    font-size: 17px;
-    margin-bottom: 4px;
-}
-
-.copilot-header p {
-    font-size: 12px;
-    color: #bfdbfe;
-}
-
-.close-copilot {
-    background: #334155;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    width: 32px;
-    height: 32px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.compiler-container {
-    flex: 1;
-    min-height: 0;
-}
-
-.compiler-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-.copilot-footer {
-    text-align: center;
-    padding: 9px;
-    color: var(--muted);
-    font-size: 11px;
-    border-top: 1px solid var(--border);
-}
-
-@media (max-width: 480px) {
-    .code-copilot {
-        right: 12px;
-        bottom: 15px;
-    }
-
-    .copilot-window {
-        width: calc(100vw - 24px);
-        height: 70vh;
-        right: -2px;
-    }
-}
-
-
-/* FLOATING ONLINE COMPILER */
+/* PROFESSIONAL ONLINE COMPILER */
 
 .compiler-widget {
     position: fixed;
     right: 25px;
     bottom: 25px;
-    z-index: 9999;
+    z-index: 99999;
+    font-family: Arial, sans-serif;
 }
 
 .compiler-button {
-    width: 60px;
-    height: 60px;
-    border: none;
-    border-radius: 50%;
-    background: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 22px;
+    border: 1px solid #7dd3fc;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
     color: #0f172a;
-    font-size: 27px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 5px 20px #0008;
+    box-shadow: 0 5px 25px rgba(56, 189, 248, 0.3);
+    transition: 0.3s;
+}
+
+.compiler-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(56, 189, 248, 0.5);
 }
 
 .compiler-window {
     display: none;
-    position: absolute;
-    right: 0;
-    bottom: 75px;
-    width: 380px;
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    width: 430px;
     max-width: calc(100vw - 30px);
+    max-height: 78vh;
+    overflow-y: auto;
     background: #0f172a;
-    border: 1px solid #334155;
-    border-radius: 15px;
-    padding: 16px;
+    border: 1px solid #38bdf8;
+    border-radius: 16px;
+    padding: 18px;
     color: white;
-    box-shadow: 0 10px 35px #0009;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
 }
 
 .compiler-window.active {
@@ -749,194 +654,145 @@ a:hover{
     margin-bottom: 15px;
 }
 
+.compiler-header h3 {
+    margin: 0;
+    color: #38bdf8;
+    font-size: 20px;
+}
+
 .compiler-header button {
-    background: transparent;
+    background: #334155;
     color: white;
     border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
     font-size: 20px;
     cursor: pointer;
 }
 
-.compiler-window select,
-.compiler-window textarea {
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 12px;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #334155;
-    background: #1e293b;
-    color: white;
-    font-family: Consolas, monospace;
+.compiler-header button:hover {
+    background: #ef4444;
 }
 
-#compilerCode {
-    height: 190px;
+#compilerLanguage {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#compilerCode,
+#compilerInput {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #020617;
+    color: #a7f3d0;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
     resize: vertical;
 }
 
+#compilerCode {
+    height: 230px;
+    tab-size: 4;
+}
+
 #compilerInput {
-    height: 65px;
+    height: 85px;
+    color: #e2e8f0;
+}
+
+#compilerCode:focus,
+#compilerInput:focus,
+#compilerLanguage:focus {
+    outline: 2px solid #38bdf8;
+    border-color: #38bdf8;
 }
 
 #runCompiler {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     border: none;
-    border-radius: 8px;
-    background: #38bdf8;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
     color: #0f172a;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
+}
+
+#runCompiler:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
 }
 
 #runCompiler:disabled {
     opacity: 0.6;
     cursor: wait;
+    transform: none;
 }
 
 .compiler-output {
-    margin-top: 15px;
-    padding: 12px;
-    background: #020617;
-    border-radius: 8px;
+    margin-top: 16px;
+    padding: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
 }
 
 .compiler-output h4 {
-    margin-top: 0;
+    margin: 0 0 10px;
     color: #38bdf8;
-}
-
-.compiler-output pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    max-height: 160px;
-    overflow-y: auto;
-    color: #86efac;
-}
-
-@media (max-width: 450px) {
-    .compiler-window {
-        width: calc(100vw - 50px);
-    }
-}
-
-/* FLOATING COMPILER */
-
-.compiler-widget {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 99999;
-    font-family: Arial, sans-serif;
-}
-
-.compiler-button {
-    width: 60px;
-    height: 60px;
-    border: none;
-    border-radius: 50%;
-    background: #38bdf8;
-    color: #0f172a;
-    font-size: 25px;
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
-}
-
-.compiler-window {
-    display: none;
-    position: fixed;
-    right: 25px;
-    bottom: 100px;
-    width: 420px;
-    max-width: calc(100vw - 30px);
-    max-height: 75vh;
-    overflow-y: auto;
-    background: #111c32;
-    border: 1px solid #38bdf8;
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
-}
-
-.compiler-window.active {
-    display: block;
-}
-
-.compiler-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: white;
-}
-
-.compiler-header button {
-    background: #ef4444;
-    color: white;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-#compilerLanguage,
-#compilerCode,
-#compilerInput {
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 12px;
-    padding: 10px;
-    background: #1e293b;
-    color: white;
-    border: 1px solid #334155;
-    border-radius: 7px;
-}
-
-#compilerCode {
-    height: 180px;
-    resize: vertical;
-    font-family: monospace;
-}
-
-#compilerInput {
-    height: 65px;
-    resize: vertical;
-}
-
-#runCompiler {
-    width: 100%;
-    margin-top: 12px;
-    padding: 11px;
-    background: #38bdf8;
-    color: #0f172a;
-    border: none;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.compiler-output {
-    color: white;
-    margin-top: 12px;
+    font-size: 15px;
 }
 
 #compilerResult {
+    margin: 0;
+    padding: 12px;
+    min-height: 50px;
+    max-height: 200px;
+    overflow-y: auto;
     background: #020617;
     color: #4ade80;
-    padding: 12px;
-    border-radius: 7px;
+    border-radius: 8px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    min-height: 45px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 @media (max-width: 480px) {
+    .compiler-widget {
+        right: 15px;
+        bottom: 15px;
+    }
+
     .compiler-window {
-        right: 10px;
-        bottom: 90px;
-        width: calc(100vw - 56px);
+        right: 15px;
+        bottom: 85px;
+        width: calc(100vw - 30px);
+        max-height: 75vh;
+        padding: 14px;
+    }
+
+    #compilerCode {
+        height: 180px;
     }
 }
+
 
 .extra-features {
     padding: 60px 20px;
@@ -1007,4 +863,107 @@ a:hover{
     color: #38bdf8;
     margin-top: 10px;
     font-size: 14px;
+}
+
+/* COMPILER TOOLBAR */
+
+.compiler-toolbar,
+.compiler-run-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.compiler-toolbar button,
+.compiler-run-toolbar button {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.compiler-toolbar button:hover,
+.compiler-run-toolbar button:hover {
+    background: #0284c7;
+    color: white;
+    border-color: #38bdf8;
+}
+
+.compiler-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.compiler-header-actions button {
+    background: #334155;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FULLSCREEN COMPILER */
+
+.compiler-window.fullscreen {
+    position: fixed;
+    inset: 15px;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    z-index: 100000;
+    overflow-y: auto;
+}
+
+/* LIVE PREVIEW */
+
+.compiler-preview-area {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+}
+
+.compiler-preview-area.active {
+    display: block;
+}
+
+.compiler-preview-area h4 {
+    color: #38bdf8;
+    margin: 0 0 12px;
+}
+
+#compilerPreview {
+    width: 100%;
+    height: 300px;
+    background: white;
+    border: none;
+    border-radius: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .compiler-toolbar button,
+    .compiler-run-toolbar button {
+        min-width: 85px;
+        font-size: 11px;
+        padding: 9px 5px;
+    }
+
+    #compilerPreview {
+        height: 220px;
+    }
 }
