@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Profile | Language Learner</title>
-
     <link rel="stylesheet" href="2.css">
 
     <style>
@@ -57,10 +56,6 @@
 
         .profile-header p {
             color: #94a3b8;
-        }
-
-        .profile-info {
-            margin-top: 25px;
         }
 
         .info-box {
@@ -142,10 +137,14 @@
             background: #dc2626;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         #message {
             margin-top: 15px;
             font-weight: bold;
-            color: #38bdf8;
             overflow-wrap: anywhere;
         }
 
@@ -170,7 +169,6 @@
 
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <h2 class="logo">LANGUAGE <span>LEARNER</span></h2>
 
@@ -182,10 +180,9 @@
         </div>
     </nav>
 
-    <!-- PROFILE -->
     <div class="profile-container">
 
-        <div class="profile-card" id="profileCard">
+        <div class="profile-card">
 
             <div class="loading" id="loading">
                 Loading your profile...
@@ -200,39 +197,32 @@
                     <p>Manage your Language Learner account</p>
                 </div>
 
-                <div class="profile-info">
+                <div class="info-box">
+                    <label>Full Name</label>
+                    <p id="displayName"></p>
+                </div>
 
-                    <div class="info-box">
-                        <label>Full Name</label>
-                        <p id="displayName">Loading...</p>
-                    </div>
+                <div class="info-box">
+                    <label>Email Address</label>
+                    <p id="displayEmail"></p>
+                </div>
 
-                    <div class="info-box">
-                        <label>Email Address</label>
-                        <p id="displayEmail">Loading...</p>
-                    </div>
+                <div class="info-box">
+                    <label>Account ID</label>
+                    <p id="displayId"></p>
+                </div>
 
-                    <div class="info-box">
-                        <label>User ID</label>
-                        <p id="displayId">Loading...</p>
-                    </div>
-
-                    <div class="info-box">
-                        <label>Account Created</label>
-                        <p id="displayDate">Loading...</p>
-                    </div>
-
+                <div class="info-box">
+                    <label>Account Created</label>
+                    <p id="displayDate"></p>
                 </div>
 
                 <h2 class="section-title">Edit Profile</h2>
 
                 <div class="info-box">
                     <label for="fullName">Your Name</label>
-                    <input
-                        type="text"
-                        id="fullName"
-                        placeholder="Enter your full name"
-                    >
+                    <input type="text" id="fullName"
+                           placeholder="Enter your full name">
                 </div>
 
                 <button class="btn primary-btn" id="saveProfile">
@@ -243,20 +233,14 @@
 
                 <div class="info-box">
                     <label for="newPassword">New Password</label>
-                    <input
-                        type="password"
-                        id="newPassword"
-                        placeholder="Enter new password"
-                    >
+                    <input type="password" id="newPassword"
+                           placeholder="Enter new password">
                 </div>
 
                 <div class="info-box">
-                    <label for="confirmPassword">Confirm New Password</label>
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Confirm new password"
-                    >
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm new password">
                 </div>
 
                 <button class="btn primary-btn" id="changePassword">
@@ -265,15 +249,13 @@
 
                 <h2 class="section-title">Account Settings</h2>
 
-                <button
-                    class="btn secondary-btn"
-                    onclick="window.location.href='dashboard.html'">
+                <button class="btn secondary-btn"
+                        onclick="location.href='dashboard.html'">
                     Dashboard
                 </button>
 
-                <button
-                    class="btn secondary-btn"
-                    onclick="window.location.href='home.html'">
+                <button class="btn secondary-btn"
+                        onclick="location.href='home.html'">
                     Home
                 </button>
 
@@ -284,40 +266,51 @@
                 <p id="message"></p>
 
             </div>
-
         </div>
-
     </div>
 
-    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
 
     <script>
+        const client = window.supabaseClient;
+
         let currentUser = null;
 
         const loading = document.getElementById("loading");
         const profileContent = document.getElementById("profileContent");
         const message = document.getElementById("message");
 
-        // LOAD CURRENT USER PROFILE
+        function showMessage(text, success = false) {
+            message.textContent = text;
+            message.style.color = success ? "#22c55e" : "#f87171";
+        }
+
+        function getFallbackName(user) {
+            return user.user_metadata?.full_name ||
+                   user.user_metadata?.name ||
+                   user.email?.split("@")[0] ||
+                   "Student";
+        }
+
+        // LOAD PROFILE OF CURRENT AUTHENTICATED USER
         async function loadProfile() {
             try {
-                const { data: authData, error: authError } =
-                    await window.supabaseClient.auth.getUser();
+                // Always get the actual authenticated user
+                const { data, error } = await client.auth.getUser();
 
-                if (authError || !authData.user) {
-                    window.location.href = "login.html";
+                if (error || !data.user) {
+                    window.location.replace("login.html");
                     return;
                 }
 
-                currentUser = authData.user;
+                currentUser = data.user;
 
-                // Get only this user's profile
+                // Fetch only the profile belonging to this user's ID
                 const { data: profile, error: profileError } =
-                    await window.supabaseClient
+                    await client
                         .from("profiles")
-                        .select("full_name, email, created_at")
+                        .select("id, full_name, email, created_at")
                         .eq("id", currentUser.id)
                         .maybeSingle();
 
@@ -325,13 +318,14 @@
                     throw profileError;
                 }
 
+                // Use the current user's information as fallback
                 const fullName =
-                    profile?.full_name ||
-                    currentUser.user_metadata?.full_name ||
-                    currentUser.email.split("@")[0];
+                    profile?.full_name?.trim() ||
+                    getFallbackName(currentUser);
 
-                // Display current authenticated user's information
-                document.getElementById("displayName").textContent = fullName;
+                document.getElementById("displayName").textContent =
+                    fullName;
+
                 document.getElementById("displayEmail").textContent =
                     currentUser.email;
 
@@ -339,7 +333,9 @@
                     currentUser.id;
 
                 document.getElementById("displayDate").textContent =
-                    new Date(currentUser.created_at).toLocaleDateString();
+                    currentUser.created_at
+                        ? new Date(currentUser.created_at).toLocaleDateString()
+                        : "Unavailable";
 
                 document.getElementById("fullName").value = fullName;
 
@@ -350,69 +346,98 @@
                 profileContent.style.display = "block";
 
             } catch (error) {
-                loading.textContent = "Error loading profile: " + error.message;
+                loading.textContent =
+                    "Unable to load profile: " + error.message;
             }
         }
 
-        // SAVE PROFILE
-        document.getElementById("saveProfile").addEventListener("click",
-            async function () {
+        // VERIFY USER BEFORE ANY PROFILE UPDATE
+        async function verifyCurrentUser() {
+            const { data, error } = await client.auth.getUser();
 
-                if (!currentUser) return;
+            if (error || !data.user) {
+                window.location.replace("login.html");
+                return null;
+            }
 
-                const name = document.getElementById("fullName").value.trim();
+            // Ensure the active account hasn't changed
+            if (currentUser && data.user.id !== currentUser.id) {
+                window.location.reload();
+                return null;
+            }
+
+            currentUser = data.user;
+            return currentUser;
+        }
+
+        // SAVE NAME TO CURRENT USER PROFILE
+        document.getElementById("saveProfile").addEventListener(
+            "click", async function () {
+
+                const button = this;
+                const name = document.getElementById("fullName")
+                    .value.trim();
 
                 if (name.length < 2) {
-                    message.textContent = "Please enter a valid name.";
+                    showMessage("Please enter a valid name.");
                     return;
                 }
 
-                message.textContent = "Saving profile...";
+                button.disabled = true;
+                button.textContent = "Saving...";
 
                 try {
-                    // Update Supabase Auth metadata
+                    const user = await verifyCurrentUser();
+
+                    if (!user) return;
+
+                    // Update Supabase authentication metadata
                     const { error: authError } =
-                        await window.supabaseClient.auth.updateUser({
+                        await client.auth.updateUser({
                             data: {
                                 full_name: name
                             }
                         });
 
-                    if (authError) {
-                        throw authError;
-                    }
+                    if (authError) throw authError;
 
-                    // Save profile using the logged-in user's ID
-                    const { error: profileError } =
-                        await window.supabaseClient
+                    // Save the profile under THIS user's UUID
+                    const { error: dbError } =
+                        await client
                             .from("profiles")
                             .upsert({
-                                id: currentUser.id,
+                                id: user.id,
                                 full_name: name,
-                                email: currentUser.email,
+                                email: user.email,
                                 updated_at: new Date().toISOString()
+                            }, {
+                                onConflict: "id"
                             });
 
-                    if (profileError) {
-                        throw profileError;
-                    }
+                    if (dbError) throw dbError;
 
-                    document.getElementById("displayName").textContent = name;
+                    document.getElementById("displayName").textContent =
+                        name;
 
                     document.getElementById("avatar").textContent =
                         name.charAt(0).toUpperCase();
 
-                    message.textContent = "Profile updated successfully!";
+                    showMessage("Profile updated successfully!", true);
 
                 } catch (error) {
-                    message.textContent = "Error: " + error.message;
+                    showMessage("Save failed: " + error.message);
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Save Profile";
                 }
             }
         );
 
         // CHANGE PASSWORD
-        document.getElementById("changePassword").addEventListener("click",
-            async function () {
+        document.getElementById("changePassword").addEventListener(
+            "click", async function () {
+
+                const button = this;
 
                 const password =
                     document.getElementById("newPassword").value;
@@ -421,56 +446,64 @@
                     document.getElementById("confirmPassword").value;
 
                 if (password.length < 6) {
-                    message.textContent =
-                        "Password must contain at least 6 characters.";
+                    showMessage("Password must contain at least 6 characters.");
                     return;
                 }
 
                 if (password !== confirmPassword) {
-                    message.textContent = "Passwords do not match.";
+                    showMessage("Passwords do not match.");
                     return;
                 }
 
-                message.textContent = "Updating password...";
+                button.disabled = true;
+                button.textContent = "Updating...";
 
                 try {
-                    const { error } =
-                        await window.supabaseClient.auth.updateUser({
-                            password: password
-                        });
+                    const user = await verifyCurrentUser();
 
-                    if (error) {
-                        throw error;
-                    }
+                    if (!user) return;
+
+                    const { error } = await client.auth.updateUser({
+                        password: password
+                    });
+
+                    if (error) throw error;
 
                     document.getElementById("newPassword").value = "";
                     document.getElementById("confirmPassword").value = "";
 
-                    message.textContent = "Password updated successfully!";
+                    showMessage("Password updated successfully!", true);
 
                 } catch (error) {
-                    message.textContent = "Error: " + error.message;
+                    showMessage("Password update failed: " + error.message);
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Update Password";
                 }
             }
         );
 
         // LOGOUT
-        document.getElementById("logoutBtn").addEventListener("click",
-            async function () {
+        document.getElementById("logoutBtn").addEventListener(
+            "click", async function () {
 
-                const { error } =
-                    await window.supabaseClient.auth.signOut();
+                this.disabled = true;
+                this.textContent = "Logging Out...";
+
+                const { error } = await client.auth.signOut();
 
                 if (error) {
-                    message.textContent = error.message;
+                    showMessage("Logout failed: " + error.message);
+                    this.disabled = false;
+                    this.textContent = "Logout";
                     return;
                 }
 
-                window.location.href = "login.html";
+                window.location.replace("login.html");
             }
         );
 
-        // START
+        // START PROFILE
         loadProfile();
     </script>
 

@@ -979,3 +979,32 @@ a:hover{
 .extra-card h3 {
     color: #38bdf8;
 }
+.lesson-complete-btn {
+    display: block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lesson-complete-btn:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+.lesson-complete-btn.completed {
+    background: #16a34a;
+    cursor: default;
+}
+
+.lesson-progress-message {
+    color: #38bdf8;
+    margin-top: 10px;
+    font-size: 14px;
+}

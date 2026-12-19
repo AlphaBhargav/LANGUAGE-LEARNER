@@ -2,585 +2,614 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Language Learner</title>
 
-    <title>My Profile | Language Learner</title>
+<link rel="stylesheet" href="2.css">
 
-    <link rel="stylesheet" href="2.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #0f172a;
-            color: white;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-        }
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
 
-        .navbar {
-            background: #111c32;
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+/* SIDEBAR */
 
-        .navbar h2 {
-            color: #38bdf8;
-        }
+.sidebar {
+    width: 250px;
+    background: #111c32;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
 
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 14px;
-        }
+.logo {
+    color: #38bdf8;
+    font-size: 23px;
+    margin-bottom: 40px;
+}
 
-        .navbar a:hover {
-            color: #38bdf8;
-        }
+.sidebar a {
+    display: block;
+    padding: 15px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: #cbd5e1;
+    border-radius: 10px;
+    transition: 0.3s;
+}
 
-        .page-header {
-            text-align: center;
-            padding: 40px 20px 20px;
-        }
+.sidebar a:hover,
+.sidebar a.active {
+    background: #1e293b;
+    color: #38bdf8;
+}
 
-        .page-header h1 {
-            color: #38bdf8;
-            margin-bottom: 10px;
-        }
+/* MAIN */
 
-        .page-header p {
-            color: #94a3b8;
-        }
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 35px;
+}
 
-        .profile-container {
-            width: 90%;
-            max-width: 850px;
-            margin: 25px auto 60px;
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 25px;
-        }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
 
-        .profile-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 18px;
-            padding: 30px;
-        }
+.topbar h1 {
+    font-size: 28px;
+}
 
-        .profile-left {
-            text-align: center;
-        }
+.topbar p {
+    color: #94a3b8;
+    margin-top: 8px;
+}
 
-        .avatar {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, #38bdf8, #818cf8);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 55px;
-            margin: 0 auto 20px;
-        }
+.profile-btn {
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: 1px solid #334155;
+}
 
-        .profile-left h2 {
-            color: #38bdf8;
-            margin-bottom: 10px;
-            word-break: break-word;
-        }
+/* WELCOME */
 
-        .profile-left p {
-            color: #94a3b8;
-            font-size: 14px;
-            word-break: break-word;
-        }
+.welcome {
+    background: linear-gradient(120deg, #0c4a6e, #312e81);
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
 
-        .badge {
-            display: inline-block;
-            background: #0c4a6e;
-            color: #7dd3fc;
-            padding: 8px 15px;
-            border-radius: 20px;
-            margin-top: 20px;
-            font-size: 13px;
-        }
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
 
-        .details-title {
-            color: #38bdf8;
-            margin-bottom: 25px;
-        }
+.welcome p {
+    color: #dbeafe;
+    line-height: 1.6;
+}
 
-        .detail-item {
-            margin-bottom: 22px;
-        }
+/* STATS */
 
-        .detail-item label {
-            display: block;
-            color: #94a3b8;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
 
-        .detail-item p {
-            background: #334155;
-            padding: 13px;
-            border-radius: 8px;
-            word-break: break-word;
-            font-size: 14px;
-        }
+.stat-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
 
-        input {
-            width: 100%;
-            padding: 13px;
-            background: #334155;
-            color: white;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            outline: none;
-        }
+.stat-card p {
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
 
-        input:focus {
-            border-color: #38bdf8;
-        }
+.stat-card h2 {
+    color: #38bdf8;
+    font-size: 30px;
+}
 
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
-        }
+/* PROGRESS */
 
-        button {
-            padding: 12px 20px;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.progress-card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+    border: 1px solid #334155;
+}
 
-        .primary-btn {
-            background: #38bdf8;
-            color: #0f172a;
-        }
+.progress-card h2 {
+    margin-bottom: 15px;
+    color: #38bdf8;
+}
 
-        .primary-btn:hover {
-            background: #0ea5e9;
-        }
+.progress-card p {
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
 
-        .secondary-btn {
-            background: #334155;
-            color: white;
-        }
+.progress-bar {
+    background: #334155;
+    height: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+}
 
-        .secondary-btn:hover {
-            background: #475569;
-        }
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    transition: 0.5s;
+}
 
-        .danger-btn {
-            background: #dc2626;
-            color: white;
-        }
+.progress-text {
+    margin-top: 15px;
+    color: #38bdf8;
+}
 
-        .danger-btn:hover {
-            background: #b91c1c;
-        }
+/* LANGUAGES */
 
-        .password-section {
-            width: 90%;
-            max-width: 850px;
-            margin: 0 auto 50px;
-        }
+.section-title {
+    margin-bottom: 20px;
+    font-size: 25px;
+}
 
-        .password-section h2 {
-            color: #38bdf8;
-            margin-bottom: 20px;
-        }
+.languages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
 
-        .password-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            padding: 30px;
-            border-radius: 18px;
-        }
+.language-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+    transition: 0.3s;
+}
 
-        .password-card input {
-            margin: 10px 0 18px;
-        }
+.language-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
 
-        .message {
-            margin-top: 15px;
-            color: #38bdf8;
-            font-size: 14px;
-            word-break: break-word;
-        }
+.language-card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
 
-        footer {
-            background: #111c32;
-            padding: 22px;
-            text-align: center;
-            color: #94a3b8;
-        }
+.language-card p {
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
 
-        @media(max-width: 700px) {
-            .profile-container {
-                grid-template-columns: 1fr;
-            }
+.language-card a {
+    display: inline-block;
+    background: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
 
-            .navbar {
-                justify-content: center;
-                text-align: center;
-            }
+/* ACTIVITY */
 
-            .navbar a {
-                margin: 8px;
-            }
+.activity {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 35px;
+}
 
-            .buttons {
-                flex-direction: column;
-            }
+.activity h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
 
-            button {
-                width: 100%;
-            }
-        }
-    </style>
+.activity p {
+    color: #94a3b8;
+    line-height: 1.8;
+}
+
+.message {
+    color: #38bdf8;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.logout-btn {
+    display: block;
+    margin-top: 20px;
+    padding: 12px 15px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    text-align: left;
+    font-size: 15px;
+    font-weight: normal;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+    .stats,
+    .languages {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar a {
+        display: inline-block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats,
+    .languages {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<div class="dashboard">
 
-    <nav class="navbar">
+<!-- SIDEBAR -->
 
-        <h2>Language Learner</h2>
+<aside class="sidebar">
 
-        <div>
-            <a href="home.html">🏠 Home</a>
-            <a href="dashboard.html">📊 Dashboard</a>
-            <a href="languages.html">💻 Languages</a>
-            <a href="roadmap.html">🛣️ Roadmap</a>
-        </div>
+<h2 class="logo">💻 Language Learner</h2>
 
-    </nav>
+<a href="home.html">🏠 Home</a>
+<a href="dashboard.html" class="active">📊 Dashboard</a>
+<a href="languages.html">💻 Languages</a>
+<a href="roadmap.html">🛣️ Roadmap</a>
+<a href="profile.html">👤 My Profile</a>
 
-    <!-- HEADER -->
+<button class="logout-btn" id="logoutBtn">
+🚪 Logout
+</button>
 
-    <header class="page-header">
+</aside>
 
-        <h1>👤 My Profile</h1>
+<!-- MAIN DASHBOARD -->
 
-        <p>Manage your Language Learner account</p>
+<main class="main">
 
-    </header>
+<header class="topbar">
 
-    <!-- PROFILE -->
+<div>
+<h1>Student Dashboard</h1>
+<p>Your personal coding learning space</p>
+</div>
 
-    <main>
+<a href="profile.html" class="profile-btn">
+👤 My Profile
+</a>
 
-        <section class="profile-container">
+</header>
 
-            <!-- LEFT CARD -->
+<!-- WELCOME -->
 
-            <div class="profile-card profile-left">
+<section class="welcome">
 
-                <div class="avatar" id="avatar">
-                    👤
-                </div>
+<h2>Welcome back, <span id="studentName">Student</span>! 👋</h2>
 
-                <h2 id="displayName">
-                    Loading...
-                </h2>
+<p>
+Continue your coding journey, explore new programming languages
+and improve your skills every day.
+</p>
 
-                <p id="displayEmail">
-                    Loading email...
-                </p>
+</section>
 
-                <div class="badge">
-                    🎓 Language Learner Student
-                </div>
+<!-- STATISTICS -->
 
-            </div>
+<section class="stats">
 
-            <!-- RIGHT CARD -->
+<div class="stat-card">
+<p>📚 Completed Lessons</p>
+<h2 id="completedLessons">0</h2>
+</div>
 
-            <div class="profile-card">
+<div class="stat-card">
+<p>💻 Languages Started</p>
+<h2 id="languagesStarted">0</h2>
+</div>
 
-                <h2 class="details-title">
-                    Account Information
-                </h2>
+<div class="stat-card">
+<p>🎯 Learning Goal</p>
+<h2 id="goalProgress">0 / 10</h2>
+</div>
 
-                <div class="detail-item">
-                    <label>Full Name</label>
-                    <input type="text" id="fullName"
-                           placeholder="Enter your full name">
-                </div>
+</section>
 
-                <div class="detail-item">
-                    <label>Email Address</label>
-                    <p id="email">Loading...</p>
-                </div>
+<!-- PROGRESS -->
 
-                <div class="detail-item">
-                    <label>User ID</label>
-                    <p id="userId">Loading...</p>
-                </div>
+<section class="progress-card">
 
-                <div class="detail-item">
-                    <label>Account Created</label>
-                    <p id="createdAt">Loading...</p>
-                </div>
+<h2>🚀 Learning Progress</h2>
 
-                <div class="buttons">
+<p>
+Your progress toward completing 10 lessons.
+</p>
 
-                    <button class="primary-btn" id="saveBtn">
-                        💾 Save Profile
-                    </button>
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
 
-                    <button class="secondary-btn"
-                            onclick="window.location.href='dashboard.html'">
-                        📊 Dashboard
-                    </button>
+<div class="progress-text" id="progressText">
+0% completed
+</div>
 
-                    <button class="danger-btn" id="logoutBtn">
-                        🚪 Logout
-                    </button>
+</section>
 
-                </div>
+<!-- LANGUAGES -->
 
-                <p class="message" id="profileMessage"></p>
+<h2 class="section-title">Explore Programming Languages</h2>
 
-            </div>
+<section class="languages">
 
-        </section>
+<div class="language-card">
+<h3>🐍 Python</h3>
+<p>Learn Python basics, logic and programming fundamentals.</p>
+<a href="languages.html">Start Learning</a>
+</div>
 
-        <!-- PASSWORD SECTION -->
+<div class="language-card">
+<h3>☕ Java</h3>
+<p>Explore Java programming and object-oriented concepts.</p>
+<a href="languages.html">Start Learning</a>
+</div>
 
-        <section class="password-section">
+<div class="language-card">
+<h3>⚙️ C Programming</h3>
+<p>Build strong programming foundations using C.</p>
+<a href="languages.html">Start Learning</a>
+</div>
 
-            <h2>🔐 Change Password</h2>
+<div class="language-card">
+<h3>🌐 HTML</h3>
+<p>Learn to create websites using HTML elements.</p>
+<a href="languages.html">Start Learning</a>
+</div>
 
-            <div class="password-card">
+<div class="language-card">
+<h3>🎨 CSS</h3>
+<p>Design beautiful websites with CSS styling.</p>
+<a href="languages.html">Start Learning</a>
+</div>
 
-                <label>New Password</label>
+<div class="language-card">
+<h3>⚡ JavaScript</h3>
+<p>Make websites interactive with JavaScript.</p>
+<a href="languages.html">Start Learning</a>
+</div>
 
-                <input type="password"
-                       id="newPassword"
-                       placeholder="Enter new password"
-                       minlength="6">
+</section>
 
-                <label>Confirm New Password</label>
+<!-- ACTIVITY -->
 
-                <input type="password"
-                       id="confirmPassword"
-                       placeholder="Confirm new password"
-                       minlength="6">
+<section class="activity">
 
-                <button class="primary-btn" id="changePasswordBtn">
-                    🔒 Update Password
-                </button>
+<h2>📈 Learning Activity</h2>
 
-                <p class="message" id="passwordMessage"></p>
+<p id="activityText">
+Your completed lessons will appear here after your progress is saved.
+</p>
 
-            </div>
+<p class="message" id="dashboardMessage">
+Loading your dashboard...
+</p>
 
-        </section>
+</section>
 
-    </main>
+</main>
+</div>
 
-    <!-- FOOTER -->
+<!-- SUPABASE -->
 
-    <footer>
-        <p>© 2026 Language Learner | Learn. Practice. Grow.</p>
-    </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
-    <!-- SUPABASE -->
+<script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase.js"></script>
+async function loadDashboard() {
 
-    <script>
+    const client = window.supabaseClient;
 
-        let currentUser = null;
+    if (!client) {
+        document.getElementById("dashboardMessage").textContent =
+        "Supabase connection not found. Check supabase.js";
+        return;
+    }
 
-        async function loadProfile() {
+    // GET CURRENT LOGGED-IN USER
 
-            const message =
-                document.getElementById("profileMessage");
+    const { data: { user }, error: authError } =
+        await client.auth.getUser();
 
-            const { data: { user }, error: authError } =
-                await window.supabaseClient.auth.getUser();
+    if (authError || !user) {
+        window.location.href = "login.html";
+        return;
+    }
 
-            if (authError || !user) {
-                window.location.href = "login.html";
-                return;
-            }
+    // LOAD USER NAME
 
-            currentUser = user;
+    let name = user.user_metadata?.full_name || "Student";
 
-            document.getElementById("displayEmail").textContent =
-                user.email || "";
+    const { data: profile, error: profileError } =
+        await client
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .maybeSingle();
 
-            document.getElementById("email").textContent =
-                user.email || "";
+    if (!profileError && profile?.full_name) {
+        name = profile.full_name;
+    }
 
-            document.getElementById("userId").textContent =
-                user.id;
+    document.getElementById("studentName").textContent = name;
 
-            document.getElementById("createdAt").textContent =
-                new Date(user.created_at).toLocaleString();
+    // LOAD THIS USER'S LEARNING PROGRESS
 
-            const { data, error } = await window.supabaseClient
-                .from("profiles")
-                .select("full_name")
-                .eq("id", user.id)
-                .maybeSingle();
+    const { data: lessons, error } =
+        await client
+        .from("learning_progress")
+        .select("language, lesson_name, completed, completed_at")
+        .eq("user_id", user.id)
+        .eq("completed", true);
 
-            if (error) {
-                message.textContent =
-                    "Could not load profile: " + error.message;
-                return;
-            }
+    if (error) {
+        document.getElementById("dashboardMessage").textContent =
+        "Could not load progress: " + error.message;
+        return;
+    }
 
-            const name =
-                data?.full_name ||
-                user.user_metadata?.full_name ||
-                "";
+    const completedCount = lessons.length;
 
-            document.getElementById("fullName").value = name;
+    const languages = [
+        ...new Set(lessons.map(item => item.language))
+    ];
 
-            document.getElementById("displayName").textContent =
-                name || "Language Learner";
+    const goal = 10;
 
-            document.getElementById("avatar").textContent =
-                name ? name.charAt(0).toUpperCase() : "👤";
-        }
+    const percentage = Math.min(
+        Math.round((completedCount / goal) * 100),
+        100
+    );
 
-        // SAVE PROFILE
+    // UPDATE STATISTICS
 
-        document.getElementById("saveBtn")
-        .addEventListener("click", async function() {
+    document.getElementById("completedLessons").textContent =
+        completedCount;
 
-            const name =
-                document.getElementById("fullName").value.trim();
+    document.getElementById("languagesStarted").textContent =
+        languages.length;
 
-            const message =
-                document.getElementById("profileMessage");
+    document.getElementById("goalProgress").textContent =
+        completedCount + " / " + goal;
 
-            if (!name) {
-                message.textContent = "Please enter your name.";
-                return;
-            }
+    // UPDATE PROGRESS BAR
 
-            if (!currentUser) {
-                message.textContent = "Please login again.";
-                return;
-            }
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
 
-            const { error } = await window.supabaseClient
-                .from("profiles")
-                .update({
-                    full_name: name,
-                    updated_at: new Date().toISOString()
-                })
-                .eq("id", currentUser.id);
+    document.getElementById("progressText").textContent =
+        percentage + "% completed";
 
-            if (error) {
-                message.textContent =
-                    "Error saving profile: " + error.message;
-                return;
-            }
+    // UPDATE ACTIVITY
 
-            await window.supabaseClient.auth.updateUser({
-                data: {
-                    full_name: name
-                }
-            });
+    if (completedCount > 0) {
 
-            document.getElementById("displayName").textContent =
-                name;
+        const latest = lessons.sort(
+            (a, b) =>
+            new Date(b.completed_at) - new Date(a.completed_at)
+        )[0];
 
-            document.getElementById("avatar").textContent =
-                name.charAt(0).toUpperCase();
+        document.getElementById("activityText").textContent =
+        "You have completed " + completedCount +
+        " lessons across " + languages.length +
+        " programming languages. Keep learning!";
 
-            message.textContent =
-                "✅ Profile updated successfully!";
-        });
+        document.getElementById("dashboardMessage").textContent =
+        "Latest completed lesson: " +
+        latest.lesson_name + " (" + latest.language + ")";
 
-        // CHANGE PASSWORD
+    } else {
 
-        document.getElementById("changePasswordBtn")
-        .addEventListener("click", async function() {
+        document.getElementById("activityText").textContent =
+        "You haven't completed any lessons yet. Start learning a language to build your progress!";
 
-            const password =
-                document.getElementById("newPassword").value;
+        document.getElementById("dashboardMessage").textContent =
+        "Your progress will update when lessons are saved in Supabase.";
+    }
 
-            const confirm =
-                document.getElementById("confirmPassword").value;
+}
 
-            const message =
-                document.getElementById("passwordMessage");
+// LOGOUT
 
-            if (password.length < 6) {
-                message.textContent =
-                    "Password must be at least 6 characters.";
-                return;
-            }
+document.getElementById("logoutBtn")
+.addEventListener("click", async function() {
 
-            if (password !== confirm) {
-                message.textContent =
-                    "Passwords do not match.";
-                return;
-            }
+    const { error } =
+        await window.supabaseClient.auth.signOut();
 
-            const { error } =
-                await window.supabaseClient.auth.updateUser({
-                    password: password
-                });
+    if (error) {
+        alert(error.message);
+        return;
+    }
 
-            if (error) {
-                message.textContent =
-                    "Error: " + error.message;
-                return;
-            }
+    window.location.href = "login.html";
 
-            message.textContent =
-                "✅ Password updated successfully!";
+});
 
-            document.getElementById("newPassword").value = "";
-            document.getElementById("confirmPassword").value = "";
-        });
+// LOAD DASHBOARD
 
-        // LOGOUT
+loadDashboard();
 
-        document.getElementById("logoutBtn")
-        .addEventListener("click", async function() {
-
-            const { error } =
-                await window.supabaseClient.auth.signOut();
-
-            if (error) {
-                alert(error.message);
-                return;
-            }
-
-            window.location.href = "login.html";
-        });
-
-        loadProfile();
-
-    </script>
+</script>
 
 </body>
 </html>

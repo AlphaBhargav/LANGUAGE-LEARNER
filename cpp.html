@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn C++ Programming | Language Learner</title>
+    <link rel="stylesheet" href="2.css">
+    <style>
+        body { background:#0f172a; color:#e2e8f0; font-family:Arial,sans-serif; line-height:1.7; padding:20px; }
+        header, main section, footer { max-width:1000px; margin:0 auto; }
+        header { padding:20px 0; }
+        h1,h2 { color:#38bdf8; }
+        h3 { color:#a5f3fc; }
+        section { background:#111c32; border:1px solid #334155; border-radius:14px; padding:22px; margin:22px auto; }
+        hr { border:0; border-top:1px solid #334155; margin:25px auto; max-width:1000px; }
+        pre { background:#1e293b; color:#38bdf8; padding:16px; border-radius:10px; overflow-x:auto; white-space:pre; }
+        .output { color:#4ade80; }
+        a { color:#fde047; }
+        li { margin:5px 0; }
+        .note { color:#cbd5e1; background:#0f172a; padding:12px; border-left:4px solid #38bdf8; border-radius:6px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>C++ PROGRAMMING</h1>
+    <p>Complete Beginner-to-Intermediate Guide to C++</p>
+    <p>Learn programming fundamentals, object-oriented programming and modern C++ concepts.</p>
+    <hr>
+    <a href="home.html">← Back to Home</a>
+</header>
+
+<main>
+<section>
+<h2>1. Introduction to C++</h2>
+<p>C++ is a general-purpose programming language created by Bjarne Stroustrup. It extends C with features such as classes, objects, templates and stronger abstractions.</p>
+<h3>Uses of C++</h3>
+<ul><li>Game development</li><li>Desktop applications</li><li>System software</li><li>High-performance applications</li><li>Graphics and simulation</li><li>Embedded and robotics projects</li></ul>
+</section>
+
+<section>
+<h2>2. Features of C++</h2>
+<ul><li>Supports procedural and object-oriented programming.</li><li>Offers classes, objects and inheritance.</li><li>Supports function and operator overloading.</li><li>Provides templates and the Standard Template Library (STL).</li><li>Supports pointers and references.</li><li>Can be used to create efficient applications.</li><li>Supports exception handling.</li></ul>
+</section>
+
+<section>
+<h2>3. Your First C++ Program</h2>
+<p>The <code>cout</code> stream displays output. The <code>iostream</code> header provides standard input and output streams.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello World!" &lt;&lt; endl;
+    cout &lt;&lt; "Welcome to C++ Programming";
+    return 0;
+}</pre>
+<h3>Output</h3><pre class="output">Hello World!
+Welcome to C++ Programming</pre>
+<ul><li><code>#include &lt;iostream&gt;</code> includes input/output features.</li><li><code>main()</code> is where program execution begins.</li><li><code>cout</code> prints information.</li><li><code>endl</code> moves to a new line.</li><li><code>return 0</code> indicates successful completion.</li></ul>
+</section>
+
+<section>
+<h2>4. Comments in C++</h2>
+<p>Comments help explain code and are ignored by the compiler.</p>
+<h3>Single-line comment</h3><pre>// This is a comment
+cout &lt;&lt; "Hello";</pre>
+<h3>Multi-line comment</h3><pre>/*
+This comment uses
+multiple lines.
+*/</pre>
+</section>
+
+<section>
+<h2>5. Variables and Data Types</h2>
+<p>A variable is a named location used to store a value. C++ requires a data type for each variable.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int age = 17;
+    float marks = 92.5f;
+    double pi = 3.141592;
+    char grade = 'A';
+    bool passed = true;
+    string name = "Student";
+
+    cout &lt;&lt; name &lt;&lt; endl;
+    cout &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; marks &lt;&lt; endl;
+    cout &lt;&lt; grade &lt;&lt; endl;
+    cout &lt;&lt; passed &lt;&lt; endl;
+    return 0;
+}</pre>
+<h3>Common types</h3><ul><li><code>int</code> - whole numbers</li><li><code>float</code> and <code>double</code> - decimal values</li><li><code>char</code> - one character</li><li><code>bool</code> - true or false</li><li><code>string</code> - text (from the string library)</li></ul>
+</section>
+
+<section>
+<h2>6. Constants and Type Conversion</h2>
+<p>Use <code>const</code> for a value that should not be reassigned.</p>
+<pre>const double PI = 3.14159;
+int count = 5;
+double result = static_cast&lt;double&gt;(count);
+
+cout &lt;&lt; PI &lt;&lt; endl;
+cout &lt;&lt; result;</pre>
+<p class="note">Prefer explicit conversions such as <code>static_cast&lt;double&gt;</code> when converting between types.</p>
+</section>
+
+<section>
+<h2>7. Input and Output using cin and cout</h2>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+
+    cout &lt;&lt; "Enter your name: ";
+    cin &gt;&gt; name;
+    cout &lt;&lt; "Enter your age: ";
+    cin &gt;&gt; age;
+
+    cout &lt;&lt; "Hello " &lt;&lt; name &lt;&lt; ", age " &lt;&lt; age;
+    return 0;
+}</pre>
+<p><code>cin</code> reads input, while <code>cout</code> displays output. The extraction operator <code>&gt;&gt;</code> reads values separated by whitespace.</p>
+</section>
+
+<section>
+<h2>8. Operators in C++</h2>
+<h3>Arithmetic</h3><ul><li><code>+ - * / %</code> - arithmetic operations</li></ul>
+<h3>Comparison</h3><ul><li><code>== != &gt; &lt; &gt;= &lt;=</code> - compare values</li></ul>
+<h3>Logical</h3><ul><li><code>&amp;&amp;</code> - AND</li><li><code>||</code> - OR</li><li><code>!</code> - NOT</li></ul>
+<h3>Assignment and update</h3><ul><li><code>=, +=, -=, *=, /=</code></li><li><code>++, --</code> increment or decrement</li></ul>
+<pre>int a = 10, b = 3;
+cout &lt;&lt; a + b &lt;&lt; endl;
+cout &lt;&lt; a / b &lt;&lt; endl; // Integer division
+cout &lt;&lt; a % b;</pre>
+</section>
+
+<section>
+<h2>9. Conditional Statements</h2>
+<h3>if-else</h3><pre>int marks = 82;
+if (marks &gt;= 90) {
+    cout &lt;&lt; "Grade A";
+} else if (marks &gt;= 75) {
+    cout &lt;&lt; "Grade B";
+} else {
+    cout &lt;&lt; "Keep practising";
+}</pre>
+<h3>switch</h3><pre>int choice = 2;
+switch (choice) {
+    case 1: cout &lt;&lt; "Start"; break;
+    case 2: cout &lt;&lt; "Settings"; break;
+    default: cout &lt;&lt; "Invalid choice";
+}</pre>
+</section>
+
+<section>
+<h2>10. Loops in C++</h2>
+<h3>for loop</h3><pre>for (int i = 1; i &lt;= 5; i++) {
+    cout &lt;&lt; i &lt;&lt; endl;
+}</pre>
+<h3>while loop</h3><pre>int i = 1;
+while (i &lt;= 5) {
+    cout &lt;&lt; i &lt;&lt; endl;
+    i++;
+}</pre>
+<h3>do-while loop</h3><pre>int n = 1;
+do {
+    cout &lt;&lt; n &lt;&lt; endl;
+    n++;
+} while (n &lt;= 5);</pre>
+<p><code>break</code> exits a loop, and <code>continue</code> skips to the next iteration.</p>
+</section>
+
+<section>
+<h2>11. Functions</h2>
+<p>Functions are reusable blocks of code. C++ supports function overloading: multiple functions can share a name if their parameter lists differ.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int add(int a, int b) {
+    return a + b;
+}
+double add(double a, double b) {
+    return a + b;
+}
+
+int main() {
+    cout &lt;&lt; add(4, 5) &lt;&lt; endl;
+    cout &lt;&lt; add(2.5, 3.2);
+    return 0;
+}</pre>
+</section>
+
+<section>
+<h2>12. Recursion</h2>
+<p>Recursion occurs when a function calls itself. A base condition prevents endless calls.</p>
+<pre>int factorial(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    cout &lt;&lt; factorial(5); // 120
+}</pre>
+</section>
+
+<section>
+<h2>13. Arrays</h2>
+<p>An array stores multiple values of the same type. Indexing starts at zero.</p>
+<pre>int marks[5] = {80, 85, 90, 75, 95};
+for (int i = 0; i &lt; 5; i++) {
+    cout &lt;&lt; marks[i] &lt;&lt; endl;
+}</pre>
+<h3>Two-dimensional array</h3><pre>int matrix[2][2] = {{1, 2}, {3, 4}};
+cout &lt;&lt; matrix[1][0]; // 3</pre>
+</section>
+
+<section>
+<h2>14. Strings in C++</h2>
+<p>The <code>string</code> type makes text easier to work with than a C-style character array.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string first = "Hello";
+    string second = " C++";
+    string message = first + second;
+
+    cout &lt;&lt; message &lt;&lt; endl;
+    cout &lt;&lt; message.length();
+    return 0;
+}</pre>
+<h3>Useful string operations</h3><ul><li><code>length()</code> or <code>size()</code> - text length</li><li><code>append()</code> - add text</li><li><code>substr()</code> - get part of a string</li><li><code>find()</code> - search for text</li><li><code>getline(cin, text)</code> - read a full line</li></ul>
+</section>
+
+<section>
+<h2>15. Pointers</h2>
+<p>A pointer stores the memory address of another object. Use valid pointers carefully.</p>
+<pre>int number = 25;
+int* ptr = &amp;number;
+
+cout &lt;&lt; number &lt;&lt; endl;
+cout &lt;&lt; *ptr &lt;&lt; endl; // Value at the address</pre>
+<ul><li><code>&amp;</code> gets an object's address.</li><li><code>*</code> dereferences a pointer.</li><li><code>nullptr</code> represents a null pointer.</li></ul>
+</section>
+
+<section>
+<h2>16. References</h2>
+<p>A reference is another name for an existing variable. It can be useful for passing values to functions without copying them.</p>
+<pre>void increase(int&amp; value) {
+    value++;
+}
+
+int main() {
+    int number = 10;
+    increase(number);
+    cout &lt;&lt; number; // 11
+}</pre>
+</section>
+
+<section>
+<h2>17. Classes and Objects</h2>
+<p>A class defines a type containing data and functions. An object is an instance of that class.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+public:
+    string name;
+    int marks;
+
+    void display() {
+        cout &lt;&lt; name &lt;&lt; " scored " &lt;&lt; marks;
+    }
+};
+
+int main() {
+    Student s1;
+    s1.name = "Alex";
+    s1.marks = 90;
+    s1.display();
+    return 0;
+}</pre>
+</section>
+
+<section>
+<h2>18. Encapsulation and Access Specifiers</h2>
+<p>Encapsulation keeps data and related functions together and controls how data is accessed.</p>
+<ul><li><code>public</code> - accessible from outside the class</li><li><code>private</code> - accessible within the class and its friends</li><li><code>protected</code> - accessible within the class and derived classes</li></ul>
+<pre>class BankAccount {
+private:
+    double balance = 0;
+public:
+    void deposit(double amount) {
+        if (amount &gt; 0) balance += amount;
+    }
+    double getBalance() const {
+        return balance;
+    }
+};</pre>
+</section>
+
+<section>
+<h2>19. Constructors and Destructors</h2>
+<p>A constructor initializes an object. A destructor runs when the object is destroyed.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Box {
+public:
+    int width;
+    Box(int w) : width(w) {
+        cout &lt;&lt; "Box created" &lt;&lt; endl;
+    }
+    ~Box() {
+        cout &lt;&lt; "Box destroyed" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Box b(10);
+    cout &lt;&lt; b.width;
+}</pre>
+</section>
+
+<section>
+<h2>20. Inheritance</h2>
+<p>Inheritance allows a new class to reuse and extend features of an existing class.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    void eat() {
+        cout &lt;&lt; "Eating" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void bark() {
+        cout &lt;&lt; "Barking" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Dog d;
+    d.eat();
+    d.bark();
+}</pre>
+</section>
+
+<section>
+<h2>21. Polymorphism</h2>
+<p>Polymorphism lets the same interface behave differently for different object types. Virtual functions support runtime polymorphism.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual void draw() {
+        cout &lt;&lt; "Drawing shape";
+    }
+    virtual ~Shape() = default;
+};
+
+class Circle : public Shape {
+public:
+    void draw() override {
+        cout &lt;&lt; "Drawing circle";
+    }
+};
+
+int main() {
+    Circle c;
+    Shape* shape = &amp;c;
+    shape-&gt;draw();
+}</pre>
+</section>
+
+<section>
+<h2>22. Abstraction and Abstract Classes</h2>
+<p>Abstraction exposes the important operations while hiding implementation details. A class with a pure virtual function is abstract and cannot be instantiated directly.</p>
+<pre>class Appliance {
+public:
+    virtual void turnOn() = 0;
+    virtual ~Appliance() = default;
+};
+
+class Fan : public Appliance {
+public:
+    void turnOn() override {
+        cout &lt;&lt; "Fan is on";
+    }
+};</pre>
+</section>
+
+<section>
+<h2>23. Operator Overloading</h2>
+<p>Operator overloading allows operators to work with user-defined types in a meaningful way.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Point {
+public:
+    int x, y;
+    Point(int a, int b) : x(a), y(b) {}
+
+    Point operator+(const Point&amp; other) const {
+        return Point(x + other.x, y + other.y);
+    }
+};
+
+int main() {
+    Point p1(2, 3), p2(4, 5);
+    Point p3 = p1 + p2;
+    cout &lt;&lt; p3.x &lt;&lt; ", " &lt;&lt; p3.y;
+}</pre>
+</section>
+
+<section>
+<h2>24. Templates and STL</h2>
+<p>Templates allow reusable code to work with different data types. The Standard Template Library provides useful containers and algorithms.</p>
+<h3>Function template</h3><pre>template &lt;typename T&gt;
+T maximum(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+cout &lt;&lt; maximum(10, 20);</pre>
+<h3>Vector example</h3><pre>#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+
+vector&lt;int&gt; values = {4, 1, 3, 2};
+sort(values.begin(), values.end());
+
+for (int value : values) {
+    cout &lt;&lt; value &lt;&lt; " ";
+}</pre>
+<h3>Common STL containers</h3><ul><li><code>vector</code> - resizable sequence</li><li><code>array</code> - fixed-size sequence</li><li><code>list</code> - linked sequence</li><li><code>stack</code> - last-in, first-out</li><li><code>queue</code> - first-in, first-out</li><li><code>map</code> - sorted key-value pairs</li><li><code>set</code> - unique sorted values</li></ul>
+</section>
+
+<section>
+<h2>25. Exception Handling</h2>
+<p>Exceptions help handle unusual conditions. Use <code>try</code>, <code>throw</code> and <code>catch</code> to report and handle errors.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+using namespace std;
+
+int main() {
+    int denominator = 0;
+    try {
+        if (denominator == 0) {
+            throw runtime_error("Cannot divide by zero");
+        }
+        cout &lt;&lt; 10 / denominator;
+    } catch (const exception&amp; e) {
+        cout &lt;&lt; e.what();
+    }
+    return 0;
+}</pre>
+</section>
+
+<section>
+<h2>26. File Handling in C++</h2>
+<p>The <code>fstream</code> library provides file streams for reading and writing files.</p>
+<h3>Writing a file</h3><pre>#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    ofstream file("sample.txt");
+    if (file.is_open()) {
+        file &lt;&lt; "Learning C++ file handling";
+        file.close();
+    }
+    return 0;
+}</pre>
+<h3>Reading a file</h3><pre>#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ifstream file("sample.txt");
+    string line;
+    while (getline(file, line)) {
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+</section>
+
+<section>
+<h2>27. C++ Projects and Practice</h2>
+<h3>Beginner projects</h3><ol><li>Console Calculator</li><li>Student Marks Manager</li><li>Number Guessing Game</li><li>Quiz Application</li><li>Contact Book</li><li>Library Management System</li><li>Bank Account Simulator using Classes</li><li>Inventory Manager using STL</li></ol>
+<h3>Practice questions</h3><ol><li>Print Hello World using cout.</li><li>Read two numbers and add them.</li><li>Check whether a number is even or odd.</li><li>Find the largest of three numbers.</li><li>Calculate factorial using recursion.</li><li>Store and display values using a vector.</li><li>Create a Student class with marks and a display method.</li><li>Demonstrate inheritance using Person and Student.</li><li>Overload a function to calculate different numeric sums.</li><li>Write and read text from a file.</li></ol>
+</section>
+
+<section>
+<h2>28. C++ Compilation Basics</h2>
+<p>A C++ source file is commonly saved with a <code>.cpp</code> extension. A compiler translates the source code and links required components to create an executable program.</p>
+<ul><li>Write the source code in a file such as <code>main.cpp</code>.</li><li>Compile using a C++ compiler such as g++ or MSVC.</li><li>Fix compiler errors and warnings.</li><li>Run the generated program and test its output.</li></ul>
+<pre>g++ main.cpp -o main
+./main</pre>
+<p class="note">On Windows, run the generated executable as <code>main.exe</code>. Compiler commands depend on the compiler and terminal setup.</p>
+</section>
+
+<section>
+<h2>29. C++ vs C</h2>
+<ul><li>C is primarily procedural; C++ supports procedural, object-oriented and generic programming.</li><li>C commonly uses <code>printf</code> and <code>scanf</code>; C++ commonly uses <code>cout</code> and <code>cin</code>.</li><li>C++ adds classes, references, function overloading, templates and STL.</li><li>Both languages support functions, arrays, pointers and low-level programming.</li></ul>
+</section>
+
+<section>
+<h2>30. Career Paths and Next Steps</h2>
+<ul><li>C++ Software Developer</li><li>Game Programmer</li><li>Systems Software Engineer</li><li>Embedded Software Developer</li><li>Performance or Graphics Programmer</li></ul>
+<p>Build projects, practise algorithms, understand object-oriented design and keep learning modern C++ features.</p>
+</section>
+</main>
+
+<hr>
+<footer>
+    <h2>THANK YOU!</h2>
+    <p>Keep Learning. Keep Coding. Keep Growing.</p>
+    <a href="home.html">← Return to Home Page</a>
+    <p>&copy; 2026 Language Learner</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script src="language-progress.js"></script>
+</body>
+</html>

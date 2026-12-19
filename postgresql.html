@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostgreSQL Tutorial | LANGUAGE LEARNER</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body data-language="PostgreSQL">
+
+<nav class="navbar">
+    <h2 class="logo">LANGUAGE<span> LEARNER</span></h2>
+    <div class="nav-links">
+        <a href="home.html">HOME</a>
+        <a href="languages.html">PROGRAMMING LANGUAGES</a>
+    </div>
+</nav>
+
+<main class="tutorial-content">
+
+    <h1>POSTGRESQL TUTORIAL</h1>
+    <p>
+        Welcome to the PostgreSQL tutorial! Learn database concepts,
+        SQL commands, tables, relationships, queries, and advanced
+        PostgreSQL features with simple explanations and examples.
+    </p>
+
+    <div class="tutorial-section">
+        <h2>1. Introduction to PostgreSQL</h2>
+        <p>
+            PostgreSQL is a powerful, open-source relational database
+            management system. It stores information in tables and
+            supports SQL for managing and retrieving data.
+        </p>
+        <p>
+            It is known for reliability, flexibility, data integrity,
+            and support for advanced database features.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>2. Features of PostgreSQL</h2>
+        <ul>
+            <li>Open-source database system.</li>
+            <li>Supports relational database tables.</li>
+            <li>Supports SQL queries.</li>
+            <li>Provides transactions and data consistency.</li>
+            <li>Supports primary and foreign keys.</li>
+            <li>Supports JSON and JSONB data.</li>
+            <li>Offers indexing and query optimization.</li>
+            <li>Supports views, functions, and triggers.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>3. Applications of PostgreSQL</h2>
+        <ul>
+            <li>Web application databases.</li>
+            <li>Business management systems.</li>
+            <li>Financial applications.</li>
+            <li>Data analytics.</li>
+            <li>Geographical information systems.</li>
+            <li>Inventory management.</li>
+            <li>Enterprise applications.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>4. Installing PostgreSQL</h2>
+        <p>
+            Download PostgreSQL from its official website:
+        </p>
+        <p>https://www.postgresql.org/</p>
+        <p>
+            Follow the installer instructions for your operating system.
+            You can use pgAdmin or the PostgreSQL command-line tool
+            to work with databases.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>5. Connecting to PostgreSQL</h2>
+        <p>
+            The psql command-line tool can connect to a PostgreSQL server.
+        </p>
+        <pre><code>psql -U postgres</code></pre>
+        <p>
+            Here, postgres is a commonly used default database
+            administrator account. Your installation may use a
+            different username.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>6. Creating a Database</h2>
+        <p>Use CREATE DATABASE to create a new database.</p>
+        <pre><code>CREATE DATABASE school;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>7. Listing Databases</h2>
+        <p>In the psql terminal, use:</p>
+        <pre><code>\l</code></pre>
+        <p>This displays the databases available on the server.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>8. Connecting to a Database</h2>
+        <p>In psql, connect to the school database using:</p>
+        <pre><code>\c school</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>9. Deleting a Database</h2>
+        <p>DROP DATABASE removes a database.</p>
+        <pre><code>DROP DATABASE school;</code></pre>
+        <p>
+            Be careful: this permanently removes the database and
+            its contents. Do not run it on a database containing
+            information you need.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>10. Creating a Table</h2>
+        <p>Tables store data in rows and columns.</p>
+        <pre><code>CREATE TABLE students (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    marks NUMERIC(5,2)
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>11. PostgreSQL Data Types</h2>
+        <ul>
+            <li><code>INTEGER</code> - Whole numbers.</li>
+            <li><code>BIGINT</code> - Large whole numbers.</li>
+            <li><code>NUMERIC</code> - Exact decimal numbers.</li>
+            <li><code>REAL</code> - Floating-point numbers.</li>
+            <li><code>VARCHAR</code> - Variable-length text.</li>
+            <li><code>TEXT</code> - Text of varying length.</li>
+            <li><code>BOOLEAN</code> - True or false values.</li>
+            <li><code>DATE</code> - Calendar dates.</li>
+            <li><code>TIMESTAMP</code> - Date and time.</li>
+            <li><code>JSONB</code> - Binary JSON data.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>12. Inserting Data</h2>
+        <p>INSERT INTO adds new records to a table.</p>
+        <pre><code>INSERT INTO students (name, age, marks)
+VALUES ('Alex', 16, 90.50);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>13. Viewing All Records</h2>
+        <p>SELECT retrieves data from a table.</p>
+        <pre><code>SELECT * FROM students;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>14. Selecting Specific Columns</h2>
+        <pre><code>SELECT name, marks
+FROM students;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>15. WHERE Clause</h2>
+        <p>WHERE filters records using a condition.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE age > 15;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>16. AND Operator</h2>
+        <p>AND requires both conditions to be true.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE age > 15 AND marks > 80;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>17. OR Operator</h2>
+        <p>OR returns records when at least one condition is true.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE age = 15 OR age = 16;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>18. NOT Operator</h2>
+        <p>NOT reverses a condition.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE NOT age = 16;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>19. ORDER BY</h2>
+        <p>ORDER BY sorts query results.</p>
+        <pre><code>SELECT *
+FROM students
+ORDER BY marks ASC;</code></pre>
+        <p>Use DESC for descending order.</p>
+        <pre><code>SELECT *
+FROM students
+ORDER BY marks DESC;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>20. LIMIT</h2>
+        <p>LIMIT restricts the number of returned rows.</p>
+        <pre><code>SELECT *
+FROM students
+LIMIT 5;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>21. DISTINCT</h2>
+        <p>DISTINCT removes duplicate values from the result.</p>
+        <pre><code>SELECT DISTINCT age
+FROM students;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>22. UPDATE Statement</h2>
+        <p>UPDATE changes existing records.</p>
+        <pre><code>UPDATE students
+SET marks = 95
+WHERE id = 1;</code></pre>
+        <p>
+            Always use an appropriate WHERE condition when updating
+            selected records.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>23. DELETE Statement</h2>
+        <p>DELETE removes selected records.</p>
+        <pre><code>DELETE FROM students
+WHERE id = 1;</code></pre>
+        <p>
+            Without WHERE, DELETE removes every row in the table.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>24. ALTER TABLE</h2>
+        <p>ALTER TABLE changes the structure of a table.</p>
+        <pre><code>ALTER TABLE students
+ADD COLUMN email VARCHAR(150);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>25. DROP TABLE</h2>
+        <p>DROP TABLE removes a table and its data.</p>
+        <pre><code>DROP TABLE students;</code></pre>
+        <p>Use this command carefully.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>26. Primary Key</h2>
+        <p>
+            A primary key uniquely identifies each record in a table.
+            It cannot contain NULL values.
+        </p>
+        <pre><code>CREATE TABLE courses (
+    course_id SERIAL PRIMARY KEY,
+    course_name VARCHAR(100)
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>27. Foreign Key</h2>
+        <p>
+            A foreign key creates a relationship between tables.
+            It references a key in another table.
+        </p>
+        <pre><code>CREATE TABLE enrollments (
+    enrollment_id SERIAL PRIMARY KEY,
+    student_id INT REFERENCES students(id),
+    course_name VARCHAR(100)
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>28. NOT NULL Constraint</h2>
+        <p>NOT NULL prevents a column from storing NULL values.</p>
+        <pre><code>CREATE TABLE teachers (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>29. UNIQUE Constraint</h2>
+        <p>UNIQUE prevents duplicate values in a column or column group.</p>
+        <pre><code>CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(150) UNIQUE
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>30. CHECK Constraint</h2>
+        <p>CHECK ensures that inserted values satisfy a condition.</p>
+        <pre><code>CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    price NUMERIC(10,2)
+        CHECK (price >= 0)
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>31. DEFAULT Constraint</h2>
+        <p>DEFAULT provides a value when no value is specified.</p>
+        <pre><code>CREATE TABLE accounts (
+    id SERIAL PRIMARY KEY,
+    status VARCHAR(20) DEFAULT 'active'
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>32. Aggregate Functions</h2>
+        <p>Aggregate functions calculate values from multiple rows.</p>
+        <ul>
+            <li><code>COUNT()</code> - Counts rows.</li>
+            <li><code>SUM()</code> - Calculates a total.</li>
+            <li><code>AVG()</code> - Calculates an average.</li>
+            <li><code>MIN()</code> - Finds the smallest value.</li>
+            <li><code>MAX()</code> - Finds the largest value.</li>
+        </ul>
+        <pre><code>SELECT
+    COUNT(*) AS total_students,
+    AVG(marks) AS average_marks,
+    MAX(marks) AS highest_marks
+FROM students;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>33. GROUP BY</h2>
+        <p>GROUP BY groups rows that have matching values.</p>
+        <pre><code>SELECT age, COUNT(*)
+FROM students
+GROUP BY age;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>34. HAVING Clause</h2>
+        <p>HAVING filters groups created by GROUP BY.</p>
+        <pre><code>SELECT age, COUNT(*)
+FROM students
+GROUP BY age
+HAVING COUNT(*) > 1;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>35. LIKE Operator</h2>
+        <p>LIKE searches for a matching text pattern.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE name LIKE 'A%';</code></pre>
+        <p>This finds names beginning with A.</p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>36. ILIKE Operator</h2>
+        <p>ILIKE performs case-insensitive pattern matching.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE name ILIKE 'a%';</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>37. IN Operator</h2>
+        <p>IN checks whether a value matches any value in a list.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE age IN (15, 16, 17);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>38. BETWEEN Operator</h2>
+        <p>BETWEEN checks whether a value falls within a range.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE marks BETWEEN 70 AND 90;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>39. IS NULL</h2>
+        <p>IS NULL checks whether a column contains a NULL value.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE email IS NULL;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>40. INNER JOIN</h2>
+        <p>
+            INNER JOIN returns records that have matching values
+            in both tables.
+        </p>
+        <pre><code>SELECT students.name, enrollments.course_name
+FROM students
+INNER JOIN enrollments
+ON students.id = enrollments.student_id;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>41. LEFT JOIN</h2>
+        <p>
+            LEFT JOIN returns all rows from the left table and
+            matching rows from the right table.
+        </p>
+        <pre><code>SELECT students.name, enrollments.course_name
+FROM students
+LEFT JOIN enrollments
+ON students.id = enrollments.student_id;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>42. RIGHT JOIN</h2>
+        <p>
+            RIGHT JOIN returns all rows from the right table and
+            matching rows from the left table.
+        </p>
+        <pre><code>SELECT students.name, enrollments.course_name
+FROM students
+RIGHT JOIN enrollments
+ON students.id = enrollments.student_id;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>43. FULL OUTER JOIN</h2>
+        <p>
+            FULL OUTER JOIN returns matching and non-matching
+            rows from both tables.
+        </p>
+        <pre><code>SELECT students.name, enrollments.course_name
+FROM students
+FULL OUTER JOIN enrollments
+ON students.id = enrollments.student_id;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>44. Subqueries</h2>
+        <p>A subquery is a query written inside another SQL query.</p>
+        <pre><code>SELECT *
+FROM students
+WHERE marks > (
+    SELECT AVG(marks)
+    FROM students
+);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>45. Views</h2>
+        <p>
+            A view is a saved query that can be used like a virtual table.
+        </p>
+        <pre><code>CREATE VIEW high_scores AS
+SELECT name, marks
+FROM students
+WHERE marks > 80;
+
+SELECT * FROM high_scores;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>46. Indexes</h2>
+        <p>
+            Indexes can help PostgreSQL find rows more efficiently.
+            They may also add storage and slow down some data changes.
+        </p>
+        <pre><code>CREATE INDEX student_name_index
+ON students(name);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>47. Transactions</h2>
+        <p>
+            Transactions group database operations into a single unit
+            of work.
+        </p>
+        <pre><code>BEGIN;
+
+UPDATE students
+SET marks = 95
+WHERE id = 1;
+
+COMMIT;</code></pre>
+        <p>
+            Use ROLLBACK instead of COMMIT to cancel changes made
+            during the current transaction.
+        </p>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>48. JSONB Data</h2>
+        <p>PostgreSQL supports JSON and JSONB for storing structured data.</p>
+        <pre><code>CREATE TABLE profiles (
+    id SERIAL PRIMARY KEY,
+    details JSONB
+);
+
+INSERT INTO profiles (details)
+VALUES ('{"name": "Alex", "age": 16}');
+
+SELECT details->>'name'
+FROM profiles;</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>49. Stored Functions</h2>
+        <p>Functions allow reusable logic to run inside PostgreSQL.</p>
+        <pre><code>CREATE FUNCTION add_numbers(a INT, b INT)
+RETURNS INT
+LANGUAGE SQL
+AS $$
+    SELECT a + b;
+$$;
+
+SELECT add_numbers(10, 20);</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>50. Triggers</h2>
+        <p>
+            Triggers automatically run a function when certain
+            database events occur.
+        </p>
+        <pre><code>CREATE FUNCTION set_updated_time()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.updated_at = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TABLE example_records (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    updated_at TIMESTAMP
+);
+
+CREATE TRIGGER update_time_trigger
+BEFORE UPDATE ON example_records
+FOR EACH ROW
+EXECUTE FUNCTION set_updated_time();</code></pre>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>51. Practice Exercises</h2>
+        <ol>
+            <li>Create a database named school.</li>
+            <li>Create a students table.</li>
+            <li>Insert five student records.</li>
+            <li>Display all student records.</li>
+            <li>Find students with marks greater than 80.</li>
+            <li>Sort students by marks.</li>
+            <li>Update a student's marks.</li>
+            <li>Create a courses table.</li>
+            <li>Connect students and courses using a foreign key.</li>
+            <li>Practice INNER JOIN and LEFT JOIN.</li>
+            <li>Calculate average marks using AVG().</li>
+            <li>Create a view for students with high marks.</li>
+        </ol>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>52. Advantages of PostgreSQL</h2>
+        <ul>
+            <li>Free and open-source.</li>
+            <li>Reliable transaction support.</li>
+            <li>Strong data integrity features.</li>
+            <li>Supports complex SQL queries.</li>
+            <li>Supports relational and JSON data.</li>
+            <li>Suitable for small and large applications.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>53. Disadvantages of PostgreSQL</h2>
+        <ul>
+            <li>Some advanced features take time to learn.</li>
+            <li>Configuration may require technical knowledge.</li>
+            <li>Performance tuning requires experience.</li>
+            <li>Some applications may need additional setup.</li>
+        </ul>
+    </div>
+
+    <div class="tutorial-section">
+        <h2>54. Conclusion</h2>
+        <p>
+            PostgreSQL is a powerful database system used in many
+            real-world applications. Learning tables, SQL commands,
+            joins, constraints, indexes, transactions, and functions
+            will help you build a strong database foundation.
+        </p>
+        <p>Keep practicing and start building your own database projects!</p>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="languages.html" class="back-home">← BACK TO LANGUAGES</a>
+        <a href="home.html" class="back-home">HOME</a>
+    </div>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script src="language-progress.js"></script>
+
+</body>
+</html>
+

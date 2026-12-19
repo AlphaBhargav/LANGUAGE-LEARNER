@@ -7,6 +7,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learn Python Programming</title>
     <link rel="stylesheet" href="2.css">
+    <style>
+.lesson-complete-btn {
+    display: block;
+    margin: 20px 0;
+    padding: 12px 20px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lesson-complete-btn:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px);
+}
+
+.lesson-complete-btn.completed {
+    background: #16a34a;
+    color: white;
+    cursor: default;
+}
+</style>
 </head>
 
 <body style="background-color:#0f172a; color:white; font-family:Arial; line-height:1.7; padding:20px;">
@@ -872,7 +897,109 @@ else:
 
         <p>&copy; 2026 Language Learner</p>
     </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="script.js"></script>
+
+<script>
+async function setupPythonProgress() {
+
+    const client = window.supabaseClient;
+
+    if (!client) {
+        alert("Supabase connection missing!");
+        return;
+    }
+
+    const { data: { user }, error: authError } =
+        await client.auth.getUser();
+
+    if (authError || !user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const sections = document.querySelectorAll("main section");
+
+    for (const section of sections) {
+
+        const heading = section.querySelector("h2");
+
+        if (!heading) continue;
+
+        const lessonName = heading.textContent.trim();
+
+        const button = document.createElement("button");
+
+        button.className = "lesson-complete-btn";
+        button.textContent = "✓ Mark as Completed";
+
+        section.appendChild(button);
+
+        // CHECK EXISTING PROGRESS
+
+        const { data, error } = await client
+            .from("learning_progress")
+            .select("id")
+            .eq("user_id", user.id)
+            .eq("language", "Python")
+            .eq("lesson_name", lessonName)
+            .eq("completed", true)
+            .maybeSingle();
+
+        if (error) {
+            button.textContent = "Progress unavailable";
+            button.disabled = true;
+            console.error(error.message);
+            continue;
+        }
+
+        if (data) {
+            button.textContent = "✓ Completed";
+            button.classList.add("completed");
+            button.disabled = true;
+        }
+
+        // SAVE COMPLETION
+
+        button.addEventListener("click", async function() {
+
+            button.disabled = true;
+            button.textContent = "Saving...";
+
+            const { error: saveError } = await client
+                .from("learning_progress")
+                .upsert({
+                    user_id: user.id,
+                    language: "Python",
+                    lesson_name: lessonName,
+                    completed: true,
+                    completed_at: new Date().toISOString()
+                }, {
+                    onConflict: "user_id,language,lesson_name"
+                });
+
+            if (saveError) {
+                button.disabled = false;
+                button.textContent = "Try Again";
+                alert("Could not save progress: " + saveError.message);
+                return;
+            }
+
+            button.textContent = "✓ Completed";
+            button.classList.add("completed");
+
+            alert("Lesson completed and saved successfully!");
+
+        });
+    }
+}
+
+setupPythonProgress();
+</script>
+</body>
+</html>
+
 </body>
 </html>
 
