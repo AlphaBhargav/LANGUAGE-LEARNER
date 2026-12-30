@@ -1,52 +1,509 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Language Learner</title>
+
     <link rel="stylesheet" href="auth.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #020617;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* ANIMATED BACKGROUND */
+
+        #scene {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .background-glow {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%,
+                rgba(14, 165, 233, 0.10),
+                transparent 65%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* LOGIN PAGE */
+
+        .page-container {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 35px;
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 22px;
+            backdrop-filter: blur(18px);
+            box-shadow:
+                0 0 30px rgba(14, 165, 233, 0.12),
+                0 0 80px rgba(14, 165, 233, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #38bdf8;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 75px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #38bdf8;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #38bdf8;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .auth-link a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .home-link:hover {
+            color: #38bdf8;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 30px 22px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .auth-container h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <div class="auth-container">
+    <!-- SVG ANIMATION -->
 
-        <div class="logo">LANGUAGE LEARNER</div>
+    <svg id="scene" viewBox="0 0 1200 800"
+         preserveAspectRatio="xMidYMid slice">
 
-        <h2>Welcome Back!</h2>
-        <p class="subtitle">Login to continue learning.</p>
+        <defs>
 
-        <form id="loginForm">
+            <g id="vertebra">
+                <path
+                    d="M -18,-10 C -8,-22 8,-22 18,-10 L 8,14 L -8,14 Z"
+                    fill="#0284c7"
+                    stroke="#38bdf8"
+                    stroke-width="1.5"
+                />
 
-            <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" id="loginEmail"
-                       placeholder="Enter your email" required>
-            </div>
+                <line x1="-14" y1="-2"
+                      x2="-34" y2="10"
+                      stroke="#38bdf8"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
 
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="loginPassword"
-                       placeholder="Enter your password" required>
-            </div>
+                <line x1="14" y1="-2"
+                      x2="34" y2="10"
+                      stroke="#38bdf8"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+            </g>
 
-            <button type="submit" class="auth-btn" id="loginBtn">
-                Login
-            </button>
+            <g id="head">
+                <path
+                    d="M -24,18 L -14,-24 L 0,-36 L 14,-24 L 24,18 L 10,12 L 0,22 L -10,12 Z"
+                    fill="#0ea5e9"
+                    stroke="#7dd3fc"
+                    stroke-width="2"
+                />
 
-            <p class="message" id="loginMessage"></p>
+                <circle cx="-8" cy="-8" r="4"
+                        fill="#ffffff"/>
 
-        </form>
+                <circle cx="8" cy="-8" r="4"
+                        fill="#ffffff"/>
 
-        <p class="auth-link">
-            Don't have an account?
-            <a href="signup.html">Create Account</a>
-        </p>
+                <circle cx="-8" cy="-8" r="2"
+                        fill="#0284c7"/>
 
-        <a href="index.html" class="home-link">
-            ← Back to Home
-        </a>
+                <circle cx="8" cy="-8" r="2"
+                        fill="#0284c7"/>
+            </g>
+
+        </defs>
+
+        <g id="rig"
+           filter="drop-shadow(0px 0px 8px #0284c7)">
+        </g>
+
+    </svg>
+
+    <div class="background-glow"></div>
+
+    <!-- LOGIN FORM -->
+
+    <div class="page-container">
+
+        <div class="auth-container">
+
+            <div class="logo">LANGUAGE LEARNER</div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to continue learning.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="auth-btn"
+                    id="loginBtn"
+                >
+                    Login
+                </button>
+
+                <p class="message" id="loginMessage"></p>
+
+            </form>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="signup.html">Create Account</a>
+            </p>
+
+            <a href="index.html" class="home-link">
+                ← Back to Home
+            </a>
+
+        </div>
 
     </div>
+
+    <!-- ANIMATION SCRIPT -->
+
+    <script>
+        const svgNS = "http://www.w3.org/2000/svg";
+        const rig = document.getElementById("rig");
+
+        const N = 36;
+        const spacing = 16;
+
+        const elems = [];
+        const pts = [];
+
+        const pointer = {
+            x: 600,
+            y: 400
+        };
+
+        let frm = 0;
+
+        for (let i = 0; i < N; i++) {
+
+            pts.push({
+                x: pointer.x,
+                y: pointer.y + i * spacing
+            });
+
+            const use = document.createElementNS(
+                svgNS,
+                "use"
+            );
+
+            use.setAttribute(
+                "href",
+                i === 0 ? "#head" : "#vertebra"
+            );
+
+            rig.appendChild(use);
+            elems.push(use);
+        }
+
+        window.addEventListener("pointermove", (e) => {
+
+            const rect = document
+                .getElementById("scene")
+                .getBoundingClientRect();
+
+            pointer.x =
+                ((e.clientX - rect.left) / rect.width) * 1200;
+
+            pointer.y =
+                ((e.clientY - rect.top) / rect.height) * 800;
+        });
+
+        function run() {
+
+            requestAnimationFrame(run);
+
+            frm += 0.05;
+
+            const ax = Math.cos(3 * frm) * 12;
+            const ay = Math.sin(4 * frm) * 12;
+
+            pts[0].x +=
+                (pointer.x + ax - pts[0].x) / 8;
+
+            pts[0].y +=
+                (pointer.y + ay - pts[0].y) / 8;
+
+            for (let i = 1; i < N; i++) {
+
+                const prev = pts[i - 1];
+                const curr = pts[i];
+
+                const dx = prev.x - curr.x;
+                const dy = prev.y - curr.y;
+
+                const angle = Math.atan2(dy, dx);
+
+                const wave =
+                    Math.sin(frm * 2.2 - i * 0.35) * 3.5;
+
+                const targetX =
+                    prev.x -
+                    Math.cos(angle) * spacing -
+                    Math.sin(angle) * wave;
+
+                const targetY =
+                    prev.y -
+                    Math.sin(angle) * spacing +
+                    Math.cos(angle) * wave;
+
+                curr.x +=
+                    (targetX - curr.x) / 2.2;
+
+                curr.y +=
+                    (targetY - curr.y) / 2.2;
+            }
+
+            for (let i = 0; i < N; i++) {
+
+                const p = pts[i];
+
+                const nextPt =
+                    i === 0 ? pointer : pts[i - 1];
+
+                const deg =
+                    (Math.atan2(
+                        nextPt.y - p.y,
+                        nextPt.x - p.x
+                    ) * 180) / Math.PI + 90;
+
+                const scale =
+                    i === 0
+                    ? 1.15
+                    : Math.max(
+                        0.25,
+                        1.05 - i / (N * 1.15)
+                    );
+
+                elems[i].setAttribute(
+                    "transform",
+                    `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${scale.toFixed(2)})`
+                );
+            }
+        }
+
+        run();
+
+        // SHOW / HIDE PASSWORD
+
+        const password =
+            document.getElementById("loginPassword");
+
+        const toggle =
+            document.getElementById("togglePassword");
+
+        toggle.addEventListener("click", () => {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                toggle.textContent = "HIDE";
+
+            } else {
+
+                password.type = "password";
+                toggle.textContent = "SHOW";
+            }
+        });
+
+    </script>
+
+    <!-- SUPABASE LOGIN -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
